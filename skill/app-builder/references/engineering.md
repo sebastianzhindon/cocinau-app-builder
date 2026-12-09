@@ -1,0 +1,5 @@
+# Construcción y verificación
+Inspecciona el entorno antes de instalar. Elige dependencias mantenidas y consulta documentación vigente cuando sea necesario. Mantén configuración reproducible y README con comandos reales.
+Por incremento: identifica HU, implementa, ejecuta comprobaciones disponibles y registra resultado. No sobrescribas trabajo ajeno. No almacenes secretos ni datos personales de prueba reales. Valida entradas y maneja errores; aplica permisos mínimos.
+Plan mínimo: flujo principal, entrada inválida, persistencia tras recarga/reinicio, navegación y pantalla pequeña, fallo de servicio o desconexión. Añade pruebas específicas para la función inteligente, accesibilidad y privacidad. Registro: ID, HU, versión, entorno, pasos, esperado, obtenido, resultado, evidencia. Un resultado no ejecutado es pendiente, no aprobado.
+Gravedad: 4 crítico (inutilizable o fuga), 3 alto (bloquea historia), 2 medio, 1 bajo. Corrige primero críticos/altos y vuelve a probar. Registra errores reales del agente y cómo fueron detectados; no fabriques casos para completar una cuota.

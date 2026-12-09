@@ -1,0 +1,4 @@
+# Despliegue adaptable
+Confirma destino y requisitos académicos antes de elegir. Para web/PWA, comprueba build, variables de servidor, HTTPS, navegación directa, instalación si aplica y URL pública. Para Android/iOS, verifica documentación vigente de firma, cuentas, pruebas y tiendas; no asumas que una prueba web sustituye una prueba cerrada de tienda sin aprobación docente.
+Publica política de privacidad coherente con datos realmente tratados, identifica contenido de IA cuando exista y revisa permisos. No afirmes que una política está publicada sin URL verificada.
+Prepara acceso a testers, instrucciones, formulario o issues de GitHub y versión identificable. Registra errores, correcciones y versiones. Solicita permiso para publicación externa, cuentas, pagos o envío a producción. Si el agente no puede efectuar el paso, proporciona instrucciones concretas y deja constancia del bloqueo.

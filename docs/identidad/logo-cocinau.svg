@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="t">
+  <title id="t">CocinaU — propuesta de logotipo</title>
+  <!-- Símbolo: un tazón visto de frente cuya silueta forma una «U», con vapor mostaza -->
+  <rect x="0" y="8" width="80" height="80" rx="22" fill="#A6192E"/>
+  <path d="M18 40h44a22 22 0 0 1-44 0z" fill="#F8F5EF"/>
+  <path d="M30 35c-3-3 3-5 0-8s3-5 0-8M40 35c-3-3 3-5 0-8s3-5 0-8M50 35c-3-3 3-5 0-8s3-5 0-8" stroke="#D9A441" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Logotipo tipográfico: Fraunces (respaldo serif) -->
+  <text x="100" y="66" font-family="Fraunces, 'Iowan Old Style', Georgia, serif" font-size="48" font-weight="650" letter-spacing="-1.2" fill="#252320">Cocina<tspan fill="#A6192E">U</tspan></text>
+</svg>

@@ -1,0 +1,13 @@
+# Registro de etapa / bitácora
+- Fecha y responsable:
+- Agente y versión del skill:
+- Etapa y objetivo:
+- Prompt exacto:
+- Resultado real y archivos:
+- Evidencia (ruta/captura/commit):
+- Error o limitación observada (si existe):
+- Corrección y motivo:
+- Verificación posterior (ejecutada o pendiente):
+- Tiempo real empleado:
+- Decisiones confirmadas / hipótesis:
+- Próximo paso:
