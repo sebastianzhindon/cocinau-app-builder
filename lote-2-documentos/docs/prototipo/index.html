@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CocinaU — Prototipo de baja fidelidad (v1.1)</title>
+<style>
+  :root{--ink:#222;--mid:#5f5f5f;--line:#999;--soft:#e9e9e9;--bg:#f6f6f4;}
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header.top{padding:12px 16px;border-bottom:1px solid #ddd;background:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  header.top h1{font-size:17px;margin:0}
+  .banner{font-size:12.5px;background:#fff3c4;border:1px dashed #b89b2a;padding:6px 10px;border-radius:6px;max-width:100%}
+  .modes{display:flex;gap:6px}
+  .modes button{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;min-height:44px}
+  .modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+  main{padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+  .frame{flex:0 1 360px;width:100%;max-width:360px;min-width:0}
+  .frame>.label{font-size:12.5px;color:var(--mid);margin:0 0 6px;font-weight:600}
+  .phone{width:100%;height:700px;border:2px solid var(--ink);border-radius:28px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .bar{padding:12px 14px 10px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;min-width:0}
+  .bar .sp{flex:1}
+  .icon{width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--ink);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:#fff;cursor:pointer;color:var(--ink)}
+  .body{flex:1;overflow:auto;overflow-x:hidden;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .body>*{flex-shrink:0}
+  .body>[data-s]{display:flex;flex-direction:column;gap:10px}
+  .muted{color:var(--mid);font-size:13px}
+  .row{display:flex;gap:8px;align-items:stretch;min-width:0}
+  .field{flex:1;min-width:0;border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+  .fake{display:flex;align-items:center;color:var(--mid);font-size:14px}
+  .btn{border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:0 14px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff;font-weight:700;width:100%;min-height:52px;font-size:16px}
+  .btn[disabled],.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px dashed var(--line);border-radius:999px;padding:8px 12px;font-size:13px;min-height:44px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center}
+  .chip.on{border-style:solid;border-color:var(--ink);background:var(--soft)}
+  .list{border:1.5px solid var(--ink);border-radius:8px}
+  .item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid #ccc;font-size:14px;min-height:44px}
+  .item:last-child{border-bottom:none}
+  .item>span:first-child{min-width:0;overflow-wrap:anywhere}
+  .x{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap;background:#fff;font-family:inherit;color:var(--ink)}
+  button.x{min-height:36px;cursor:pointer}
+  .x.missing{border-style:dashed}
+  h3{font-size:14px;margin:6px 0 0}
+  .seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+  .seg span{flex:1;text-align:center;padding:12px 0;font-size:13px;border-right:1.5px solid var(--ink)}
+  .seg span:last-child{border-right:none}
+  .seg .on{background:var(--soft);font-weight:700}
+  .card{border:1.5px solid var(--ink);border-radius:10px;padding:12px;display:flex;gap:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%;min-width:0}
+  .card>span:last-child{min-width:0}
+  .img{width:64px;height:64px;flex:0 0 64px;border:1.5px solid var(--line);border-radius:8px;background:linear-gradient(135deg,transparent 48%,var(--line) 49%,var(--line) 51%,transparent 52%),linear-gradient(45deg,transparent 48%,var(--line) 49%,var(--line) 51%,transparent 52%)}
+  .card b{display:block;font-size:15px;margin-bottom:4px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+  .skel{height:88px;border-radius:10px;background:repeating-linear-gradient(90deg,#eee 0 20px,#f6f6f6 20px 40px);border:1.5px dashed var(--line)}
+  .notice{border:1.5px dashed var(--ink);border-radius:8px;padding:10px 12px;font-size:13px;background:#fafafa}
+  .warn{border-left:4px solid var(--ink);padding:8px 10px;background:var(--soft);font-size:13px}
+  .ok{border-left:4px solid var(--ink);padding:8px 10px;background:#fff;font-size:13px;border:1.5px solid var(--ink)}
+  ol.steps{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+  .nav{display:flex;border-top:2px solid var(--ink)}
+  .nav button{flex:1;min-width:0;min-height:58px;border:none;border-right:1px solid #ccc;background:#fff;font:inherit;font-size:12px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .nav button:last-child{border-right:none}
+  .nav button[aria-current=page]{background:var(--soft);font-weight:700}
+  .nav .ico{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:5px}
+  .stateSwitch{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .stateSwitch button{font:inherit;font-size:11px;padding:4px 8px;border:1px dashed var(--mid);background:#fff;border-radius:4px;cursor:pointer;min-height:32px;color:var(--ink)}
+  .stateSwitch button[aria-pressed=true]{background:#fff3c4;border-style:solid}
+  .anno{font-size:11px;color:#7a5f00;font-style:italic}
+  details{border:1.5px solid var(--ink);border-radius:8px;padding:0 12px;font-size:13px}
+  summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px}
+  details table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px}
+  details td,details th{border:1px solid #bbb;padding:4px;text-align:left;vertical-align:top}
+  [hidden]{display:none!important}
+  button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+  .single .frame:not(.active){display:none}
+  @media (max-width:420px){
+    header.top h1{font-size:15px}
+    main{padding:12px 8px}
+    .phone{height:calc(100dvh - 150px);min-height:560px;border-radius:18px}
+    .body{padding:12px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>CocinaU · Prototipo de baja fidelidad</h1>
+  <span class="banner" role="note"><b>Simulación.</b> Datos ficticios. No hay generación real con IA ni persistencia: todo se reinicia al recargar.</span>
+  <div class="modes" role="group" aria-label="Modo de vista">
+    <button id="mSingle" aria-pressed="true">Navegar</button>
+    <button id="mAll" aria-pressed="false">Ver todas</button>
+  </div>
+</header>
+
+<main id="stage" class="single">
+
+<!-- P1 -->
+<section class="frame active" data-screen="p1" aria-label="P1 Mi despensa">
+  <p class="label">P1 · Mi despensa (inicio) — HU-01, HU-02, HU-05</p>
+  <div class="phone">
+    <div class="bar">Mi despensa<span class="sp"></span><button class="icon" data-go="p2" aria-label="Preferencias">⚙</button></div>
+    <div class="body">
+      <form class="row" id="addForm" autocomplete="off">
+        <input class="field" id="ingInput" maxlength="40" placeholder="Escribe un ingrediente…" aria-label="Ingrediente">
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      <div id="addMsg" class="muted" role="status" aria-live="polite"></div>
+      <div class="muted">Comunes (toca para agregar):</div>
+      <div class="chips" id="common"></div>
+      <h3 id="countTitle">Tienes 0 ingredientes</h3>
+      <div class="list" id="pantry"></div>
+      <div class="notice" id="pantryEmpty" hidden>Tu despensa está vacía. Agrega lo que tienes en casa.</div>
+      <div class="notice">Usando: 30 min · Fácil · $0 extra · olla, sartén · sin restricciones <span class="anno">(resumen de P2)</span></div>
+      <button class="btn primary" id="cookBtn">¿Qué cocino?</button>
+      <div id="cookMsg" class="muted" role="status" aria-live="polite"></div>
+      <span class="anno">Regla: desactivado con menos de 2 ingredientes y durante 10 s después de pedir (no se simula el temporizador).</span>
+    </div>
+    <nav class="nav" aria-label="Navegación principal"></nav>
+  </div>
+</section>
+
+<!-- P2 -->
+<section class="frame" data-screen="p2" aria-label="P2 Preferencias">
+  <p class="label">P2 · Preferencias — HU-03, HU-04</p>
+  <div class="phone">
+    <div class="bar"><button class="icon" data-back aria-label="Volver">←</button>Preferencias</div>
+    <div class="body">
+      <span class="anno">Controles estáticos en el prototipo; se muestran los valores predeterminados.</span>
+      <h3>Tiempo máximo</h3><div class="seg"><span>15 min</span><span class="on">30 min</span><span>45 min</span></div>
+      <h3>Dificultad</h3><div class="seg"><span class="on">Fácil</span><span>Media</span></div>
+      <h3>Presupuesto extra</h3><div class="seg"><span class="on">$0</span><span>hasta $3</span><span>hasta $5</span></div>
+      <h3>Mis utensilios</h3>
+      <div class="chips"><span class="chip on">☑ olla</span><span class="chip on">☑ sartén</span><span class="chip">☐ microondas</span><span class="chip">☐ horno</span><span class="chip">☐ licuadora</span><span class="chip">☐ arrocera</span></div>
+      <h3>Dieta</h3>
+      <div class="chips"><span class="chip">☐ vegetariano</span><span class="chip">☐ vegano</span><span class="chip">☐ sin gluten</span><span class="chip">☐ sin lactosa</span></div>
+      <h3>Alergias</h3>
+      <div class="chips"><span class="chip">☐ maní</span><span class="chip">☐ mariscos</span><span class="chip">☐ huevo</span><span class="chip">☐ leche</span></div>
+      <div class="field fake">Otra alergia…</div>
+      <div class="warn">CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</div>
+      <span class="anno">Error si no hay utensilios: «Marca al menos un utensilio».</span>
+      <button class="btn primary" data-back>Guardar</button>
+    </div>
+  </div>
+</section>
+
+<!-- P3 -->
+<section class="frame" data-screen="p3" aria-label="P3 Sugerencias">
+  <p class="label">P3 · Sugerencias — HU-05, HU-08</p>
+  <div class="phone">
+    <div class="bar"><button class="icon" data-go="p1" aria-label="Volver a despensa">←</button>Puedes cocinar…</div>
+    <div class="body">
+      <div class="stateSwitch" role="group" aria-label="Estado simulado">
+        <span class="anno">Estado:</span>
+        <button data-state="ok" aria-pressed="true">Éxito</button>
+        <button data-state="load" aria-pressed="false">Cargando</button>
+        <button data-state="empty" aria-pressed="false">Sin resultados</button>
+        <button data-state="err" aria-pressed="false">IA no disponible</button>
+        <button data-state="init" aria-pressed="false">Sin pedir aún</button>
+      </div>
+      <div data-s="ok">
+        <button class="card" data-receta="arroz-salteado"></button>
+        <button class="card" data-receta="salchicha-encebollada"></button>
+        <button class="card" data-receta="tortilla-cebolla"></button>
+        <p class="muted">Generadas con IA a partir de tu despensa. Revisa alergias en cada receta.</p>
+        <button class="btn" style="width:100%">↻ Ver otras ideas</button>
+      </div>
+      <div data-s="load" hidden>
+        <p class="muted" role="status">Pensando recetas con lo que tienes…</p>
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        <span class="anno">Si pasan 15 s sin respuesta, se muestra el recetario de respaldo.</span>
+      </div>
+      <div data-s="empty" hidden>
+        <span class="anno">Simulado con otra despensa: «limón» y «canela».</span>
+        <div class="notice"><b>No encontramos recetas con estos ingredientes.</b><br>Agregar alguno de estos ampliaría tus opciones:</div>
+        <div class="chips"><span class="chip">+ huevo</span><span class="chip">+ arroz</span></div>
+        <button class="btn" data-go="p1">Editar mi despensa</button>
+      </div>
+      <div data-s="err" hidden>
+        <div class="notice" role="alert"><b>La IA no está disponible ahora.</b> Te mostramos recetas del recetario de CocinaU.</div>
+        <button class="card" data-receta="arroz-huevo-frito"></button>
+        <button class="card" data-receta="huevos-revueltos"></button>
+      </div>
+      <div data-s="init" hidden>
+        <div class="notice">Aún no pides recetas. Ve a tu despensa y pulsa <b>¿Qué cocino?</b></div>
+        <button class="btn" data-go="p1">Ir a mi despensa</button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Navegación principal"></nav>
+  </div>
+</section>
+
+<!-- P4 -->
+<section class="frame" data-screen="p4" aria-label="P4 Detalle de receta">
+  <p class="label">P4 · Detalle de receta — HU-06, HU-07, HU-09</p>
+  <div class="phone">
+    <div class="bar"><button class="icon" data-back aria-label="Volver">←</button>Detalle<span class="sp"></span><button class="icon" id="fav" aria-pressed="false" aria-label="Guardar en favoritas">☆</button></div>
+    <div class="body" id="detail">
+      <div class="img" style="width:100%;height:110px;flex:0 0 110px"></div>
+      <b style="font-size:17px" id="dTitle"></b>
+      <div class="tags" id="dTags"></div>
+      <div class="warn" id="dOrigin"></div>
+      <h3>Ingredientes <span class="muted">(para 1 persona)</span></h3>
+      <div class="list" id="dIng"></div>
+      <h3>Pasos</h3>
+      <ol class="steps" id="dSteps"></ol>
+      <div id="dAdv"></div>
+      <div id="favMsg" class="muted" role="status" aria-live="polite"></div>
+      <button class="btn primary" id="cooked">La cociné ✓</button>
+      <div id="askUseful" class="notice" hidden>¿Te sirvió? <button class="btn" data-useful="si">Sí</button> <button class="btn" data-useful="no">No</button></div>
+      <div id="cookedOk" class="ok" role="status" hidden>¡Registrado! Lo verás en Ajustes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- P5 -->
+<section class="frame" data-screen="p5" aria-label="P5 Favoritas">
+  <p class="label">P5 · Favoritas — HU-07</p>
+  <div class="phone">
+    <div class="bar">Favoritas</div>
+    <div class="body">
+      <span class="anno">Lista en memoria: guarda o quita favoritas desde el detalle (☆) para ver el cambio.</span>
+      <div id="favList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div id="favEmpty" hidden>
+        <div class="notice">Aún no guardas recetas. Toca ☆ en una receta para guardarla.</div>
+        <button class="btn" data-go="p1" style="margin-top:10px">Ir a mi despensa</button>
+      </div>
+      <p class="muted" id="favNote">Disponibles sin conexión (en la app real).</p>
+    </div>
+    <nav class="nav" aria-label="Navegación principal"></nav>
+  </div>
+</section>
+
+<!-- P6 -->
+<section class="frame" data-screen="p6" aria-label="P6 Ajustes">
+  <p class="label">P6 · Ajustes — HU-09, HU-10</p>
+  <div class="phone">
+    <div class="bar">Ajustes</div>
+    <div class="body">
+      <div class="notice" style="font-size:15px">Has cocinado <b id="cookedCount">0</b> recetas <span class="anno">(contador simulado en memoria)</span></div>
+      <div class="list">
+        <button class="item btn" style="width:100%;border:none;border-radius:0;justify-content:space-between" data-go="p2"><span>Preferencias de cocina</span><span>›</span></button>
+      </div>
+      <details>
+        <summary>Cómo usamos la IA y tus datos</summary>
+        <table>
+          <tr><th>Se queda en este celular</th><th>Se envía a la IA</th></tr>
+          <tr><td>Despensa, preferencias, favoritas, recetas cocinadas</td><td>Solo la lista de ingredientes y las preferencias de cocina (tiempo, dificultad, presupuesto, utensilios, dieta y alergias)</td></tr>
+        </table>
+        <p>Nunca se envían nombre, correo ni ubicación. Las recetas generadas con IA pueden contener errores: revisa siempre ingredientes y alergias.</p>
+      </details>
+      <button class="btn" style="width:100%" id="del">Borrar mis datos</button>
+      <div id="confirmDel" class="notice" hidden>¿Borrar despensa, preferencias, favoritas y registros?<div class="row" style="margin-top:8px"><button class="btn" id="delNo">Cancelar</button><button class="btn" id="delYes">Sí, borrar</button></div></div>
+      <div id="delMsg" class="muted" role="status" aria-live="polite"></div>
+      <p class="muted" style="text-align:center">CocinaU · Proyecto académico (no es una app oficial de la universidad)</p>
+    </div>
+    <nav class="nav" aria-label="Navegación principal"></nav>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== Datos simulados ===== */
+const RECETAS={
+ "arroz-salteado":{titulo:"Arroz salteado con huevo y arveja",origen:"ia",tags:["20 min","Fácil","$0 extra","sartén"],
+   ing:[["1 taza de arroz cocido","arroz"],["1 huevo","huevo"],["¼ de cebolla","cebolla"],["½ taza de arveja","arveja congelada"]],
+   pasos:["Pica la cebolla en cuadritos.","Calienta 1 cucharada de aceite en el sartén a fuego medio.","Sofríe la cebolla 2 min y agrega la arveja.","Bate el huevo, échalo y revuelve hasta que esté bien cocido.","Agrega el arroz, sal al gusto y mezcla 3 min."],
+   adv:["Cocina el huevo por completo (sin partes líquidas)."]},
+ "salchicha-encebollada":{titulo:"Salchicha encebollada con arroz",origen:"ia",tags:["25 min","Fácil","$0 extra","olla","sartén"],
+   ing:[["½ taza de arroz crudo","arroz"],["2 salchichas","salchicha"],["½ cebolla en pluma","cebolla"]],
+   pasos:["Hierve 1 taza de agua con sal, agrega el arroz, tapa y cocina a fuego bajo 18 min.","Corta las salchichas en rodajas.","Sofríe la cebolla en el sartén con un poco de aceite durante 3 min.","Agrega la salchicha y cocina 4–5 min hasta que esté dorada.","Sirve sobre el arroz."],
+   adv:["Calienta la salchicha hasta que esté bien caliente por dentro."]},
+ "tortilla-cebolla":{titulo:"Tortilla de huevo con cebolla",origen:"ia",tags:["15 min","Fácil","$0 extra","sartén"],
+   ing:[["2 huevos","huevo"],["¼ de cebolla","cebolla"],["¼ taza de arveja (opcional)","arveja congelada"]],
+   pasos:["Pica la cebolla fina.","Bate los huevos con una pizca de sal.","Sofríe la cebolla y la arveja 2 min.","Vierte el huevo, tapa y cocina a fuego bajo 4 min.","Dale la vuelta con ayuda de un plato y cocina 2 min más."],
+   adv:["Cocina el huevo por completo (sin partes líquidas)."]},
+ "arroz-huevo-frito":{titulo:"Arroz con huevo frito",origen:"catalogo",tags:["15 min","Fácil","$0 extra","sartén"],
+   ing:[["1 taza de arroz cocido","arroz"],["1 huevo","huevo"]],
+   pasos:["Calienta el arroz en el sartén con unas gotas de aceite.","Sírvelo en un plato.","Fríe el huevo a fuego medio hasta que la clara esté firme.","Colócalo sobre el arroz y añade sal."],
+   adv:["Cocina el huevo hasta que la clara esté completamente firme."]},
+ "huevos-revueltos":{titulo:"Huevos revueltos con cebolla",origen:"catalogo",tags:["10 min","Fácil","$0 extra","sartén"],
+   ing:[["2 huevos","huevo"],["¼ de cebolla","cebolla"]],
+   pasos:["Pica la cebolla y sofríela 2 min.","Agrega los huevos batidos con sal.","Revuelve a fuego bajo hasta que no quede parte líquida."],
+   adv:["Cocina el huevo por completo."]},
+ "fideos-atun":{titulo:"Fideos con atún y tomate",origen:"ia",tags:["20 min","Fácil","olla","sartén"],
+   ing:[["100 g de fideos","fideos"],["1 lata pequeña de atún","atún"],["1 tomate","tomate"],["¼ de cebolla","cebolla"]],
+   pasos:["Cocina los fideos en agua con sal según el paquete y escúrrelos.","Sofríe la cebolla y el tomate picados 4 min.","Agrega el atún escurrido y mezcla 2 min.","Incorpora los fideos y sirve."],
+   adv:["Guardada antes: algunos ingredientes ya no están en tu despensa."]}
+};
+const COMUNES=["fideos","atún","tomate","queso","plátano verde"];
+const INICIAL=["arroz","huevo","cebolla","arveja congelada","salchicha"];
+let pantry=[...INICIAL];
+let favs=new Set(["arroz-salteado","fideos-atun"]);
+let cookedCount=0, current=null;
+const norm=s=>s.trim().replace(/\s+/g," ").toLowerCase();
+const $=s=>document.querySelector(s);
+
+/* ===== Navegación ===== */
+const tabs=[["p1","Despensa"],["p3","Recetas"],["p5","Favoritas"],["p6","Ajustes"]];
+const stage=$('#stage');
+let hist=["p1"];
+document.querySelectorAll('.nav').forEach(nav=>{
+  const own=nav.closest('.frame').dataset.screen;
+  nav.innerHTML=tabs.map(([id,t])=>`<button data-go="${id}" ${id===own?'aria-current="page"':''}><span class="ico" aria-hidden="true"></span>${t}</button>`).join('');
+});
+function show(id,push=true){
+  document.querySelectorAll('.frame').forEach(f=>f.classList.toggle('active',f.dataset.screen===id));
+  if(push&&hist[hist.length-1]!==id)hist.push(id);
+  if(stage.classList.contains('single'))window.scrollTo(0,0);
+  else document.querySelector(`[data-screen="${id}"]`).scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ===== P1 despensa ===== */
+function renderPantry(){
+  $('#pantry').innerHTML=pantry.map(i=>`<div class="item"><span>${i}</span><button class="x" data-remove="${i}" aria-label="Quitar ${i}">Quitar</button></div>`).join('');
+  $('#pantry').hidden=!pantry.length; $('#pantryEmpty').hidden=!!pantry.length;
+  $('#countTitle').textContent=`Tienes ${pantry.length} ingrediente${pantry.length===1?'':'s'}`;
+  $('#common').innerHTML=COMUNES.filter(c=>!pantry.includes(c)).map(c=>`<button class="chip" data-add="${c}">+ ${c}</button>`).join('');
+  $('#cookBtn').setAttribute('aria-disabled',pantry.length<2);
+}
+function add(raw){
+  const v=norm(raw); if(!v){$('#addMsg').textContent='';return;}
+  if(pantry.includes(v)){$('#addMsg').textContent=`Ya tienes ${v} en tu despensa`;return;}
+  if(pantry.length>=50){$('#addMsg').textContent='Llegaste al máximo de 50 ingredientes';return;}
+  pantry.push(v);$('#addMsg').textContent=`Agregaste ${v}`;renderPantry();
+}
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();add($('#ingInput').value);$('#ingInput').value='';});
+$('#cookBtn').addEventListener('click',()=>{
+  if(pantry.length<2){$('#cookMsg').textContent='Agrega al menos 2 ingredientes';return;}
+  $('#cookMsg').textContent='';setState($('[data-screen=p3] .body'),'ok');show('p3');
+});
+
+/* ===== Tarjetas y detalle ===== */
+function cardHTML(id){const r=RECETAS[id];
+  return `<span class="img" aria-hidden="true"></span><span><b>${r.titulo}</b><span class="tags">${r.origen==='catalogo'?'<span class="tag">Recetario</span>':''}${r.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</span></span>`;}
+function fillCards(root=document){root.querySelectorAll('.card[data-receta]').forEach(c=>{c.innerHTML=cardHTML(c.dataset.receta);c.setAttribute('aria-label','Ver receta: '+RECETAS[c.dataset.receta].titulo);});}
+function openDetail(id){
+  const r=RECETAS[id];current=id;
+  $('#dTitle').textContent=r.titulo;
+  $('#dTags').innerHTML=[...r.tags,"1 porción"].map(t=>`<span class="tag">${t}</span>`).join('');
+  $('#dOrigin').textContent=r.origen==='ia'?'Generada con IA: puede contener errores. Revisa ingredientes y alergias; no se garantiza la ausencia de alérgenos o trazas.':'Del recetario de respaldo de CocinaU. Revisa igualmente ingredientes y alergias.';
+  $('#dIng').innerHTML=r.ing.map(([t,base])=>{const has=pantry.includes(base);return `<div class="item"><span>${t}</span><span class="x ${has?'':'missing'}">${has?'✓ lo tienes':'te falta'}</span></div>`}).join('');
+  $('#dSteps').innerHTML=r.pasos.map(p=>`<li>${p}</li>`).join('');
+  $('#dAdv').innerHTML=r.adv.map(a=>`<div class="warn">⚠ ${a}</div>`).join('');
+  $('#askUseful').hidden=true;$('#cookedOk').hidden=true;$('#favMsg').textContent='';
+  syncFav();show('p4');$('#detail').scrollTop=0;
+}
+function syncFav(){const on=favs.has(current);const f=$('#fav');f.setAttribute('aria-pressed',on);f.textContent=on?'★':'☆';f.setAttribute('aria-label',on?'Quitar de favoritas':'Guardar en favoritas');}
+$('#fav').addEventListener('click',()=>{if(!current)return;if(favs.has(current)){favs.delete(current);$('#favMsg').textContent='Quitada de favoritas';}else{favs.add(current);$('#favMsg').textContent='Guardada en favoritas';}syncFav();renderFavs();});
+$('#cooked').addEventListener('click',()=>{$('#askUseful').hidden=false;$('#cookedOk').hidden=true;});
+document.querySelectorAll('[data-useful]').forEach(b=>b.addEventListener('click',()=>{cookedCount++;$('#cookedCount').textContent=cookedCount;$('#askUseful').hidden=true;$('#cookedOk').hidden=false;}));
+
+/* ===== P5 favoritas ===== */
+function renderFavs(){
+  $('#favList').innerHTML=[...favs].map(id=>`<button class="card" data-receta="${id}"></button>`).join('');
+  fillCards($('#favList'));
+  $('#favEmpty').hidden=favs.size>0;$('#favNote').hidden=favs.size===0;
+}
+
+/* ===== P6 ===== */
+$('#del').addEventListener('click',()=>{$('#confirmDel').hidden=false;$('#delMsg').textContent='';});
+$('#delNo').addEventListener('click',()=>{$('#confirmDel').hidden=true;$('#delMsg').textContent='No se borró nada';});
+$('#delYes').addEventListener('click',()=>{pantry=[];favs.clear();cookedCount=0;$('#cookedCount').textContent=0;renderPantry();renderFavs();$('#confirmDel').hidden=true;$('#delMsg').textContent='Datos borrados (simulado)';});
+
+/* ===== Estados y clics globales ===== */
+function setState(body,state){body.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.state===state));body.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==state);}
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.card[data-receta]'); if(card){openDetail(card.dataset.receta);return;}
+  const rm=e.target.closest('[data-remove]'); if(rm){pantry=pantry.filter(i=>i!==rm.dataset.remove);$('#addMsg').textContent=`Quitaste ${rm.dataset.remove}`;renderPantry();return;}
+  const ad=e.target.closest('[data-add]'); if(ad){add(ad.dataset.add);return;}
+  const go=e.target.closest('[data-go]'); if(go){show(go.dataset.go);return;}
+  if(e.target.closest('[data-back]')){hist.pop();show(hist[hist.length-1]||'p1',false);return;}
+  const st=e.target.closest('[data-state]'); if(st){setState(st.closest('.body'),st.dataset.state);}
+});
+const mS=$('#mSingle'),mA=$('#mAll');
+mS.onclick=()=>{stage.classList.add('single');mS.setAttribute('aria-pressed',true);mA.setAttribute('aria-pressed',false)};
+mA.onclick=()=>{stage.classList.remove('single');mA.setAttribute('aria-pressed',true);mS.setAttribute('aria-pressed',false)};
+renderPantry();fillCards();renderFavs();
+/* Detalle inicial para la vista "Ver todas" */
+current="arroz-salteado";(function(){const s=show;show=()=>{};openDetail("arroz-salteado");show=s;})();
+</script>
+</body>
+</html>
