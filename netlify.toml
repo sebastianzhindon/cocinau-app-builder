@@ -1,0 +1,23 @@
+# CocinaU (Avance 2 · app móvil). Netlify aloja SOLO el servidor: la app se abre con Expo Go / Expo Snack.
+# - servidor/netlify/functions/sugerir.mjs → POST /api/sugerir
+# - servidor/public → página de inicio y /privacidad/
+# La PWA anterior (app/) se conserva en el repositorio como evidencia histórica y ya no se despliega.
+[build]
+  base = "servidor"
+  publish = "public"
+  command = "echo 'Sin compilación: sitio estático + función'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"

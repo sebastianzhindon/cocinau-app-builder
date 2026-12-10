@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · CocinaU</title>
+<meta name="description" content="Qué datos usa CocinaU, cuáles se quedan en tu celular y cuáles se envían para generar recetas.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--rojo:#A6192E;--borgona:#751525;--crema:#F8F5EF;--carbon:#252320;--mostaza:#D9A441;--gris:#6B645B;--linea:#E5DDD0;--papel:#FFFDF9}
+  *{box-sizing:border-box} html,body{margin:0;overflow-x:hidden}
+  body{background:var(--crema);color:var(--carbon);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+  header a{display:inline-flex;align-items:center;gap:8px;color:var(--carbon);text-decoration:none;font:650 20px/1 Georgia,"Iowan Old Style",serif}
+  header b{color:var(--rojo);font-weight:650}
+  h1{font:650 clamp(30px,8vw,42px)/1.05 Georgia,"Iowan Old Style",serif;letter-spacing:-.02em;margin:0 0 6px}
+  h1 em{color:var(--rojo);font-weight:500}
+  h2{font:600 21px/1.2 Georgia,"Iowan Old Style",serif;margin:34px 0 8px;color:var(--borgona)}
+  .meta{color:var(--gris);font-size:14px;margin:0 0 20px}
+  .nota{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--mostaza);padding:12px 14px;border-radius:0 10px 10px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+  th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--linea)}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+  .tabla{overflow-x:auto}
+  a{color:var(--rojo)} a:focus-visible{outline:3px solid var(--carbon);outline-offset:2px}
+  ul{padding-left:20px} li{margin:4px 0}
+  footer{margin-top:40px;font-size:13px;color:var(--gris);border-top:1px solid var(--linea);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="/" aria-label="CocinaU, inicio">
+      <svg width="30" height="30" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="22" fill="#A6192E"/><path d="M18 32h44a22 22 0 0 1-44 0z" fill="#F8F5EF"/><path d="M30 27c-3-3 3-5 0-8s3-5 0-8M40 27c-3-3 3-5 0-8s3-5 0-8M50 27c-3-3 3-5 0-8s3-5 0-8" stroke="#D9A441" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Cocina<b>U</b>
+    </a>
+  </header>
+
+  <h1>Política de <em>privacidad</em></h1>
+  <p class="meta">Última actualización: 9 de diciembre de 2026 · Versión 0.4 (Avance 2 · app móvil React Native/Expo, previa a la prueba cerrada)<br>
+  Responsables: Sebastián Zhindon y Francisco Pazmiño (proyecto académico)<br>
+  Contacto: <strong>pendiente</strong>. El equipo publicará aquí un medio de contacto antes de abrir la prueba cerrada.</p>
+
+  <p class="nota"><strong>En resumen:</strong> CocinaU no te pide crear una cuenta propia ni usa cookies. Tu despensa, tus preferencias, tu dieta y tus alergias se guardan en tu celular. Para generar recetas enviamos solo los ingredientes que sí puedes comer y tus preferencias de cocina (tiempo, dificultad, presupuesto y utensilios). Nunca enviamos tu dieta ni tus alergias.</p>
+
+  <h2>1. Qué es CocinaU</h2>
+  <p>CocinaU es un proyecto académico de la materia Sistemas Inteligentes de la Universidad Espíritu Santo (UEES). Es una app móvil (React Native con Expo) que sugiere recetas sencillas a partir de los ingredientes que tienes en casa. Durante la prueba se abre con la app <strong>Expo Go</strong> o desde <strong>Expo Snack</strong>. <strong>No es una aplicación oficial de la universidad</strong> ni un servicio comercial.</p>
+
+  <h2>2. Datos que se quedan en tu dispositivo</h2>
+  <p>Se guardan en el almacenamiento local de la app en tu teléfono (<em>AsyncStorage</em>), sin cuentas de CocinaU:</p>
+  <ul>
+    <li>Tu despensa (lista de ingredientes).</li>
+    <li>Tus preferencias: tiempo, dificultad, presupuesto y utensilios.</li>
+    <li><strong>Tu dieta y tus alergias</strong>, incluidas las que escribas a mano. Se usan solo en tu celular para filtrar recetas y <strong>nunca se envían</strong>.</li>
+    <li>Tus favoritas, las recetas que marcaste como cocinadas y un contador de consultas para limitar el uso.</li>
+  </ul>
+
+  <h2>3. Datos que salen de tu dispositivo</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Dato</th><th>A quién</th><th>Para qué</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td>Ingredientes que sí puedes comer (ya filtrados en tu celular)</td><td>Nuestra función en Netlify y Google (API de Gemini)</td><td>Generar ideas de recetas</td><td>Solo al pulsar «¿Qué cocino?» o «Ver otras ideas»</td></tr>
+      <tr><td>Tiempo máximo, dificultad, presupuesto extra y utensilios</td><td>Nuestra función y Google</td><td>Ajustar las recetas</td><td>Igual que arriba</td></tr>
+      <tr><td>Dirección IP y datos técnicos de la conexión (hora, versión de la app «movil/0.3.0»)</td><td>Netlify, que aloja nuestro servidor</td><td>Atender la solicitud; en nuestra función, limitar solicitudes abusivas</td><td>En cada solicitud</td></tr>
+      <tr><td>Datos técnicos necesarios para descargar y ejecutar la app (IP, modelo de teléfono, versión de Expo Go) y, si inicias sesión, tu cuenta de Expo</td><td>Expo (Expo Go y Expo Snack)</td><td>Entregar el código de la app a tu teléfono</td><td>Al abrir CocinaU en Expo Go o Snack</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4. Texto libre: qué escribes y a dónde va</h2>
+  <ul>
+    <li><strong>Campo de ingredientes:</strong> lo que escribas como ingrediente se guarda en tu celular y, si lo puedes comer, <strong>se envía</strong> a nuestra función y a Google al pedir recetas. <strong>No escribas nombres, teléfonos ni otros datos personales</strong> en ese campo. Nuestro servidor rechaza textos que no parecen ingredientes (por ejemplo, enlaces o instrucciones), pero no puede detectar todos los casos.</li>
+    <li><strong>Campo «Otra alergia»:</strong> se queda en tu celular y no se envía.</li>
+  </ul>
+
+  <h2>5. Direcciones IP y registros técnicos</h2>
+  <ul>
+    <li><strong>Nuestra función</strong> usa tu dirección IP solo en memoria temporal para contar solicitudes por minuto y por día. No la escribe en registros ni en bases de datos.</li>
+    <li><strong>Nuestros registros técnicos</strong> contienen solo el tipo de evento (por ejemplo, «respuesta correcta» o «tiempo agotado») y su duración en milisegundos. No guardan tus ingredientes ni las recetas.</li>
+    <li><strong>Contador global:</strong> guardamos en Netlify Blobs cuántas consultas a la IA se hicieron por minuto y por día, sin ningún dato de personas, para no superar la cuota gratuita.</li>
+    <li><strong>Netlify</strong>, como cualquier servicio de alojamiento, recibe tu IP y puede conservar registros técnicos de acceso según su propia política y su plan. No controlamos esos registros. Consulta la <a href="https://www.netlify.com/privacy/" rel="noopener">política de privacidad de Netlify</a>.</li>
+  </ul>
+
+  <h2>6. Proveedores externos</h2>
+  <ul>
+    <li><strong>Expo</strong> (Expo Go y Expo Snack) entrega el código de la app a tu teléfono durante la prueba. Si usas una cuenta de Expo, esa cuenta es tuya y la gestiona Expo: CocinaU no la recibe. Consulta la <a href="https://expo.dev/privacy" rel="noopener">política de privacidad de Expo</a>.</li>
+    <li><strong>Netlify</strong> aloja nuestro servidor, ejecuta la función que consulta a la IA y guarda el contador global.</li>
+    <li><strong>Google (API de Gemini)</strong> genera las recetas. En el uso gratuito de la API, Google indica que usa el contenido enviado y las respuestas para prestar y mejorar sus servicios, y que personas revisoras pueden verlo. Por eso solo enviamos ingredientes y preferencias de cocina. Consulta los <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">términos adicionales de la API de Gemini</a> y la <a href="https://policies.google.com/privacy" rel="noopener">política de privacidad de Google</a>.</li>
+    <li><strong>Formulario de opiniones</strong> (si el equipo lo habilita para la prueba cerrada): es un servicio externo con su propia política. Responderlo es voluntario y no necesitas dar datos personales.</li>
+    <li>Las ilustraciones están incluidas en la app. Las fuentes tipográficas se descargan con el código de la app a través de Expo. No usamos analítica, publicidad ni rastreadores.</li>
+  </ul>
+  <p>Si la generación con IA está pausada, sin conexión o con su cuota agotada, CocinaU usa un recetario incluido en la app y no envía nada.</p>
+
+  <h2>7. Recetas generadas por IA</h2>
+  <p>Las recetas generadas pueden contener errores. CocinaU aplica filtros preventivos en tu celular (por ejemplo, descarta recetas que nombran un alérgeno que declaraste o sus sinónimos más comunes en Ecuador), pero <strong>no puede garantizar que una receta esté libre de alérgenos, trazas o contaminación cruzada</strong>. Revisa siempre los ingredientes y las etiquetas de los productos, y cocina por completo carnes, pollo, pescado y huevo. CocinaU no ofrece consejo médico ni nutricional.</p>
+
+  <h2>8. Conservación y borrado</h2>
+  <p>Tus datos permanecen en tu teléfono hasta que los borres desde <em>Ajustes → Borrar mis datos</em>. Si eliminas Expo Go o el proyecto de Expo Go, también pueden borrarse. Nuestra función no conserva el contenido de las solicitudes.</p>
+
+  <h2>9. Público</h2>
+  <p>CocinaU está pensada para estudiantes universitarios mayores de 18 años. La prueba cerrada es voluntaria y anónima.</p>
+
+  <h2>10. Cambios</h2>
+  <p>Publicaremos aquí cualquier cambio con su fecha de actualización.</p>
+
+  <footer>CocinaU · Menos vueltas. Más sabor. · Proyecto académico, Universidad Espíritu Santo · <a href="/">Volver al inicio</a></footer>
+</main>
+</body>
+</html>
