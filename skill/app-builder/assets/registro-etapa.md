@@ -11,3 +11,10 @@
 - Tiempo real empleado:
 - Decisiones confirmadas / hipótesis:
 - Próximo paso:
+
+## Errores del agente (v1.1)
+| # | Error real | Cómo se detectó | Corrección | Verificación |
+|---|---|---|---|---|
+|   |            |                 |            |              |
+
+Convenciones: escribe *(completar)* o «no registrado» para los datos que solo conoce el equipo (responsable, tiempo real). No fabriques errores para cumplir una cuota.

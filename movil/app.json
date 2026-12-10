@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "CocinaU",
+    "slug": "cocinau",
+    "version": "0.3.0",
+    "description": "Menos vueltas. Más sabor. Recetas sencillas con lo que tienes en casa (proyecto académico UEES).",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#F8F5EF",
+    "primaryColor": "#A6192E",
+    "splash": {
+      "backgroundColor": "#F8F5EF",
+      "resizeMode": "contain",
+      "image": "./assets/icon.png"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#A6192E"
+      },
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

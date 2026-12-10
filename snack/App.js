@@ -1,7 +1,7 @@
 // CocinaU · Menos vueltas. Más sabor. — versión para Expo Snack (SDK 58).
 // GENERADO con `node herramientas/preparar-snack.mjs` a partir de movil/ (fuente de verdad, con pruebas).
 // No edites este archivo en Snack: cambia movil/ y vuelve a generar. Para conectar el servidor edita config.js.
-// Huella: 7a80dc00e83b · Sin claves de API.
+// Huella: 79592cff228d · Sin claves de API.
 import { useEffect as useEffect6 } from "react";
 import { ActivityIndicator, StatusBar, View as View12 } from "react-native";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
@@ -23,7 +23,7 @@ import { useCallback as useCallback3, useEffect as useEffect5, useMemo as useMem
 import { Animated as Animated5, BackHandler, Easing as Easing5, Keyboard, PanResponder, Platform as Platform5, Pressable as Pressable8, StyleSheet as StyleSheet9, Text as Text9, View as View11, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets as useSafeAreaInsets4 } from "react-native-safe-area-context";
 import { useEffect as useEffect3, useRef as useRef3, useState as useState4 } from "react";
-import { Animated as Animated2, Easing as Easing2, Platform as Platform3, Pressable as Pressable2, ScrollView as ScrollView2, StyleSheet as StyleSheet3, Text as Text3, TextInput, View as View5 } from "react-native";
+import { AccessibilityInfo as AccessibilityInfo2, Animated as Animated2, Easing as Easing2, Platform as Platform3, Pressable as Pressable2, ScrollView as ScrollView2, StyleSheet as StyleSheet3, Text as Text3, TextInput, View as View5 } from "react-native";
 import { Image as Image3, View as View3 } from "react-native";
 import { PLATOS } from "./imagenes.js";
 import { useState as useState3 } from "react";
@@ -589,7 +589,7 @@ function despensaPermitida(despensa, prefs) {
 
 // src/datos/recetario.json
 var recetario_default = {
-  _nota: "Recetario de respaldo v2 (revisión del agente, 2026-12-09): cantidades con unidades, 1 porción, términos de Ecuador (cebolla paiteña, tomate riñón, papa chola, guineo). PENDIENTE: revisión humana definitiva del equipo antes de publicar.",
+  _nota: "Recetario de respaldo v3 (revisión del agente, 2026-12-10): 21 recetas para 1 porción, tiempos que incluyen hervir agua y picar, cantidades con unidades y gramos aproximados, advertencias de cocción y manipulación segura, más variedad (locro de papa, tostadas de aguacate). Términos de Ecuador. NO es generado por IA. PENDIENTE: revisión humana definitiva del equipo.",
   recetas: [
     {
       id: "r-arroz-huevo-frito",
@@ -625,7 +625,8 @@ var recetario_default = {
         "Ponlo sobre el arroz y agrega sal."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
       ],
       tipo: "huevo",
       consejo: "Si no tienes arroz cocido, cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos."
@@ -650,7 +651,7 @@ var recetario_default = {
         },
         {
           nombre: "tomate riñón",
-          cantidad: "1 unidad pequeña",
+          cantidad: "1 unidad pequeña (90 g)",
           clave: "tomate"
         },
         {
@@ -663,10 +664,10 @@ var recetario_default = {
         "sarten"
       ],
       pasos: [
+        "Bate los huevos con una pizca de sal en un plato hondo.",
         "Pica la cebolla y el tomate en cuadritos.",
-        "Sofríelos en el sartén con el aceite a fuego medio, 3 minutos.",
-        "Agrega los huevos batidos con una pizca de sal.",
-        "Revuelve a fuego bajo 2–3 minutos, hasta que no quede parte líquida."
+        "Sofríelos en el sartén con el aceite a fuego medio, 3 minutos, hasta que la cebolla esté transparente.",
+        "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida."
       ],
       advertencias: [
         "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
@@ -676,7 +677,7 @@ var recetario_default = {
     {
       id: "r-arroz-salteado-arveja",
       titulo: "Arroz salteado con huevo y arveja",
-      tiempoMin: 20,
+      tiempoMin: 25,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -715,17 +716,18 @@ var recetario_default = {
         "Calienta el aceite en el sartén a fuego medio y sofríe la cebolla 2 minutos.",
         "Agrega la arveja y cocina 4 minutos (si está congelada, 6 minutos).",
         "Empuja todo a un lado, echa el huevo batido y revuélvelo 2 minutos, hasta que esté cocido.",
-        "Incorpora el arroz y la sal, y mezcla 3 minutos."
+        "Incorpora el arroz y la sal, y mezcla 3–4 minutos, hasta que el arroz esté bien caliente."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
       ],
       tipo: "arroz"
     },
     {
       id: "r-salchicha-encebollada",
       titulo: "Salchicha encebollada con arroz",
-      tiempoMin: 25,
+      tiempoMin: 30,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -747,7 +749,7 @@ var recetario_default = {
         },
         {
           nombre: "tomate riñón",
-          cantidad: "1 unidad",
+          cantidad: "1 unidad (120 g)",
           clave: "tomate",
           opcional: true
         },
@@ -774,7 +776,8 @@ var recetario_default = {
         "Sirve sobre el arroz."
       ],
       advertencias: [
-        "Calienta la salchicha hasta que esté bien caliente por dentro."
+        "Calienta la salchicha hasta que esté bien caliente por dentro.",
+        "Si el agua del arroz se seca antes de 18 minutos, agrega 2 cucharadas de agua caliente y baja el fuego."
       ],
       tipo: "salteado"
     },
@@ -818,21 +821,22 @@ var recetario_default = {
         "Vuelve al sartén a fuego bajo, tapado, 5 minutos; dale la vuelta con ayuda de un plato y cocina 3 minutos."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Comprueba que el centro esté firme al presionarlo con una cuchara; si sigue líquido, cocina tapado 2 minutos más.",
+        "Para darle la vuelta, usa un plato más grande que el sartén y hazlo sobre el lavabo: el aceite caliente puede gotear."
       ],
       tipo: "tortilla"
     },
     {
       id: "r-bolon-queso",
       titulo: "Bolón de verde con queso",
-      tiempoMin: 30,
+      tiempoMin: 40,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
       ingredientes: [
         {
           nombre: "plátano verde",
-          cantidad: "1 unidad grande",
+          cantidad: "1 unidad grande (unos 300 g)",
           clave: "platano verde"
         },
         {
@@ -871,7 +875,7 @@ var recetario_default = {
       ingredientes: [
         {
           nombre: "maduro (amarillo con manchas negras)",
-          cantidad: "1 unidad",
+          cantidad: "1 unidad (unos 250 g)",
           clave: "maduro"
         },
         {
@@ -893,13 +897,15 @@ var recetario_default = {
         "Dóralo en el sartén con el aceite a fuego medio, 4 minutos por lado.",
         "Pon el queso encima, tapa 1 minuto para que se ablande y sirve."
       ],
-      advertencias: [],
+      advertencias: [
+        "Coloca el maduro en el aceite caliente con cuidado, alejándolo de ti: puede salpicar."
+      ],
       tipo: "platano"
     },
     {
       id: "r-fideos-atun-tomate",
       titulo: "Fideos con atún y tomate",
-      tiempoMin: 20,
+      tiempoMin: 25,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -916,7 +922,7 @@ var recetario_default = {
         },
         {
           nombre: "tomate riñón",
-          cantidad: "1 unidad mediana",
+          cantidad: "1 unidad mediana (120 g)",
           clave: "tomate"
         },
         {
@@ -946,13 +952,16 @@ var recetario_default = {
         "Agrega el atún y mezcla 2 minutos.",
         "Incorpora los fideos, mezcla y sirve."
       ],
-      advertencias: [],
+      advertencias: [
+        "Escurre los fideos con cuidado y lejos de la cara: el vapor quema.",
+        "Guarda el atún que sobre en un recipiente con tapa (no en la lata), en la refrigeradora, y úsalo en 1–2 días."
+      ],
       tipo: "pasta"
     },
     {
       id: "r-sopa-fideo-papa",
       titulo: "Sopa de fideo con papa",
-      tiempoMin: 25,
+      tiempoMin: 30,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -974,7 +983,7 @@ var recetario_default = {
         },
         {
           nombre: "zanahoria",
-          cantidad: "½ unidad",
+          cantidad: "½ unidad (40 g)",
           clave: "zanahoria",
           opcional: true
         },
@@ -1004,7 +1013,10 @@ var recetario_default = {
         "Cocina a fuego medio 12 minutos, hasta que la papa esté suave.",
         "Agrega el fideo y cocina 4–5 minutos más. Termina con el cilantro, si tienes."
       ],
-      advertencias: [],
+      advertencias: [
+        "Pon el mango de la olla hacia adentro de la cocina para no golpearla.",
+        "Sirve y deja reposar 2 minutos: la sopa recién hecha quema."
+      ],
       tipo: "sopa"
     },
     {
@@ -1027,7 +1039,7 @@ var recetario_default = {
         },
         {
           nombre: "tomate riñón",
-          cantidad: "1 unidad",
+          cantidad: "1 unidad (120 g)",
           clave: "tomate"
         },
         {
@@ -1082,7 +1094,7 @@ var recetario_default = {
         },
         {
           nombre: "tomate riñón",
-          cantidad: "1 unidad",
+          cantidad: "1 unidad (120 g)",
           clave: "tomate"
         },
         {
@@ -1104,12 +1116,13 @@ var recetario_default = {
       ],
       utensilios: [],
       pasos: [
-        "Escurre el atún.",
+        "Escurre el atún (y enjuaga el choclo si es de lata).",
         "Pica el tomate y la cebolla en cuadritos.",
         "Mezcla todo con el choclo, sal, el jugo del limón (si tienes) y el aceite."
       ],
       advertencias: [
-        "Lava el tomate y la cebolla antes de picarlos: esta receta no se cocina."
+        "Lava el tomate, la cebolla y el limón antes de cortarlos: esta receta no se cocina.",
+        "Cómela enseguida o guárdala tapada en la refrigeradora hasta por 1 día; no la dejes más de 2 horas fuera."
       ],
       tipo: "ensalada"
     },
@@ -1133,7 +1146,7 @@ var recetario_default = {
         },
         {
           nombre: "guineo",
-          cantidad: "1 unidad",
+          cantidad: "1 unidad mediana",
           clave: "guineo"
         },
         {
@@ -1151,68 +1164,66 @@ var recetario_default = {
         "Agrega la avena y revuelve 5 minutos, hasta que espese.",
         "Sirve con el guineo en rodajas (y la canela, si tienes)."
       ],
-      advertencias: [],
+      advertencias: [
+        "No dejes la leche sola en el fuego: al hervir sube y se derrama."
+      ],
       tipo: "desayuno"
     },
     {
-      id: "r-sanduche-huevo-queso",
-      titulo: "Sánduche de huevo y queso",
+      id: "r-tostadas-aguacate-tomate",
+      titulo: "Tostadas de aguacate y tomate",
       tiempoMin: 10,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
       ingredientes: [
         {
-          nombre: "pan (de sal o enrollado)",
-          cantidad: "1 unidad",
+          nombre: "pan (de molde o de sal)",
+          cantidad: "2 rebanadas o 1 unidad",
           clave: "pan"
         },
         {
-          nombre: "huevo",
-          cantidad: "1 unidad",
-          clave: "huevo"
+          nombre: "aguacate",
+          cantidad: "½ unidad",
+          clave: "aguacate"
         },
         {
-          nombre: "queso",
-          cantidad: "1 tajada (25 g)",
-          clave: "queso"
+          nombre: "tomate riñón",
+          cantidad: "½ unidad (60 g)",
+          clave: "tomate"
         },
         {
-          nombre: "aceite",
-          cantidad: "1 cucharadita",
-          clave: "aceite"
+          nombre: "limón",
+          cantidad: "½ unidad",
+          clave: "limon",
+          opcional: true
         }
       ],
-      utensilios: [
-        "sarten"
-      ],
+      utensilios: [],
       pasos: [
-        "Fríe el huevo en el sartén con el aceite a fuego medio, 4 minutos, hasta que la yema esté firme.",
-        "Abre el pan y caliéntalo en el mismo sartén, 1 minuto por lado.",
-        "Arma el sánduche con el huevo y el queso."
+        "Lava el tomate y el limón. Corta el tomate en rodajas finas.",
+        "Aplasta el aguacate con un tenedor, con sal y unas gotas de limón (si tienes).",
+        "Si tienes sartén, tuesta el pan sin aceite a fuego medio, 1–2 minutos por lado.",
+        "Unta el aguacate sobre el pan y pon el tomate encima con una pizca de sal."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Si eres vegano o alérgico a la leche o al huevo, revisa la etiqueta del pan: algunos los contienen."
       ],
-      tipo: "sanduche"
+      tipo: "sanduche",
+      consejo: "Agrega un huevo duro en rodajas si quieres más proteína."
     },
     {
-      id: "r-arroz-atun",
-      titulo: "Arroz con atún",
-      tiempoMin: 15,
+      id: "r-locro-papa",
+      titulo: "Locro de papa exprés",
+      tiempoMin: 30,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
       ingredientes: [
         {
-          nombre: "arroz cocido",
-          cantidad: "1 taza (150 g)",
-          clave: "arroz"
-        },
-        {
-          nombre: "atún en lata",
-          cantidad: "1 lata (140 g), escurrido",
-          clave: "atun"
+          nombre: "papa chola",
+          cantidad: "2 unidades medianas (300 g)",
+          clave: "papa"
         },
         {
           nombre: "cebolla paiteña",
@@ -1220,32 +1231,59 @@ var recetario_default = {
           clave: "cebolla"
         },
         {
-          nombre: "arveja (congelada o cocida)",
-          cantidad: "¼ de taza (35 g)",
-          clave: "arveja",
+          nombre: "ajo",
+          cantidad: "1 diente",
+          clave: "ajo",
           opcional: true
         },
         {
+          nombre: "leche",
+          cantidad: "½ taza (125 ml)",
+          clave: "leche"
+        },
+        {
+          nombre: "queso fresco",
+          cantidad: "40 g",
+          clave: "queso"
+        },
+        {
           nombre: "aceite",
-          cantidad: "1 cucharada",
+          cantidad: "1 cucharadita",
           clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "2 tazas (500 ml)",
+          clave: "agua"
+        },
+        {
+          nombre: "cilantro picado",
+          cantidad: "1 cucharada",
+          clave: "cilantro",
+          opcional: true
         }
       ],
       utensilios: [
-        "sarten"
+        "olla"
       ],
       pasos: [
-        "Sofríe la cebolla picada con el aceite a fuego medio, 2 minutos (agrega la arveja, si tienes, y cocina 4 minutos más).",
-        "Agrega el atún y mezcla 2 minutos.",
-        "Incorpora el arroz y la sal, y mezcla 3 minutos."
+        "Pela las papas y córtalas en cubos de 2 cm; pica la cebolla (y el ajo) bien fino.",
+        "En la olla, sofríe la cebolla (y el ajo) con el aceite a fuego medio, 2 minutos.",
+        "Agrega las papas, el agua y sal; tapa y cocina a fuego medio 15–18 minutos, hasta que las papas se deshagan al presionarlas.",
+        "Aplasta la mitad de las papas con un tenedor dentro de la olla para espesar.",
+        "Baja a fuego bajo, agrega la leche y calienta 3 minutos moviendo, sin que hierva fuerte. Apaga, agrega el queso en cubos y el cilantro."
       ],
-      advertencias: [],
-      tipo: "arroz"
+      advertencias: [
+        "Mueve el locro al calentar la leche: se pega al fondo y puede salpicar.",
+        "Sirve y deja reposar 2 minutos: la sopa recién hecha quema."
+      ],
+      tipo: "sopa",
+      consejo: "Con aguacate en cubos queda como el locro tradicional."
     },
     {
       id: "r-papas-salchicha",
       titulo: "Salchipapa casera al sartén",
-      tiempoMin: 25,
+      tiempoMin: 30,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -1284,14 +1322,14 @@ var recetario_default = {
     {
       id: "r-tigrillo",
       titulo: "Tigrillo exprés",
-      tiempoMin: 30,
+      tiempoMin: 35,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
       ingredientes: [
         {
           nombre: "plátano verde",
-          cantidad: "1 unidad grande",
+          cantidad: "1 unidad grande (unos 300 g)",
           clave: "platano verde"
         },
         {
@@ -1351,12 +1389,12 @@ var recetario_default = {
         },
         {
           nombre: "pimiento",
-          cantidad: "½ unidad",
+          cantidad: "½ unidad (60 g)",
           clave: "pimiento"
         },
         {
           nombre: "zanahoria",
-          cantidad: "½ unidad",
+          cantidad: "½ unidad (40 g)",
           clave: "zanahoria",
           opcional: true
         },
@@ -1376,21 +1414,21 @@ var recetario_default = {
         "sarten"
       ],
       pasos: [
-        "Corta el pollo en tiras finas y ponle sal.",
+        "Corta el pollo en tiras finas (1 cm) en una tabla aparte y ponle sal.",
         "Cocínalo en el sartén con el aceite a fuego medio-alto, 7–8 minutos, hasta que no quede rosado por dentro.",
         "Agrega la cebolla y el pimiento en tiras (y la zanahoria en bastones finos y el ajo picado) y cocina 5 minutos.",
         "Sirve caliente; va bien con arroz."
       ],
       advertencias: [
-        "Cocina el pollo por completo: sin partes rosadas por dentro.",
-        "Lava la tabla, el cuchillo y tus manos después de tocar pollo crudo."
+        "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes.",
+        "No laves el pollo crudo: el agua esparce bacterias. Lava la tabla, el cuchillo y tus manos con jabón después de tocarlo."
       ],
       tipo: "salteado"
     },
     {
       id: "r-papa-huevo-aguacate",
       titulo: "Papa y huevo duro con aguacate",
-      tiempoMin: 20,
+      tiempoMin: 30,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -1471,16 +1509,18 @@ var recetario_default = {
       ],
       pasos: [
         "Sofríe la cebolla picada con el aceite a fuego medio, 2 minutos (si tienes).",
-        "Agrega el choclo y el arroz, y mezcla 3 minutos.",
+        "Agrega el choclo y el arroz, y mezcla 3–4 minutos, hasta que todo esté bien caliente.",
         "Apaga, agrega el queso en cubos, tapa 1 minuto para que se ablande y sirve."
       ],
-      advertencias: [],
+      advertencias: [
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+      ],
       tipo: "arroz"
     },
     {
       id: "r-fideos-mantequilla-queso",
       titulo: "Fideos con mantequilla y queso",
-      tiempoMin: 15,
+      tiempoMin: 20,
       dificultad: "facil",
       costoExtra: 0,
       porciones: 1,
@@ -1509,7 +1549,9 @@ var recetario_default = {
         "Escúrrelos y regrésalos a la olla con el fuego apagado.",
         "Mezcla con la mantequilla y el queso desmenuzado hasta que se derritan."
       ],
-      advertencias: [],
+      advertencias: [
+        "Escurre los fideos con cuidado y lejos de la cara: el vapor quema."
+      ],
       tipo: "pasta"
     },
     {
@@ -1882,13 +1924,25 @@ var estilosTexto = StyleSheet.create({
   etiqueta: { fontFamily: fuente.textoBold, fontSize: 12, letterSpacing: 0.8, textTransform: "uppercase", color: color.gris },
   fuerte: { fontFamily: fuente.textoBold, fontSize: 16, lineHeight: 22, color: color.carbon }
 });
+function useUnaVez(ms = 600) {
+  const ultimo = useRef2(0);
+  return useCallback(
+    (accion) => (...args) => {
+      const ahora = Date.now();
+      if (ahora - ultimo.current < ms) return;
+      ultimo.current = ahora;
+      return accion(...args);
+    },
+    [ms]
+  );
+}
 function Palabra({ texto, indice, cursiva, reducido }) {
   const v = useRef2(new Animated.Value(reducido ? 1 : 0)).current;
   useEffect2(() => {
     if (reducido) return;
     Animated.timing(v, { toValue: 1, duration: 520, delay: indice * 55, easing: Easing.bezier(0.2, 0.7, 0.2, 1), useNativeDriver: true }).start();
   }, [v, indice, reducido]);
-  return <Animated.Text style={[estilosTexto.display, cursiva && { fontFamily: fuente.tituloCursiva, color: color.rojo }, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }]}>
+  return <Animated.Text maxFontSizeMultiplier={1.3} style={[estilosTexto.display, cursiva && { fontFamily: fuente.tituloCursiva, color: color.rojo, paddingRight: 2 }, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }]}>
       {texto}{" "}
     </Animated.Text>;
 }
@@ -2044,8 +2098,8 @@ function ProveedorToast({ children }) {
   const mostrar = useCallback(
     (texto, acento = "") => {
       clearTimeout(timer.current);
-      setMsg({ texto, acento });
-      AccessibilityInfo.announceForAccessibility?.(texto);
+      setMsg((previo) => previo && previo.texto === texto ? previo : { texto, acento });
+      if (Platform.OS === "ios") AccessibilityInfo.announceForAccessibility?.(texto);
       Animated.timing(v, { toValue: 1, duration: t.media, useNativeDriver: true }).start();
       timer.current = setTimeout(() => Animated.timing(v, { toValue: 0, duration: t.media, useNativeDriver: true }).start(() => setMsg(null)), 2200);
     },
@@ -2058,7 +2112,7 @@ function ProveedorToast({ children }) {
     accessibilityLiveRegion="polite"
     style={{ position: "absolute", left: 16, right: 16, bottom: insets.bottom + 84, backgroundColor: color.carbon, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 16, flexDirection: "row", justifyContent: "space-between", opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}
   >
-          <Text style={{ fontFamily: fuente.textoSemi, fontSize: 14, color: color.crema, flex: 1 }}>{msg.texto}</Text>
+          <Text maxFontSizeMultiplier={1.4} style={{ fontFamily: fuente.textoSemi, fontSize: 14, color: color.crema, flex: 1 }}>{msg.texto}</Text>
           {msg.acento ? <Text style={{ color: color.mostaza, fontFamily: fuente.textoBold }}>{msg.acento}</Text> : null}
         </Animated.View>}
     </ContextoToast.Provider>;
@@ -2226,9 +2280,13 @@ function Despensa({ navigation }) {
   const nombres = new Set(despensa.map((i) => clave(i.nombre)));
   const rapidos = INGREDIENTES_FRECUENTES.filter((f) => !nombres.has(clave(f)));
   const suficientes = despensa.length >= LIMITES.minIngredientes;
+  function avisar(texto2) {
+    setMensaje(texto2);
+    if (texto2 && Platform3.OS === "ios") AccessibilityInfo2.announceForAccessibility?.(texto2);
+  }
   function intentar(valor) {
     const r = agregar(valor);
-    setMensaje(r.mensaje);
+    avisar(r.mensaje);
     if (r.ok) {
       setNuevo(r.item.id);
       vibrarSuave();
@@ -2291,7 +2349,7 @@ function Despensa({ navigation }) {
             <PlatoIlustrado tipo="otro" tamano={120} />
             <T v="lead" style={{ textAlign: "center" }}>Tu despensa está vacía. Agrega lo que tienes en casa.</T>
           </View5> : <View5 accessibilityLabel="Ingredientes en tu despensa">
-            {despensa.map((i) => <Fila key={i.id} item={i} nuevo={nuevo === i.id} destello={destello?.startsWith(`${i.id}:`) ? destello : null} onQuitar={(it) => setMensaje(quitar(it.id).mensaje)} />)}
+            {despensa.map((i) => <Fila key={i.id} item={i} nuevo={nuevo === i.id} destello={destello?.startsWith(`${i.id}:`) ? destello : null} onQuitar={(it) => avisar(quitar(it.id).mensaje)} />)}
           </View5>}
         <View5 style={estilos2.prefs}>
           <View5 style={{ flex: 1 }}>
@@ -2546,7 +2604,7 @@ function Recetas({ navigation, route }) {
         <Titular partes={r.origen === "recetario" ? ["Del recetario, ", { em: "para hoy." }] : ["Con lo que tienes, ", { em: "sale esto." }]} />
         <Pressable4 onPress={() => abrir(primera)} accessibilityRole="button" accessibilityLabel={`Ver receta: ${primera.titulo}, ${primera.tiempoMin} minutos`} style={({ pressed }) => ({ marginTop: 16, transform: [{ scale: pressed ? 0.985 : 1 }] })}>
           <FotoPlato tipo={primera.tipo} alto={250}>
-            {conteo > 0 && <View7 style={estilos4.sello}><Text5 style={estilos4.selloTexto}>Usa {conteo} de tus {nombres.length} ingredientes</Text5></View7>}
+            {conteo > 0 && <View7 style={estilos4.sello}><Text5 style={estilos4.selloTexto} maxFontSizeMultiplier={1.3}>Usa {conteo} de tus {nombres.length} ingredientes</Text5></View7>}
           </FotoPlato>
           <T v="titulo" style={{ marginTop: 14, marginBottom: 8 }}>{primera.titulo}</T>
           <View7 style={estilos4.meta}>
@@ -2560,7 +2618,7 @@ function Recetas({ navigation, route }) {
         {otras.length > 0 && <View7 style={estilos4.otras}>
             <T v="etiqueta" style={{ marginTop: 12, marginBottom: 2 }}>Otras ideas</T>
             {otras.map((o, i) => <Pressable4 key={o.id} onPress={() => abrir(o)} accessibilityRole="button" accessibilityLabel={`Ver receta: ${o.titulo}, ${o.tiempoMin} minutos`} style={({ pressed }) => [estilos4.fila, pressed && { backgroundColor: color.papel }]}>
-                <Text5 style={estilos4.numero}>{String(i + 2).padStart(2, "0")}</Text5>
+                <Text5 style={estilos4.numero} numberOfLines={1} maxFontSizeMultiplier={1.2} accessibilityElementsHidden importantForAccessibility="no">{String(i + 2).padStart(2, "0")}</Text5>
                 <View7 style={[estilos4.mini, { backgroundColor: TONOS[o.tipo] ?? TONOS.otro }]}><PlatoIlustrado tipo={o.tipo} tamano={36} /></View7>
                 <View7 style={{ flex: 1 }}>
                   <T v="fuerte">{o.titulo}</T>
@@ -2571,7 +2629,7 @@ function Recetas({ navigation, route }) {
           </View7>}
         <View7 style={{ alignItems: "center", marginTop: 16, gap: 4 }}>
           <Enlace titulo="↻ Ver otras ideas" onPress={pedir} accessibilityLabel="Ver otras ideas de recetas" />
-          <Text5 accessibilityLiveRegion="polite" style={estilos4.aviso}>{aviso}</Text5>
+          <Text5 accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4} style={estilos4.aviso}>{aviso}</Text5>
         </View7>
       </Pad>
     </Pantalla>;
@@ -2584,7 +2642,8 @@ var estilos4 = StyleSheet5.create({
   meta: { flexDirection: "row", flexWrap: "wrap", columnGap: 14, rowGap: 4, alignItems: "center" },
   otras: { marginTop: 22, borderTopWidth: 1.5, borderTopColor: color.carbon },
   fila: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: color.linea, minHeight: 66 },
-  numero: { fontFamily: fuente.tituloCursiva, fontSize: 26, color: color.rojo, width: 36 },
+  // Sin ancho fijo: con 36 px, «02» y «03» en cursiva se partían en dos líneas en iPhone (E-A2F-01).
+  numero: { fontFamily: fuente.tituloCursiva, fontSize: 24, lineHeight: 30, color: color.rojo, minWidth: 34, paddingRight: 2, flexShrink: 0 },
   mini: { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center" }
 });
 
@@ -2625,6 +2684,8 @@ function Detalle({ navigation, route }) {
   const insets = useSafeAreaInsets3();
   const toast = useToast();
   const [preguntar, setPreguntar] = useState7(false);
+  const unaVezFavorita = useUnaVez(600);
+  const unaVezRespuesta = useUnaVez(600);
   const receta = buscarReceta(route?.params?.id, estado);
   if (!receta) {
     return <Pantalla conPestanas={false}>
@@ -2641,15 +2702,15 @@ function Detalle({ navigation, route }) {
   const texto = [receta.titulo, ...receta.ingredientes.map((i) => i.nombre)].join(" ");
   const advertencias = [...receta.advertencias ?? []];
   if (PROTEINAS.test(texto) && !advertencias.some((a) => /cocci|cocin/i.test(a))) advertencias.push("Cocina por completo carnes, pollo, pescado y huevo antes de comer.");
-  function guardar() {
+  const guardar = unaVezFavorita(function guardar2() {
     alternarFavorita(receta);
     toast(favorita ? "Quitada de Favoritas" : "Guardada en Favoritas", favorita ? "" : "★");
-  }
-  function responder(util) {
+  });
+  const responder = unaVezRespuesta(function responder2(util) {
     registrarCocinada(receta, util);
     setPreguntar(false);
     toast("¡Registrado! Lo verás en Ajustes", "✓");
-  }
+  });
   return <Pantalla conPestanas={false} sinPadding dock={<Boton titulo="La cociné" onPress={() => setPreguntar(true)} accessibilityHint="Registra que preparaste esta receta" />}>
       <View8>
         <FotoPlato tipo={receta.tipo} alto={280 + insets.top} radio={0} tamano={200} />
@@ -2670,7 +2731,7 @@ function Detalle({ navigation, route }) {
         </View8>
         {receta.origen === "ia" && <AvisoIA>Generada con IA: puede contener errores. Revisa ingredientes y alergias antes de cocinar.</AvisoIA>}
         {receta.origen === "simulado" && <AvisoDemo>Receta de ejemplo: no fue generada por inteligencia artificial.</AvisoDemo>}
-        {receta.origen === "recetario" && <AvisoNeutro titulo="Recetario de CocinaU">Revisa igualmente los ingredientes si tienes alergias.</AvisoNeutro>}
+        {receta.origen === "recetario" && <AvisoNeutro titulo="Recetario de CocinaU">Receta escrita por el equipo, no generada por inteligencia artificial.{hayAlergias ? "" : " Revisa los ingredientes si tienes alergias."}</AvisoNeutro>}
         {hayAlergias && <AvisoIA>CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</AvisoIA>}
 
         <T v="seccion" accessibilityRole="header" style={{ marginTop: 10 }}>Ingredientes <Text6 style={{ fontFamily: fuente.texto, fontSize: 13, color: color.gris }}>· 1 porción</Text6></T>
@@ -2685,7 +2746,7 @@ function Detalle({ navigation, route }) {
                 </View8>
                 <View8 style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                   {e === "tiene" && <IcoCheck />}
-                  <Text6 style={[estilos5.estado, e === "tiene" && { color: color.verde }, e === "falta" && { color: color.borgona }]}>{etiqueta}</Text6>
+                  <Text6 maxFontSizeMultiplier={1.3} style={[estilos5.estado, e === "tiene" && { color: color.verde }, e === "falta" && { color: color.borgona }]}>{etiqueta}</Text6>
                 </View8>
               </View8>;
   })}
@@ -2694,7 +2755,7 @@ function Detalle({ navigation, route }) {
         <T v="seccion" accessibilityRole="header" style={{ marginTop: 10 }}>Paso a paso</T>
         <View8>
           {receta.pasos.map((p, k) => <View8 key={k} style={estilos5.paso} accessible accessibilityLabel={`Paso ${k + 1}: ${p}`}>
-              <Text6 style={estilos5.numPaso}>{k + 1}</Text6>
+              <Text6 style={estilos5.numPaso} numberOfLines={1} maxFontSizeMultiplier={1.2}>{k + 1}</Text6>
               <T style={{ flex: 1, fontSize: 15.5, lineHeight: 23 }}>{p}</T>
             </View8>)}
         </View8>
@@ -2717,7 +2778,7 @@ var estilos5 = StyleSheet6.create({
   ing: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: color.linea },
   estado: { fontFamily: fuente.textoBold, fontSize: 12, color: color.gris },
   paso: { flexDirection: "row", gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: color.linea },
-  numPaso: { fontFamily: fuente.tituloCursiva, fontSize: 30, lineHeight: 32, color: color.rojo, width: 36 },
+  numPaso: { fontFamily: fuente.tituloCursiva, fontSize: 30, lineHeight: 32, color: color.rojo, minWidth: 30, paddingRight: 2, flexShrink: 0 },
   chispa: { position: "absolute", width: 6, height: 6, borderRadius: 3, backgroundColor: color.mostaza }
 });
 
@@ -2727,6 +2788,7 @@ function Favoritas({ navigation }) {
   const { estado, alternarFavorita } = useCocinaU();
   const [confirmando, setConfirmando] = useState8(null);
   const toast = useToast();
+  const unaVez = useUnaVez(600);
   const favs = estado.favoritas;
   return <Pantalla>
       <Pad><T v="eyebrow" style={{ minHeight: 44, textAlignVertical: "center", paddingTop: 14 }}>Favoritas</T></Pad>
@@ -2748,11 +2810,11 @@ function Favoritas({ navigation }) {
                   </Pressable6>
                   {confirmando === f.id ? <View9 style={{ flexDirection: "row", gap: 6 }} accessibilityLabel={`Confirmar quitar ${f.titulo}`}>
                       <Pressable6 onPress={() => setConfirmando(null)} accessibilityRole="button" accessibilityLabel="Cancelar" style={estilos6.mini2}><Text7 style={estilos6.mini2Texto}>Cancelar</Text7></Pressable6>
-                      <Pressable6 onPress={() => {
+                      <Pressable6 onPress={unaVez(() => {
     alternarFavorita(f);
     setConfirmando(null);
     toast("Quitada de Favoritas");
-  }} accessibilityRole="button" accessibilityLabel="Quitar" style={[estilos6.mini2, { backgroundColor: color.borgona, borderColor: color.borgona }]}><Text7 style={[estilos6.mini2Texto, { color: "#fff" }]}>Quitar</Text7></Pressable6>
+  })} accessibilityRole="button" accessibilityLabel="Quitar" style={[estilos6.mini2, { backgroundColor: color.borgona, borderColor: color.borgona }]}><Text7 style={[estilos6.mini2Texto, { color: "#fff" }]}>Quitar</Text7></Pressable6>
                     </View9> : <Pressable6 onPress={() => setConfirmando(f.id)} accessibilityRole="button" accessibilityLabel={`Quitar ${f.titulo} de favoritas`} hitSlop={6} style={estilos6.quitar}><IcoX /></Pressable6>}
                 </View9>)}
             </View9>

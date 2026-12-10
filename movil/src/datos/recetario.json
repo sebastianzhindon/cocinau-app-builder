@@ -1,0 +1,1008 @@
+{
+ "_nota": "Recetario de respaldo v3 (revisión del agente, 2026-12-10): 21 recetas para 1 porción, tiempos que incluyen hervir agua y picar, cantidades con unidades y gramos aproximados, advertencias de cocción y manipulación segura, más variedad (locro de papa, tostadas de aguacate). Términos de Ecuador. NO es generado por IA. PENDIENTE: revisión humana definitiva del equipo.",
+ "recetas": [
+  {
+   "id": "r-arroz-huevo-frito",
+   "titulo": "Arroz con huevo frito",
+   "tiempoMin": 15,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "arroz cocido (sobrante)",
+     "cantidad": "1 taza (150 g)",
+     "clave": "arroz"
+    },
+    {
+     "nombre": "huevo",
+     "cantidad": "1 unidad",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "2 cucharaditas",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Calienta 1 cucharadita de aceite en el sartén a fuego medio y saltea el arroz 3 minutos, moviendo, hasta que esté caliente.",
+    "Sírvelo en el plato.",
+    "En el mismo sartén, con el resto del aceite, fríe el huevo a fuego medio 3–4 minutos, hasta que la clara esté blanca y firme.",
+    "Ponlo sobre el arroz y agrega sal."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+   ],
+   "tipo": "huevo",
+   "consejo": "Si no tienes arroz cocido, cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos."
+  },
+  {
+   "id": "r-huevos-pericos",
+   "titulo": "Huevos pericos",
+   "tiempoMin": 10,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "huevos",
+     "cantidad": "2 unidades",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad pequeña (90 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Bate los huevos con una pizca de sal en un plato hondo.",
+    "Pica la cebolla y el tomate en cuadritos.",
+    "Sofríelos en el sartén con el aceite a fuego medio, 3 minutos, hasta que la cebolla esté transparente.",
+    "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+   ],
+   "tipo": "huevo"
+  },
+  {
+   "id": "r-arroz-salteado-arveja",
+   "titulo": "Arroz salteado con huevo y arveja",
+   "tiempoMin": 25,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "arroz cocido",
+     "cantidad": "1 taza (150 g)",
+     "clave": "arroz"
+    },
+    {
+     "nombre": "huevo",
+     "cantidad": "1 unidad",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "arveja (congelada o cocida)",
+     "cantidad": "½ taza (70 g)",
+     "clave": "arveja"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Pica la cebolla en cuadritos.",
+    "Calienta el aceite en el sartén a fuego medio y sofríe la cebolla 2 minutos.",
+    "Agrega la arveja y cocina 4 minutos (si está congelada, 6 minutos).",
+    "Empuja todo a un lado, echa el huevo batido y revuélvelo 2 minutos, hasta que esté cocido.",
+    "Incorpora el arroz y la sal, y mezcla 3–4 minutos, hasta que el arroz esté bien caliente."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+   ],
+   "tipo": "arroz"
+  },
+  {
+   "id": "r-salchicha-encebollada",
+   "titulo": "Salchicha encebollada con arroz",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "arroz crudo",
+     "cantidad": "½ taza (100 g)",
+     "clave": "arroz"
+    },
+    {
+     "nombre": "salchichas tipo vienesa",
+     "cantidad": "2 unidades",
+     "clave": "salchicha"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad (120 g)",
+     "clave": "tomate",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "1 taza (250 ml) para el arroz",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla",
+    "sarten"
+   ],
+   "pasos": [
+    "Hierve el agua con sal en la olla, agrega el arroz, tapa y cocina a fuego bajo 18 minutos.",
+    "Mientras tanto, corta las salchichas en rodajas y la cebolla en tiras finas (pluma).",
+    "Sofríe la cebolla (y el tomate en cuadritos, si tienes) con el aceite a fuego medio, 3 minutos.",
+    "Agrega la salchicha y cocina 4–5 minutos, hasta que dore.",
+    "Sirve sobre el arroz."
+   ],
+   "advertencias": [
+    "Calienta la salchicha hasta que esté bien caliente por dentro.",
+    "Si el agua del arroz se seca antes de 18 minutos, agrega 2 cucharadas de agua caliente y baja el fuego."
+   ],
+   "tipo": "salteado"
+  },
+  {
+   "id": "r-tortilla-papa",
+   "titulo": "Tortilla de papa y cebolla",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "papa chola",
+     "cantidad": "1 unidad mediana (200 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "huevos",
+     "cantidad": "2 unidades",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "3 cucharadas",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Pela la papa y córtala en láminas finas (unos 3 mm).",
+    "Cocínala en el sartén con el aceite a fuego medio, tapada, 12 minutos, moviendo cada 3 minutos.",
+    "Agrega la cebolla picada y cocina 3 minutos más.",
+    "En un plato hondo, mezcla la papa con los huevos batidos y sal.",
+    "Vuelve al sartén a fuego bajo, tapado, 5 minutos; dale la vuelta con ayuda de un plato y cocina 3 minutos."
+   ],
+   "advertencias": [
+    "Comprueba que el centro esté firme al presionarlo con una cuchara; si sigue líquido, cocina tapado 2 minutos más.",
+    "Para darle la vuelta, usa un plato más grande que el sartén y hazlo sobre el lavabo: el aceite caliente puede gotear."
+   ],
+   "tipo": "tortilla"
+  },
+  {
+   "id": "r-bolon-queso",
+   "titulo": "Bolón de verde con queso",
+   "tiempoMin": 40,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "plátano verde",
+     "cantidad": "1 unidad grande (unos 300 g)",
+     "clave": "platano verde"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "60 g (½ taza desmenuzado)",
+     "clave": "queso"
+    },
+    {
+     "nombre": "mantequilla",
+     "cantidad": "1 cucharadita",
+     "clave": "mantequilla",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Corta las puntas del verde, hazle un corte a lo largo de la cáscara y pélalo. Córtalo en 3 trozos.",
+    "Cocínalo en agua con sal a fuego medio, 20–25 minutos, hasta que un tenedor entre sin esfuerzo.",
+    "Escúrrelo y aplástalo en caliente con un tenedor (con la mantequilla, si tienes).",
+    "Mezcla con el queso desmenuzado y forma 2 bolas apretándolas con las manos."
+   ],
+   "advertencias": [
+    "El verde recién cocinado quema: déjalo entibiar 1 minuto antes de formar las bolas."
+   ],
+   "tipo": "platano"
+  },
+  {
+   "id": "r-maduro-queso",
+   "titulo": "Maduro con queso al sartén",
+   "tiempoMin": 15,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "maduro (amarillo con manchas negras)",
+     "cantidad": "1 unidad (unos 250 g)",
+     "clave": "maduro"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "2 tajadas (50 g)",
+     "clave": "queso"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Pela el maduro y córtalo a lo largo en 3 tiras.",
+    "Dóralo en el sartén con el aceite a fuego medio, 4 minutos por lado.",
+    "Pon el queso encima, tapa 1 minuto para que se ablande y sirve."
+   ],
+   "advertencias": [
+    "Coloca el maduro en el aceite caliente con cuidado, alejándolo de ti: puede salpicar."
+   ],
+   "tipo": "platano"
+  },
+  {
+   "id": "r-fideos-atun-tomate",
+   "titulo": "Fideos con atún y tomate",
+   "tiempoMin": 25,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "fideo (tallarín o espagueti)",
+     "cantidad": "100 g",
+     "clave": "fideo"
+    },
+    {
+     "nombre": "atún en lata",
+     "cantidad": "1 lata (140 g), escurrido",
+     "clave": "atun"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad mediana (120 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "olla",
+    "sarten"
+   ],
+   "pasos": [
+    "Hierve 1 litro de agua con sal, agrega los fideos y cocínalos el tiempo del paquete (8–10 minutos). Escúrrelos.",
+    "Mientras tanto, pica la cebolla, el tomate (y el ajo) y sofríelos con el aceite a fuego medio, 4 minutos.",
+    "Agrega el atún y mezcla 2 minutos.",
+    "Incorpora los fideos, mezcla y sirve."
+   ],
+   "advertencias": [
+    "Escurre los fideos con cuidado y lejos de la cara: el vapor quema.",
+    "Guarda el atún que sobre en un recipiente con tapa (no en la lata), en la refrigeradora, y úsalo en 1–2 días."
+   ],
+   "tipo": "pasta"
+  },
+  {
+   "id": "r-sopa-fideo-papa",
+   "titulo": "Sopa de fideo con papa",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "fideo cabello de ángel",
+     "cantidad": "40 g",
+     "clave": "fideo"
+    },
+    {
+     "nombre": "papa chola",
+     "cantidad": "1 unidad pequeña (120 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "zanahoria",
+     "cantidad": "½ unidad (40 g)",
+     "clave": "zanahoria",
+     "opcional": true
+    },
+    {
+     "nombre": "cilantro picado",
+     "cantidad": "1 cucharada",
+     "clave": "cilantro",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharadita",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "3 tazas (750 ml)",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Sofríe la cebolla picada con el aceite en la olla, 2 minutos.",
+    "Agrega el agua, la papa en cubos (y la zanahoria en rodajas) y sal.",
+    "Cocina a fuego medio 12 minutos, hasta que la papa esté suave.",
+    "Agrega el fideo y cocina 4–5 minutos más. Termina con el cilantro, si tienes."
+   ],
+   "advertencias": [
+    "Pon el mango de la olla hacia adentro de la cocina para no golpearla.",
+    "Sirve y deja reposar 2 minutos: la sopa recién hecha quema."
+   ],
+   "tipo": "sopa"
+  },
+  {
+   "id": "r-menestra-lenteja",
+   "titulo": "Menestra de lenteja",
+   "tiempoMin": 45,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "lenteja",
+     "cantidad": "½ taza (90 g)",
+     "clave": "lenteja"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad (120 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "2½ tazas (625 ml)",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Lava la lenteja y retira las piedritas.",
+    "En la olla, sofríe la cebolla, el tomate (y el ajo) bien picados con el aceite, 3 minutos.",
+    "Agrega la lenteja y el agua. Cocina tapado a fuego medio-bajo 30–35 minutos, moviendo a ratos, hasta que la lenteja esté suave.",
+    "Agrega sal al final y cocina destapado 3 minutos más si quieres que espese."
+   ],
+   "advertencias": [
+    "Si se seca antes de estar suave, agrega ½ taza de agua caliente."
+   ],
+   "tipo": "menestra",
+   "consejo": "Queda bien con arroz: es el clásico arroz con menestra."
+  },
+  {
+   "id": "r-ensalada-atun-choclo",
+   "titulo": "Ensalada de atún con choclo",
+   "tiempoMin": 10,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "atún en lata",
+     "cantidad": "1 lata (140 g), escurrido",
+     "clave": "atun"
+    },
+    {
+     "nombre": "choclo cocido o de lata",
+     "cantidad": "½ taza (80 g)",
+     "clave": "choclo"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad (120 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "limón",
+     "cantidad": "1 unidad",
+     "clave": "limon",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharadita",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [],
+   "pasos": [
+    "Escurre el atún (y enjuaga el choclo si es de lata).",
+    "Pica el tomate y la cebolla en cuadritos.",
+    "Mezcla todo con el choclo, sal, el jugo del limón (si tienes) y el aceite."
+   ],
+   "advertencias": [
+    "Lava el tomate, la cebolla y el limón antes de cortarlos: esta receta no se cocina.",
+    "Cómela enseguida o guárdala tapada en la refrigeradora hasta por 1 día; no la dejes más de 2 horas fuera."
+   ],
+   "tipo": "ensalada"
+  },
+  {
+   "id": "r-avena-guineo",
+   "titulo": "Avena con guineo",
+   "tiempoMin": 10,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "avena en hojuelas",
+     "cantidad": "½ taza (40 g)",
+     "clave": "avena"
+    },
+    {
+     "nombre": "leche",
+     "cantidad": "1 taza (250 ml)",
+     "clave": "leche"
+    },
+    {
+     "nombre": "guineo",
+     "cantidad": "1 unidad mediana",
+     "clave": "guineo"
+    },
+    {
+     "nombre": "canela en polvo",
+     "cantidad": "1 pizca",
+     "clave": "canela",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Calienta la leche en la olla a fuego medio, sin dejar que hierva fuerte.",
+    "Agrega la avena y revuelve 5 minutos, hasta que espese.",
+    "Sirve con el guineo en rodajas (y la canela, si tienes)."
+   ],
+   "advertencias": [
+    "No dejes la leche sola en el fuego: al hervir sube y se derrama."
+   ],
+   "tipo": "desayuno"
+  },
+  {
+   "id": "r-tostadas-aguacate-tomate",
+   "titulo": "Tostadas de aguacate y tomate",
+   "tiempoMin": 10,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "pan (de molde o de sal)",
+     "cantidad": "2 rebanadas o 1 unidad",
+     "clave": "pan"
+    },
+    {
+     "nombre": "aguacate",
+     "cantidad": "½ unidad",
+     "clave": "aguacate"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "limón",
+     "cantidad": "½ unidad",
+     "clave": "limon",
+     "opcional": true
+    }
+   ],
+   "utensilios": [],
+   "pasos": [
+    "Lava el tomate y el limón. Corta el tomate en rodajas finas.",
+    "Aplasta el aguacate con un tenedor, con sal y unas gotas de limón (si tienes).",
+    "Si tienes sartén, tuesta el pan sin aceite a fuego medio, 1–2 minutos por lado.",
+    "Unta el aguacate sobre el pan y pon el tomate encima con una pizca de sal."
+   ],
+   "advertencias": [
+    "Si eres vegano o alérgico a la leche o al huevo, revisa la etiqueta del pan: algunos los contienen."
+   ],
+   "tipo": "sanduche",
+   "consejo": "Agrega un huevo duro en rodajas si quieres más proteína."
+  },
+  {
+   "id": "r-locro-papa",
+   "titulo": "Locro de papa exprés",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "papa chola",
+     "cantidad": "2 unidades medianas (300 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "leche",
+     "cantidad": "½ taza (125 ml)",
+     "clave": "leche"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "40 g",
+     "clave": "queso"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharadita",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "2 tazas (500 ml)",
+     "clave": "agua"
+    },
+    {
+     "nombre": "cilantro picado",
+     "cantidad": "1 cucharada",
+     "clave": "cilantro",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Pela las papas y córtalas en cubos de 2 cm; pica la cebolla (y el ajo) bien fino.",
+    "En la olla, sofríe la cebolla (y el ajo) con el aceite a fuego medio, 2 minutos.",
+    "Agrega las papas, el agua y sal; tapa y cocina a fuego medio 15–18 minutos, hasta que las papas se deshagan al presionarlas.",
+    "Aplasta la mitad de las papas con un tenedor dentro de la olla para espesar.",
+    "Baja a fuego bajo, agrega la leche y calienta 3 minutos moviendo, sin que hierva fuerte. Apaga, agrega el queso en cubos y el cilantro."
+   ],
+   "advertencias": [
+    "Mueve el locro al calentar la leche: se pega al fondo y puede salpicar.",
+    "Sirve y deja reposar 2 minutos: la sopa recién hecha quema."
+   ],
+   "tipo": "sopa",
+   "consejo": "Con aguacate en cubos queda como el locro tradicional."
+  },
+  {
+   "id": "r-papas-salchicha",
+   "titulo": "Salchipapa casera al sartén",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "papa chola",
+     "cantidad": "2 unidades medianas (400 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "salchichas tipo vienesa",
+     "cantidad": "2 unidades",
+     "clave": "salchicha"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "3 cucharadas",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Pela las papas, córtalas en bastones de 1 cm y sécalas con una toalla limpia.",
+    "Cocínalas en el sartén con el aceite a fuego medio, tapadas, 12 minutos, volteándolas cada 4 minutos.",
+    "Destapa y dóralas 5 minutos más.",
+    "Agrega la salchicha en rodajas y cocina 4 minutos. Escurre en papel y sala."
+   ],
+   "advertencias": [
+    "Calienta la salchicha hasta que esté bien caliente por dentro.",
+    "Seca bien las papas: el agua hace que el aceite salpique."
+   ],
+   "tipo": "papas"
+  },
+  {
+   "id": "r-tigrillo",
+   "titulo": "Tigrillo exprés",
+   "tiempoMin": 35,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "plátano verde",
+     "cantidad": "1 unidad grande (unos 300 g)",
+     "clave": "platano verde"
+    },
+    {
+     "nombre": "huevo",
+     "cantidad": "1 unidad",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "50 g",
+     "clave": "queso"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "olla",
+    "sarten"
+   ],
+   "pasos": [
+    "Pela el verde, córtalo en trozos y cocínalo en agua con sal, 20 minutos.",
+    "Escúrrelo y aplástalo con un tenedor, dejando algunos trozos.",
+    "En el sartén, sofríe la cebolla con el aceite 2 minutos (si tienes), agrega el verde y luego el huevo batido; revuelve 3 minutos, hasta que el huevo esté cocido.",
+    "Agrega el queso desmenuzado y mezcla 1 minuto."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+   ],
+   "tipo": "platano"
+  },
+  {
+   "id": "r-pollo-salteado",
+   "titulo": "Pollo salteado con verduras",
+   "tiempoMin": 25,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "pechuga de pollo",
+     "cantidad": "150 g",
+     "clave": "pollo"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "pimiento",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "pimiento"
+    },
+    {
+     "nombre": "zanahoria",
+     "cantidad": "½ unidad (40 g)",
+     "clave": "zanahoria",
+     "opcional": true
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Corta el pollo en tiras finas (1 cm) en una tabla aparte y ponle sal.",
+    "Cocínalo en el sartén con el aceite a fuego medio-alto, 7–8 minutos, hasta que no quede rosado por dentro.",
+    "Agrega la cebolla y el pimiento en tiras (y la zanahoria en bastones finos y el ajo picado) y cocina 5 minutos.",
+    "Sirve caliente; va bien con arroz."
+   ],
+   "advertencias": [
+    "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes.",
+    "No laves el pollo crudo: el agua esparce bacterias. Lava la tabla, el cuchillo y tus manos con jabón después de tocarlo."
+   ],
+   "tipo": "salteado"
+  },
+  {
+   "id": "r-papa-huevo-aguacate",
+   "titulo": "Papa y huevo duro con aguacate",
+   "tiempoMin": 30,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "papa chola",
+     "cantidad": "1 unidad mediana (200 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "huevo",
+     "cantidad": "1 unidad",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "aguacate",
+     "cantidad": "½ unidad",
+     "clave": "aguacate"
+    },
+    {
+     "nombre": "limón",
+     "cantidad": "½ unidad",
+     "clave": "limon",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Pon la papa entera en la olla con agua fría y sal; cuando hierva, cocina 15–18 minutos.",
+    "Agrega el huevo a la misma olla en los últimos 10 minutos.",
+    "Pasa el huevo a agua fría 1 minuto; pela la papa y el huevo y córtalos en trozos.",
+    "Sirve con el aguacate en cubos, sal y unas gotas de limón (si tienes)."
+   ],
+   "advertencias": [
+    "Cocina el huevo al menos 10 minutos desde que hierve para que la yema quede firme."
+   ],
+   "tipo": "ensalada"
+  },
+  {
+   "id": "r-arroz-choclo-queso",
+   "titulo": "Arroz con choclo y queso",
+   "tiempoMin": 15,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "arroz cocido",
+     "cantidad": "1 taza (150 g)",
+     "clave": "arroz"
+    },
+    {
+     "nombre": "choclo cocido o de lata",
+     "cantidad": "½ taza (80 g)",
+     "clave": "choclo"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "50 g",
+     "clave": "queso"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharadita",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Sofríe la cebolla picada con el aceite a fuego medio, 2 minutos (si tienes).",
+    "Agrega el choclo y el arroz, y mezcla 3–4 minutos, hasta que todo esté bien caliente.",
+    "Apaga, agrega el queso en cubos, tapa 1 minuto para que se ablande y sirve."
+   ],
+   "advertencias": [
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+   ],
+   "tipo": "arroz"
+  },
+  {
+   "id": "r-fideos-mantequilla-queso",
+   "titulo": "Fideos con mantequilla y queso",
+   "tiempoMin": 20,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "fideo (tallarín o espagueti)",
+     "cantidad": "100 g",
+     "clave": "fideo"
+    },
+    {
+     "nombre": "mantequilla",
+     "cantidad": "1 cucharada (15 g)",
+     "clave": "mantequilla"
+    },
+    {
+     "nombre": "queso (fresco o mozzarella)",
+     "cantidad": "40 g",
+     "clave": "queso"
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Hierve 1 litro de agua con sal y cocina los fideos el tiempo del paquete (8–10 minutos).",
+    "Escúrrelos y regrésalos a la olla con el fuego apagado.",
+    "Mezcla con la mantequilla y el queso desmenuzado hasta que se derritan."
+   ],
+   "advertencias": [
+    "Escurre los fideos con cuidado y lejos de la cara: el vapor quema."
+   ],
+   "tipo": "pasta"
+  },
+  {
+   "id": "r-huevo-taza-microondas",
+   "titulo": "Huevo en taza al microondas",
+   "tiempoMin": 5,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "huevos",
+     "cantidad": "2 unidades",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "leche",
+     "cantidad": "1 cucharada",
+     "clave": "leche",
+     "opcional": true
+    },
+    {
+     "nombre": "queso",
+     "cantidad": "1 tajada (25 g)",
+     "clave": "queso",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "microondas"
+   ],
+   "pasos": [
+    "Bate los huevos con sal (y la leche, si tienes) en una taza apta para microondas.",
+    "Calienta 40 segundos, revuelve con un tenedor y calienta 30–40 segundos más.",
+    "Si queda parte líquida, calienta de 10 en 10 segundos. Agrega el queso y espera 1 minuto."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+    "Usa una taza apta para microondas y tómala con un paño: el borde quema."
+   ],
+   "tipo": "huevo"
+  }
+ ]
+}
