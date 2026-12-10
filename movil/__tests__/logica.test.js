@@ -112,3 +112,57 @@ describe('TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil', () => {
     expect(r.codigo).toBe('TIEMPO_AGOTADO')
   })
 })
+
+describe('TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia del recetario', () => {
+  const { consejoPermitido, limpiarRecomendaciones, sugerenciasPermitidas } = require('../src/lib/recomendaciones.js')
+  const { filtrarRecetas, terminosRestringidos } = require('../src/compartido/filtros.js')
+  const { mencionaTermino } = require('../src/compartido/texto.js')
+  const restricciones = require('../src/compartido/restricciones.js').default
+  const TODAS = [
+    ...Object.keys(restricciones.alergias).map((a) => ({ ...P, alergias: [a] })),
+    ...Object.keys(restricciones.dietas).map((d) => ({ ...P, dieta: [d] })),
+  ]
+
+  it('un consejo con huevo se oculta para veganos y alérgicos al huevo, y se muestra a los demás', () => {
+    const c = 'Agrega un huevo duro en rodajas si quieres más proteína.'
+    expect(consejoPermitido(c, { ...P, dieta: ['vegano'] })).toBeNull()
+    expect(consejoPermitido(c, { ...P, alergias: ['huevo'] })).toBeNull()
+    expect(consejoPermitido(c, { ...P, dieta: ['sin_gluten'] })).toBe(c)
+    expect(limpiarRecomendaciones({ titulo: 'x', consejo: c }, { ...P, dieta: ['vegano'] })).not.toHaveProperty('consejo')
+  })
+
+  it('ningún consejo del recetario nombra algo restringido cuando la receta sí es apta (13 perfiles de dieta/alergia)', () => {
+    for (const prefs of TODAS) {
+      for (const r of filtrarRecetas(RECETARIO, { ...prefs, tiempoMax: 0, utensilios: [] }).aceptadas) {
+        if (!r.consejo) continue
+        const choca = terminosRestringidos(prefs).filter(({ termino }) => mencionaTermino(r.consejo, termino))
+        expect([r.id, JSON.stringify(prefs.alergias.concat(prefs.dieta)), choca]).toEqual([r.id, JSON.stringify(prefs.alergias.concat(prefs.dieta)), []])
+      }
+    }
+  })
+
+  it('IA: el consejo que nombra un alérgeno se quita y las sugerencias de compra se filtran', async () => {
+    const conConsejo = { ...recetaIA, consejo: 'Espolvorea maní tostado.' }
+    let r = await pedirRecetas(['arroz', 'huevo'], { ...P, alergias: ['mani'] }, { fetchFn: async () => resp({ origen: 'ia', recetas: [conConsejo], sugerencias: [] }), apiUrl: 'https://x.test' })
+    expect(r.estado).toBe('ok')
+    expect(r.recetas[0]).not.toHaveProperty('consejo')
+    r = await pedirRecetas(['arroz', 'agua'], { ...P, alergias: ['mani', 'leche'] }, { fetchFn: async () => resp({ origen: 'ia', recetas: [], sugerencias: ['maní', 'queso', 'cebolla'] }), apiUrl: 'https://x.test' })
+    expect(r.sugerencias).toEqual(['cebolla'])
+    expect(sugerenciasPermitidas(['huevo', 'papa'], { ...P, dieta: ['vegano'] })).toEqual(['papa'])
+  })
+
+  it('coherencia: cada ingrediente se usa en los pasos y lo que nombran los pasos está en los ingredientes', () => {
+    const clave = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    const ALIMENTOS = ['huevo', 'queso', 'leche', 'cebolla', 'tomate', 'ajo', 'arroz', 'papa', 'fideo', 'atun', 'salchicha', 'pollo', 'arveja', 'choclo', 'zanahoria', 'pimiento', 'cilantro', 'limon', 'aguacate', 'avena', 'guineo', 'canela', 'mantequilla', 'lenteja', 'verde', 'maduro', 'agua']
+    for (const r of RECETARIO) {
+      const ings = clave(r.ingredientes.map((i) => `${i.nombre} ${i.clave}`).join(' '))
+      const pasos = clave(r.pasos.join(' '))
+      for (const a of ALIMENTOS) if (new RegExp(`\\b${a}`).test(pasos)) expect([r.id, a, new RegExp(`\\b${a}`).test(ings)]).toEqual([r.id, a, true])
+      for (const i of r.ingredientes) {
+        const raiz = clave(i.clave).split(' ').map((w) => w.slice(0, 5))
+        expect([r.id, i.nombre, raiz.some((w) => pasos.includes(w))]).toEqual([r.id, i.nombre, true])
+      }
+      expect([r.id, r.porciones]).toEqual([r.id, 1])
+    }
+  })
+})

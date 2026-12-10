@@ -1,4 +1,4 @@
-# Jest movil/ — 2026-12-10T11:54:06-05:00 — Node v22.23.5 — entorno Jest (jest-expo), NO dispositivo
+# Jest movil/ — 2026-12-10T13:08:56-05:00 — Node v22.23.5 — entorno Jest (jest-expo), NO dispositivo. Config de despliegue simulada (API_URL vacía) en las pruebas.
 
 movil/__tests__/ia.test.js
   ✓ TM-11 · HU-05 IA a través del servidor › muestra «Generadas con IA», envía la cabecera móvil y no confunde con el modo demostración
@@ -16,6 +16,8 @@ movil/__tests__/pulido.test.js
   ✓ TM-17 · diseño y acciones sin duplicar › receta del recetario: dice que no es IA y no repite el aviso de alergias
   ✓ TM-18 · persistencia y navegación de las seis pantallas › ingredientes, preferencias y favoritas sobreviven a cerrar y abrir la app
   ✓ TM-18 · persistencia y navegación de las seis pantallas › las seis pantallas se abren y se puede volver de las apiladas
+  ✓ TM-21 · el detalle oculta consejos incompatibles (también en favoritas antiguas) › favorita guardada con un consejo de huevo: no se muestra a una persona vegana
+  ✓ TM-21 · el detalle oculta consejos incompatibles (también en favoritas antiguas) › sin restricciones, el consejo actual sí se muestra
 
 movil/__tests__/interfaz.test.js
   ✓ TM-04 · HU-01/HU-02 despensa y persistencia › agrega, avisa duplicados, quita y conserva tras reabrir la app
@@ -43,6 +45,10 @@ movil/__tests__/logica.test.js
   ✓ TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil › sin servidor configurado → modo demostración local identificado (no IA)
   ✓ TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil › errores → recetario con mensaje: 503 pausa, 426 actualizar, red caída
   ✓ TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil › tiempo agotado → recetario
+  ✓ TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia del recetario › un consejo con huevo se oculta para veganos y alérgicos al huevo, y se muestra a los demás
+  ✓ TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia del recetario › ningún consejo del recetario nombra algo restringido cuando la receta sí es apta (13 perfiles de dieta/alergia)
+  ✓ TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia del recetario › IA: el consejo que nombra un alérgeno se quita y las sugerencias de compra se filtran
+  ✓ TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia del recetario › coherencia: cada ingrediente se usa en los pasos y lo que nombran los pasos está en los ingredientes
 
 movil/__tests__/movimiento.test.js
   ✓ TM-15 · accesibilidad: «reducir movimiento» › con reducir movimiento, los titulares se ven desde el primer fotograma (sin animación)
@@ -51,4 +57,4 @@ movil/__tests__/movimiento.test.js
 movil/__tests__/humo.test.js
   ✓ la app monta y muestra Mi despensa
 
-Tests: 39 passed, 39 total · Suites: 6/6
+Tests: 45 passed, 45 total · Suites: 6/6

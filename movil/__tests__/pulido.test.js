@@ -128,3 +128,21 @@ describe('TM-18 · persistencia y navegación de las seis pantallas', () => {
     expect(vistas).toEqual([true, true, true, true, true, true])
   })
 })
+
+describe('TM-21 · el detalle oculta consejos incompatibles (también en favoritas antiguas)', () => {
+  it('favorita guardada con un consejo de huevo: no se muestra a una persona vegana', async () => {
+    const vieja = { ...RECETARIO.find((r) => r.id === 'r-tostadas-aguacate-tomate'), origen: 'recetario', consejo: 'Agrega un huevo duro en rodajas si quieres más proteína.' }
+    const prefs = { ...require('../src/lib/almacen.js').estadoInicial().preferencias, dieta: ['vegano'] }
+    await montar({ favoritas: [vieja], preferencias: prefs })
+    await irA('Favoritas')
+    await fireEvent.press(await screen.findByRole('button', { name: /^Ver receta:/ }))
+    expect(await screen.findByText('Tostadas de aguacate y tomate')).toBeTruthy()
+    expect(screen.queryByText(/huevo duro/)).toBeNull()
+  })
+  it('sin restricciones, el consejo actual sí se muestra', async () => {
+    await montar({ favoritas: [{ ...RECETARIO.find((r) => r.id === 'r-tostadas-aguacate-tomate'), origen: 'recetario' }] })
+    await irA('Favoritas')
+    await fireEvent.press(await screen.findByRole('button', { name: /^Ver receta:/ }))
+    expect(await screen.findByText(/cebolla paiteña o unas hojas de cilantro/)).toBeTruthy()
+  })
+})

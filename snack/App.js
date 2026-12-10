@@ -1,7 +1,7 @@
 // CocinaU · Menos vueltas. Más sabor. — versión para Expo Snack (SDK 58).
 // GENERADO con `node herramientas/preparar-snack.mjs` a partir de movil/ (fuente de verdad, con pruebas).
 // No edites este archivo en Snack: cambia movil/ y vuelve a generar. Para conectar el servidor edita config.js.
-// Huella: 79592cff228d · Sin claves de API.
+// Huella: a53a663eda55 · Sin claves de API.
 import { useEffect as useEffect6 } from "react";
 import { ActivityIndicator, StatusBar, View as View12 } from "react-native";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
@@ -589,7 +589,7 @@ function despensaPermitida(despensa, prefs) {
 
 // src/datos/recetario.json
 var recetario_default = {
-  _nota: "Recetario de respaldo v3 (revisión del agente, 2026-12-10): 21 recetas para 1 porción, tiempos que incluyen hervir agua y picar, cantidades con unidades y gramos aproximados, advertencias de cocción y manipulación segura, más variedad (locro de papa, tostadas de aguacate). Términos de Ecuador. NO es generado por IA. PENDIENTE: revisión humana definitiva del equipo.",
+  _nota: "Recetario de respaldo v3.1 (revisión del agente, 2026-12-10): 21 recetas para 1 porción; tiempos que incluyen hervir agua y picar; ingredientes coherentes con los pasos (incluida el agua); advertencias de cocción y manipulación segura (huevo firme, pollo sin partes rosadas, arroz sobrante, queso fresco pasteurizado); consejos compatibles con dietas y alergias (además se ocultan en la app si mencionan algo restringido). NO es generado por IA. PENDIENTE: revisión gastronómica humana del equipo.",
   recetas: [
     {
       id: "r-arroz-huevo-frito",
@@ -621,7 +621,7 @@ var recetario_default = {
       pasos: [
         "Calienta 1 cucharadita de aceite en el sartén a fuego medio y saltea el arroz 3 minutos, moviendo, hasta que esté caliente.",
         "Sírvelo en el plato.",
-        "En el mismo sartén, con el resto del aceite, fríe el huevo a fuego medio 3–4 minutos, hasta que la clara esté blanca y firme.",
+        "En el mismo sartén, con el resto del aceite, fríe el huevo a fuego medio 4 minutos; dale la vuelta y cocina 1–2 minutos más, hasta que la clara y la yema estén firmes.",
         "Ponlo sobre el arroz y agrega sal."
       ],
       advertencias: [
@@ -629,7 +629,7 @@ var recetario_default = {
         "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
       ],
       tipo: "huevo",
-      consejo: "Si no tienes arroz cocido, cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos."
+      consejo: "Si no tienes arroz cocido y tienes olla: cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos, y úsalo enseguida."
     },
     {
       id: "r-huevos-pericos",
@@ -712,7 +712,7 @@ var recetario_default = {
         "sarten"
       ],
       pasos: [
-        "Pica la cebolla en cuadritos.",
+        "Pica la cebolla en cuadritos y bate el huevo con una pizca de sal.",
         "Calienta el aceite en el sartén a fuego medio y sofríe la cebolla 2 minutos.",
         "Agrega la arveja y cocina 4 minutos (si está congelada, 6 minutos).",
         "Empuja todo a un lado, echa el huevo batido y revuélvelo 2 minutos, hasta que esté cocido.",
@@ -816,8 +816,8 @@ var recetario_default = {
       pasos: [
         "Pela la papa y córtala en láminas finas (unos 3 mm).",
         "Cocínala en el sartén con el aceite a fuego medio, tapada, 12 minutos, moviendo cada 3 minutos.",
-        "Agrega la cebolla picada y cocina 3 minutos más.",
-        "En un plato hondo, mezcla la papa con los huevos batidos y sal.",
+        "Agrega la cebolla picada en cuadritos y cocina 3 minutos más. Mientras tanto, bate los huevos con sal en un plato hondo.",
+        "Pasa la papa y la cebolla al plato con los huevos (deja el exceso de aceite en el sartén, solo 1 cucharadita) y mezcla.",
         "Vuelve al sartén a fuego bajo, tapado, 5 minutos; dale la vuelta con ayuda de un plato y cocina 3 minutos."
       ],
       advertencias: [
@@ -849,6 +849,11 @@ var recetario_default = {
           cantidad: "1 cucharadita",
           clave: "mantequilla",
           opcional: true
+        },
+        {
+          nombre: "agua",
+          cantidad: "1 litro (para cocinar el verde)",
+          clave: "agua"
         }
       ],
       utensilios: [
@@ -856,12 +861,13 @@ var recetario_default = {
       ],
       pasos: [
         "Corta las puntas del verde, hazle un corte a lo largo de la cáscara y pélalo. Córtalo en 3 trozos.",
-        "Cocínalo en agua con sal a fuego medio, 20–25 minutos, hasta que un tenedor entre sin esfuerzo.",
+        "Cocínalo en el agua con sal a fuego medio, 20–25 minutos, hasta que un tenedor entre sin esfuerzo.",
         "Escúrrelo y aplástalo en caliente con un tenedor (con la mantequilla, si tienes).",
         "Mezcla con el queso desmenuzado y forma 2 bolas apretándolas con las manos."
       ],
       advertencias: [
-        "El verde recién cocinado quema: déjalo entibiar 1 minuto antes de formar las bolas."
+        "El verde recién cocinado quema: déjalo entibiar 1 minuto antes de formar las bolas.",
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "platano"
     },
@@ -898,7 +904,8 @@ var recetario_default = {
         "Pon el queso encima, tapa 1 minuto para que se ablande y sirve."
       ],
       advertencias: [
-        "Coloca el maduro en el aceite caliente con cuidado, alejándolo de ti: puede salpicar."
+        "Coloca el maduro en el aceite caliente con cuidado, alejándolo de ti: puede salpicar.",
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "platano"
     },
@@ -940,6 +947,11 @@ var recetario_default = {
           nombre: "aceite",
           cantidad: "1 cucharada",
           clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "1 litro (para los fideos)",
+          clave: "agua"
         }
       ],
       utensilios: [
@@ -1009,7 +1021,7 @@ var recetario_default = {
       ],
       pasos: [
         "Sofríe la cebolla picada con el aceite en la olla, 2 minutos.",
-        "Agrega el agua, la papa en cubos (y la zanahoria en rodajas) y sal.",
+        "Agrega el agua, la papa pelada en cubos de 2 cm (y la zanahoria en rodajas) y sal.",
         "Cocina a fuego medio 12 minutos, hasta que la papa esté suave.",
         "Agrega el fideo y cocina 4–5 minutos más. Termina con el cilantro, si tienes."
       ],
@@ -1072,7 +1084,7 @@ var recetario_default = {
         "Si se seca antes de estar suave, agrega ½ taza de agua caliente."
       ],
       tipo: "menestra",
-      consejo: "Queda bien con arroz: es el clásico arroz con menestra."
+      consejo: "Acompáñala con arroz: es el clásico arroz con menestra."
     },
     {
       id: "r-ensalada-atun-choclo",
@@ -1167,7 +1179,8 @@ var recetario_default = {
       advertencias: [
         "No dejes la leche sola en el fuego: al hervir sube y se derrama."
       ],
-      tipo: "desayuno"
+      tipo: "desayuno",
+      consejo: "Si no tomas leche de vaca, prepárala con agua (1 taza) o con una bebida vegetal sin azúcar."
     },
     {
       id: "r-tostadas-aguacate-tomate",
@@ -1207,10 +1220,11 @@ var recetario_default = {
         "Unta el aguacate sobre el pan y pon el tomate encima con una pizca de sal."
       ],
       advertencias: [
-        "Si eres vegano o alérgico a la leche o al huevo, revisa la etiqueta del pan: algunos los contienen."
+        "Si eres vegano o alérgico a la leche o al huevo, revisa la etiqueta del pan: algunos los contienen.",
+        "Si eres celíaco o sin gluten, usa pan sin gluten certificado: el pan común tiene trigo."
       ],
       tipo: "sanduche",
-      consejo: "Agrega un huevo duro en rodajas si quieres más proteína."
+      consejo: "Con unas rodajas finas de cebolla paiteña o unas hojas de cilantro queda más fresca."
     },
     {
       id: "r-locro-papa",
@@ -1275,10 +1289,11 @@ var recetario_default = {
       ],
       advertencias: [
         "Mueve el locro al calentar la leche: se pega al fondo y puede salpicar.",
-        "Sirve y deja reposar 2 minutos: la sopa recién hecha quema."
+        "Sirve y deja reposar 2 minutos: la sopa recién hecha quema.",
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "sopa",
-      consejo: "Con aguacate en cubos queda como el locro tradicional."
+      consejo: "Con aguacate en cubos encima queda como el locro tradicional."
     },
     {
       id: "r-papas-salchicha",
@@ -1311,7 +1326,7 @@ var recetario_default = {
         "Pela las papas, córtalas en bastones de 1 cm y sécalas con una toalla limpia.",
         "Cocínalas en el sartén con el aceite a fuego medio, tapadas, 12 minutos, volteándolas cada 4 minutos.",
         "Destapa y dóralas 5 minutos más.",
-        "Agrega la salchicha en rodajas y cocina 4 minutos. Escurre en papel y sala."
+        "Agrega la salchicha en rodajas y cocina 4 minutos, hasta que esté bien caliente. Escurre sobre papel absorbente (si tienes) y sala."
       ],
       advertencias: [
         "Calienta la salchicha hasta que esté bien caliente por dentro.",
@@ -1352,6 +1367,11 @@ var recetario_default = {
           nombre: "aceite",
           cantidad: "1 cucharada",
           clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "1 litro (para cocinar el verde)",
+          clave: "agua"
         }
       ],
       utensilios: [
@@ -1359,13 +1379,14 @@ var recetario_default = {
         "sarten"
       ],
       pasos: [
-        "Pela el verde, córtalo en trozos y cocínalo en agua con sal, 20 minutos.",
+        "Pela el verde, córtalo en trozos y cocínalo en el agua con sal a fuego medio, 20 minutos, hasta que esté suave.",
         "Escúrrelo y aplástalo con un tenedor, dejando algunos trozos.",
-        "En el sartén, sofríe la cebolla con el aceite 2 minutos (si tienes), agrega el verde y luego el huevo batido; revuelve 3 minutos, hasta que el huevo esté cocido.",
+        "Bate el huevo. En el sartén, sofríe la cebolla picada con el aceite 2 minutos (si tienes), agrega el verde y luego el huevo; revuelve 3 minutos, hasta que el huevo esté cocido y sin partes líquidas.",
         "Agrega el queso desmenuzado y mezcla 1 minuto."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "platano"
     },
@@ -1417,13 +1438,14 @@ var recetario_default = {
         "Corta el pollo en tiras finas (1 cm) en una tabla aparte y ponle sal.",
         "Cocínalo en el sartén con el aceite a fuego medio-alto, 7–8 minutos, hasta que no quede rosado por dentro.",
         "Agrega la cebolla y el pimiento en tiras (y la zanahoria en bastones finos y el ajo picado) y cocina 5 minutos.",
-        "Sirve caliente; va bien con arroz."
+        "Prueba un trozo grande: debe estar blanco por dentro. Sirve caliente."
       ],
       advertencias: [
         "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes.",
         "No laves el pollo crudo: el agua esparce bacterias. Lava la tabla, el cuchillo y tus manos con jabón después de tocarlo."
       ],
-      tipo: "salteado"
+      tipo: "salteado",
+      consejo: "Si tienes arroz cocido, acompáñalo con 1 taza bien caliente."
     },
     {
       id: "r-papa-huevo-aguacate",
@@ -1453,13 +1475,18 @@ var recetario_default = {
           cantidad: "½ unidad",
           clave: "limon",
           opcional: true
+        },
+        {
+          nombre: "agua",
+          cantidad: "la necesaria para cubrir la papa (unas 3 tazas)",
+          clave: "agua"
         }
       ],
       utensilios: [
         "olla"
       ],
       pasos: [
-        "Pon la papa entera en la olla con agua fría y sal; cuando hierva, cocina 15–18 minutos.",
+        "Lava la papa y ponla entera en la olla con agua fría que la cubra y sal; cuando hierva, cocina 15–18 minutos.",
         "Agrega el huevo a la misma olla en los últimos 10 minutos.",
         "Pasa el huevo a agua fría 1 minuto; pela la papa y el huevo y córtalos en trozos.",
         "Sirve con el aguacate en cubos, sal y unas gotas de limón (si tienes)."
@@ -1513,7 +1540,8 @@ var recetario_default = {
         "Apaga, agrega el queso en cubos, tapa 1 minuto para que se ablande y sirve."
       ],
       advertencias: [
-        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes.",
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "arroz"
     },
@@ -1536,9 +1564,14 @@ var recetario_default = {
           clave: "mantequilla"
         },
         {
-          nombre: "queso (fresco o mozzarella)",
+          nombre: "queso fresco pasteurizado o mozzarella",
           cantidad: "40 g",
           clave: "queso"
+        },
+        {
+          nombre: "agua",
+          cantidad: "1 litro (para los fideos)",
+          clave: "agua"
         }
       ],
       utensilios: [
@@ -1547,7 +1580,7 @@ var recetario_default = {
       pasos: [
         "Hierve 1 litro de agua con sal y cocina los fideos el tiempo del paquete (8–10 minutos).",
         "Escúrrelos y regrésalos a la olla con el fuego apagado.",
-        "Mezcla con la mantequilla y el queso desmenuzado hasta que se derritan."
+        "Mezcla con la mantequilla y el queso desmenuzado o rallado hasta que se derritan."
       ],
       advertencias: [
         "Escurre los fideos con cuidado y lejos de la cara: el vapor quema."
@@ -1590,12 +1623,29 @@ var recetario_default = {
       ],
       advertencias: [
         "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
-        "Usa una taza apta para microondas y tómala con un paño: el borde quema."
+        "Usa una taza apta para microondas y tómala con un paño: el borde quema.",
+        "Revuelve entre cada calentada: el huevo puede inflarse y salpicar si se calienta de corrido."
       ],
       tipo: "huevo"
     }
   ]
 };
+
+// src/lib/recomendaciones.js
+function consejoPermitido(consejo, prefs = {}) {
+  if (!consejo) return null;
+  return terminosRestringidos(prefs).some(({ termino }) => mencionaTermino(consejo, termino)) ? null : consejo;
+}
+function limpiarRecomendaciones(receta, prefs) {
+  if (!receta?.consejo) return receta;
+  const consejo = consejoPermitido(receta.consejo, prefs);
+  if (consejo) return receta;
+  const { consejo: _omitido, ...resto } = receta;
+  return resto;
+}
+function sugerenciasPermitidas(sugerencias = [], prefs) {
+  return despensaPermitida(sugerencias, prefs);
+}
 
 // src/lib/recetario.js
 var RECETARIO = recetario_default.recetas.map((r) => ({ ...r, origen: "recetario" }));
@@ -1610,7 +1660,7 @@ function recetasDeRespaldo(despensa, prefs, recetario = RECETARIO) {
     const faltan = estados.filter((x) => x.e === "falta" && !x.i.opcional);
     return { r, coinciden, faltan };
   }).filter((x) => x.coinciden >= 2 && x.faltan.length <= (prefs.presupuestoExtra > 0 ? 2 : 1)).sort((a, b) => a.faltan.length - b.faltan.length || b.coinciden - a.coinciden);
-  const recetas = puntuadas.slice(0, LIMITES.maxMostradas).map((x) => x.r);
+  const recetas = puntuadas.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x.r, prefs));
   let sugerencias = [];
   if (!recetas.length) {
     const conteo = /* @__PURE__ */ new Map();
@@ -1621,7 +1671,7 @@ function recetasDeRespaldo(despensa, prefs, recetario = RECETARIO) {
     }
     sugerencias = [...conteo.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
   }
-  return { recetas, sugerencias };
+  return { recetas, sugerencias: sugerenciasPermitidas(sugerencias, prefs) };
 }
 
 // src/lib/demo.js
@@ -1708,7 +1758,7 @@ async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, enLinea =
     alFase("filtrando");
     const { aceptadas: aceptadas2 } = filtrarRecetas(recetasDemo({ ingredientes: permitidos, preferencias }), prefs);
     if (!aceptadas2.length) return respaldo(nombresDespensa, prefs, "FILTRADAS");
-    return { estado: "ok", origen: "simulado", demoLocal: true, recetas: conId(aceptadas2.slice(0, LIMITES.maxMostradas), "simulado"), sugerencias: [] };
+    return { estado: "ok", origen: "simulado", demoLocal: true, recetas: conId(aceptadas2.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x, prefs)), "simulado"), sugerencias: [] };
   }
   alFase("consultando");
   const ctrl = new AbortController();
@@ -1735,11 +1785,11 @@ async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, enLinea =
   alFase("filtrando");
   const origen = datos.origen === "simulado" ? "simulado" : "ia";
   if (!datos.recetas.length) {
-    return { estado: "vacio", origen, recetas: [], sugerencias: datos.sugerencias ?? [], mensaje: "Con estos ingredientes no salió ninguna receta razonable. Prueba agregando algo más a tu despensa." };
+    return { estado: "vacio", origen, recetas: [], sugerencias: sugerenciasPermitidas(Array.isArray(datos.sugerencias) ? datos.sugerencias : [], prefs), mensaje: "Con estos ingredientes no salió ninguna receta razonable. Prueba agregando algo más a tu despensa." };
   }
   const { aceptadas, descartadas } = filtrarRecetas(datos.recetas, prefs);
   if (!aceptadas.length) return { ...respaldo(nombresDespensa, prefs, "FILTRADAS"), descartadas: descartadas.length };
-  return { estado: "ok", origen, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas), origen), sugerencias: [], descartadas: descartadas.length };
+  return { estado: "ok", origen, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x, prefs)), origen), sugerencias: [], descartadas: descartadas.length };
 }
 
 // src/lib/estado.js
@@ -2699,6 +2749,7 @@ function Detalle({ navigation, route }) {
   const nombres = estado.despensa.map((i) => i.nombre);
   const favorita = esFavorita(receta.id);
   const hayAlergias = estado.preferencias.alergias.length + estado.preferencias.alergiasOtras.length > 0;
+  const consejo = consejoPermitido(receta.consejo, estado.preferencias);
   const texto = [receta.titulo, ...receta.ingredientes.map((i) => i.nombre)].join(" ");
   const advertencias = [...receta.advertencias ?? []];
   if (PROTEINAS.test(texto) && !advertencias.some((a) => /cocci|cocin/i.test(a))) advertencias.push("Cocina por completo carnes, pollo, pescado y huevo antes de comer.");
@@ -2760,7 +2811,7 @@ function Detalle({ navigation, route }) {
             </View8>)}
         </View8>
         {advertencias.map((a) => <AvisoCocina key={a}>{a}</AvisoCocina>)}
-        {receta.consejo ? <AvisoNeutro titulo="Consejo">{receta.consejo}</AvisoNeutro> : null}
+        {consejo ? <AvisoNeutro titulo="Consejo">{consejo}</AvisoNeutro> : null}
       </View8>
       <Dialogo visible={preguntar} titulo="¿Te sirvió?" onCerrar={() => setPreguntar(false)}>
         <T v="lead">Lo guardamos solo en este teléfono para contar las recetas que preparas.</T>

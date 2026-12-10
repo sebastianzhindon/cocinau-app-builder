@@ -3,6 +3,7 @@ import datos from '../datos/recetario.json'
 import { filtrarRecetas } from '../compartido/filtros.js'
 import { estadoIngrediente } from './despensa.js'
 import { LIMITES } from '../compartido/reglas.js'
+import { limpiarRecomendaciones, sugerenciasPermitidas } from './recomendaciones.js'
 
 export const RECETARIO = datos.recetas.map((r) => ({ ...r, origen: 'recetario' }))
 
@@ -27,7 +28,7 @@ export function recetasDeRespaldo(despensa, prefs, recetario = RECETARIO) {
     .filter((x) => x.coinciden >= 2 && x.faltan.length <= (prefs.presupuestoExtra > 0 ? 2 : 1))
     .sort((a, b) => a.faltan.length - b.faltan.length || b.coinciden - a.coinciden)
 
-  const recetas = puntuadas.slice(0, LIMITES.maxMostradas).map((x) => x.r)
+  const recetas = puntuadas.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x.r, prefs))
   let sugerencias = []
   if (!recetas.length) {
     const conteo = new Map()
@@ -38,5 +39,5 @@ export function recetasDeRespaldo(despensa, prefs, recetario = RECETARIO) {
     }
     sugerencias = [...conteo.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k)
   }
-  return { recetas, sugerencias }
+  return { recetas, sugerencias: sugerenciasPermitidas(sugerencias, prefs) }
 }

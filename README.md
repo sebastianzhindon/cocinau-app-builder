@@ -11,8 +11,8 @@ CocinaU es el caso demostrativo del skill **app-builder**, que guía la creació
 
 ## Estado: Avance 2 (app móvil funcional, cierre del 2026-12-10)
 - **App móvil** React Native + Expo SDK 58, con 6 pantallas y sin WebView. Código fuente en [`movil/`](movil/README.md); versión para Expo Snack en [`snack/`](snack/README.md), con 5 archivos ([cómo importarla](docs/avance-2/movil/importar-en-snack.md)). Según el equipo, funciona en iPhone con Expo Go desde Snack.
-- **Servidor HTTPS** en Netlify ([`servidor/`](servidor/), commit `2888020`): `/api/sugerir` con Gemini, límites de consumo, reintentos limitados y política de privacidad. El último 503 de Gemini se debió a la alta demanda del modelo, según confirmó Google al equipo. Si la IA no responde, la app usa el recetario de respaldo (21 recetas escritas por el equipo, identificadas como tales).
-- **Pruebas** ([plan y resultados](docs/pruebas-avance-2-movil.md)): **automatizadas** del agente (Jest 39/39 en `movil/`, 21/21 sobre `snack/App.js`, servidor 59/59 con Gemini simulado, 40 capturas en render web) separadas de las **reales pendientes** (iPhone, VoiceOver, otra cuenta de Expo, generación real con Gemini y prueba con testers, sin resultados todavía).
+- **Servidor HTTPS** en Netlify ([`servidor/`](servidor/), commit `2888020`): `/api/sugerir` con Gemini, límites de consumo, reintentos limitados y política de privacidad. El último 503 de Gemini se debió a la alta demanda del modelo, según confirmó Google al equipo. Si la IA no responde, la app usa el recetario de respaldo (21 recetas v3.1 escritas por el equipo, identificadas como tales; [tabla de revisión gastronómica](docs/avance-2/revision-gastronomica-recetario.md), pendiente de la revisión humana).
+- **Pruebas** ([plan y resultados](docs/pruebas-avance-2-movil.md)): **automatizadas** del agente (Jest 45/45 en `movil/`, 23/23 sobre `snack/App.js`, servidor 59/59 con Gemini simulado, 40 capturas en render web) separadas de las **reales pendientes** (iPhone, VoiceOver, otra cuenta de Expo, generación real con Gemini y prueba con testers, sin resultados todavía).
 - Guías: [abrir en iPhone](docs/avance-2/movil/abrir-en-iphone.md) · [testers](docs/avance-2/movil/compartir-con-testers.md) · [despliegue](docs/avance-2/despliegue-windows-netlify.md) · [pendientes del equipo](docs/avance-2/pendientes-equipo.md). La PWA anterior se conserva en [`app/`](app/README.md) como evidencia histórica.
 
 ### Ejecutar las pruebas
@@ -37,7 +37,7 @@ cd ../servidor && npm ci && npm test
 | Propuestas de mejora del skill | [`docs/propuestas-mejora-skill.md`](docs/propuestas-mejora-skill.md) |
 | Bitácora de uso de IA | [`docs/bitacora-ia.md`](docs/bitacora-ia.md) |
 | Estado del proyecto | [`docs/estado.md`](docs/estado.md) |
-| Skill (v1.2.2) | [`skill/app-builder/`](skill/app-builder/SKILL.md) · [`CHANGELOG`](skill/app-builder/CHANGELOG.md) |
+| Skill (v1.2.3) | [`skill/app-builder/`](skill/app-builder/SKILL.md) · [`CHANGELOG`](skill/app-builder/CHANGELOG.md) |
 
 
 ## Stack

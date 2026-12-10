@@ -57,3 +57,12 @@ Consulta este archivo cuando el alcance pida una app móvil o cuando se migre un
 - **Contenido de respaldo** (catálogos, plantillas, datos de ejemplo): revisa tiempos realistas (incluye preparar y esperar), cantidades con unidades, instrucciones de seguridad y variedad. Identifícalo siempre como contenido del equipo, nunca como generado por IA, y añade pruebas que lo verifiquen.
 - **Al entregar actualizaciones para un editor en línea**, indica exactamente qué archivos reemplazar y cuáles conservar (p. ej., el archivo de configuración con las URL ya publicadas), para no borrar lo que el equipo configuró allí.
 - **Problemas que solo se ven en el dispositivo**: anota el síntoma que reporta el equipo, corrige la causa probable en el código, agrega una prueba automatizada del síntoma y deja la verificación en el dispositivo como pendiente hasta que el equipo la confirme.
+
+## 9. Filtros que también cubren las recomendaciones (v1.2.3)
+- Los filtros de seguridad (alergias, dietas, restricciones del usuario) deben aplicarse a **todo texto que recomiende algo**: consejos, variantes, «acompáñalo con…», sugerencias de compra, tanto del contenido local como del generado por IA.
+- Distingue **excluir** de **ocultar**: el contenido principal se excluye si incumple; una recomendación accesoria se oculta (el contenido sigue siendo válido). Aplica la misma regla al mostrar elementos guardados antes de que cambiaran las preferencias.
+- **No filtres las advertencias de seguridad**: pueden nombrar el riesgo justamente para avisar.
+- Redacta las recomendaciones del contenido de respaldo para que sean compatibles con todos los perfiles cuando sea posible, y prueba con todos los perfiles que ninguna recomendación visible choca con su restricción.
+- Comprueba con una prueba automática la **coherencia interna** del contenido: todo lo que nombran las instrucciones está en la lista de insumos y cada insumo se usa.
+- **Las pruebas no dependen de la configuración desplegada**: cuando el archivo de configuración ya tiene URL reales, simula esa configuración en las pruebas (sin red) y no edites el archivo del equipo.
+- Entrega una **tabla de revisión humana** (con casillas y una decisión por elemento) para el contenido que solo una persona experta puede aprobar, y no la declares aprobada hasta que el equipo la complete.

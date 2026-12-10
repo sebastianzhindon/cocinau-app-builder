@@ -1,5 +1,11 @@
 # Historial
 
+## 1.2.3 — Filtros sobre recomendaciones y revisión humana del contenido (2026-12-10)
+### Añadido
+- `references/mobile.md` §9: los filtros de restricciones cubren también consejos y sugerencias (locales y de IA); ocultar la recomendación en lugar de excluir el contenido; no filtrar advertencias; pruebas con todos los perfiles; prueba de coherencia entre instrucciones e insumos; pruebas independientes de la configuración desplegada; tabla de revisión humana sin declararla aprobada.
+### Cambiado
+- `SKILL.md`: versión 1.2.3.
+
 ## 1.2.2 — Pulido para dispositivos reales (2026-12-10)
 ### Añadido
 - `references/mobile.md` §8: textos cortos sin ancho fijo (cursivas que se parten en iOS), un solo anuncio por mensaje según la plataforma, protección contra doble toque con un temporizador por acción, no repetir avisos, revisión de contenido de respaldo (tiempos, cantidades, seguridad, variedad, nunca presentado como IA), entregar actualizaciones para editores en línea indicando qué archivos conservar, y tratar los problemas vistos solo en dispositivo con prueba automatizada más verificación humana pendiente.

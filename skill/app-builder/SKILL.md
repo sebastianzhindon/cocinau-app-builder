@@ -3,7 +3,7 @@ name: app-builder
 description: Guía la creación o mejora de aplicaciones web y móviles desde una necesidad de negocio expresada en lenguaje natural. Úsalo cuando el usuario quiera diseñar, prototipar, construir, probar o desplegar una app; entrevista al usuario y ejecuta el ciclo de desarrollo por etapas con evidencias verificables.
 ---
 
-# App Builder — v1.2.2
+# App Builder — v1.2.3
 
 ## Propósito y activación
 Transformar una necesidad de negocio en una aplicación útil, mantenible y comprobable. No depende de un sector, marca ni stack. Activa ante solicitudes de crear o mejorar una app, incluso si el usuario no conoce términos técnicos. No actives para preguntas puramente conceptuales, traducciones o consultas ajenas a construir una aplicación.

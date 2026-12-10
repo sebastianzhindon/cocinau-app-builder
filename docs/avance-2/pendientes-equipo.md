@@ -2,7 +2,11 @@
 
 Lo que el agente no puede o no debe hacer: cuentas, claves, publicación, dispositivos físicos, revisión humana y decisiones. En orden de prioridad.
 
-## Cierre del 2026-12-10 (hacer primero)
+## Antes de la prueba cerrada (hacer primero)
+- **Revisión gastronómica humana** de las 21 recetas v3.1 con la tabla (`revision-gastronomica-recetario.md` o la hoja de Claude): decisión y observaciones por receta.
+- En Snack: reemplazar **solo** `App.js` (huella a53a663eda55). No tocar `config.js`.
+
+## Cierre del 2026-12-10
 - En Snack: reemplazar **solo** `App.js` (se conservan `config.js` con sus URL, `imagenes.js` y `package.json`) y comprobar en el iPhone que «02» y «03» se ven en una línea (MM-02).
 - Revisión humana del recetario v3 (21 recetas; dos nuevas: «Locro de papa exprés» y «Tostadas de aguacate y tomate»).
 - Completar las pruebas reales MM-00 a MM-06 y la prueba con testers, solo con resultados reales (`docs/pruebas-avance-2-movil.md`, sección B).

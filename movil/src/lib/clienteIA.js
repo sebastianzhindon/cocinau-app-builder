@@ -4,6 +4,7 @@ import { LIMITES } from '../compartido/reglas.js'
 import { despensaPermitida, filtrarRecetas } from '../compartido/filtros.js'
 import { recetasDeRespaldo } from './recetario.js'
 import { recetasDemo } from './demo.js'
+import { limpiarRecomendaciones, sugerenciasPermitidas } from './recomendaciones.js'
 import { API_URL, CLIENTE, PLAZO_IA_MS } from '../config.js'
 
 export const ESPERA_ENTRE_SOLICITUDES_MS = 10_000
@@ -66,7 +67,7 @@ export async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, en
     alFase('filtrando')
     const { aceptadas } = filtrarRecetas(recetasDemo({ ingredientes: permitidos, preferencias }), prefs)
     if (!aceptadas.length) return respaldo(nombresDespensa, prefs, 'FILTRADAS')
-    return { estado: 'ok', origen: 'simulado', demoLocal: true, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas), 'simulado'), sugerencias: [] }
+    return { estado: 'ok', origen: 'simulado', demoLocal: true, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x, prefs)), 'simulado'), sugerencias: [] }
   }
 
   alFase('consultando')
@@ -94,9 +95,9 @@ export async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, en
   alFase('filtrando')
   const origen = datos.origen === 'simulado' ? 'simulado' : 'ia'
   if (!datos.recetas.length) {
-    return { estado: 'vacio', origen, recetas: [], sugerencias: datos.sugerencias ?? [], mensaje: 'Con estos ingredientes no salió ninguna receta razonable. Prueba agregando algo más a tu despensa.' }
+    return { estado: 'vacio', origen, recetas: [], sugerencias: sugerenciasPermitidas(Array.isArray(datos.sugerencias) ? datos.sugerencias : [], prefs), mensaje: 'Con estos ingredientes no salió ninguna receta razonable. Prueba agregando algo más a tu despensa.' }
   }
   const { aceptadas, descartadas } = filtrarRecetas(datos.recetas, prefs)
   if (!aceptadas.length) return { ...respaldo(nombresDespensa, prefs, 'FILTRADAS'), descartadas: descartadas.length }
-  return { estado: 'ok', origen, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas), origen), sugerencias: [], descartadas: descartadas.length }
+  return { estado: 'ok', origen, recetas: conId(aceptadas.slice(0, LIMITES.maxMostradas).map((x) => limpiarRecomendaciones(x, prefs)), origen), sugerencias: [], descartadas: descartadas.length }
 }

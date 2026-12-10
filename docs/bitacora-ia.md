@@ -789,3 +789,49 @@ Al revisar el repositorio antes de empaquetar, el agente detectó que `docs/caso
 | E-A2F-08 | (agente) Un primer intento de protección contra doble toque compartía un solo temporizador para dos acciones y TM-08 falló | Agente, con Jest | Un temporizador por acción | 39/39 |
 | E-A2F-09 | (agente) Opciones mal pasadas a `findByText` en una prueba nueva | Agente, con Jest | Corregido | 39/39 |
 | E-A2F-10 | (agente) La prueba del doble toque falló 1 de 4 veces (20/21) con la máquina cargada: entre los dos toques pasaban más de 600 ms | Agente, al regenerar las evidencias | Reloj fijo en la prueba; la protección de la app no cambia | 3 ejecuciones seguidas y otra en paralelo, todas en verde |
+
+
+## Registro 12 — Avance 2: última revisión del recetario antes de la prueba cerrada
+- **Fecha y responsable:** 2026-12-10 · *(completar)* · tiempo humano: *no registrado*
+- **Agente y versión del skill:** Claude (Opus 5.5) · app-builder v1.2.2 → **v1.2.3**
+- **Punto de partida:** rama `avance-2` de GitHub (commit `23b7d1f`), con las URL de Netlify y del formulario ya puestas por el equipo en `config.js` y con la política de privacidad v0.5. **No se modificó** ningún `config.js`, ni el servidor, ni la política, ni el formulario, ni el diseño o la navegación.
+- **Prompt exacto:**
+  > Necesito realizar la última revisión del recetario de CocinaU antes de iniciar la prueba cerrada con cinco testers.
+  > Trabaja sobre la última versión entregada, con la skill app-builder v1.2.2.
+  > Realiza lo siguiente:
+  >
+  > 1. Revisa las 21 recetas de respaldo: cantidades, porciones, tiempos, ingredientes, utensilios, preparación y seguridad alimentaria.
+  > 2. Corrige los consejos que recomiendan ingredientes adicionales sin considerar las restricciones alimentarias. Por ejemplo, las tostadas de aguacate recomiendan añadir huevo.
+  > 3. Revisa que los filtros de dieta y alergias también consideren los consejos de las recetas, tanto locales como generadas por IA.
+  > 4. Verifica la coherencia entre los ingredientes y los pasos de preparación.
+  > 5. Genera una tabla con las 21 recetas para que yo pueda realizar la revisión gastronómica humana.
+  > 6. Ejecuta nuevamente las pruebas automatizadas y documenta los resultados reales.
+  > 7. Actualiza la bitácora y la skill con los aprendizajes reutilizables, si corresponde.
+  >
+  > Restricciones importantes:
+  >
+  > * No modificar el diseño ni la navegación.
+  > * No modificar el servidor de Gemini ni Netlify.
+  > * No modificar ningún archivo config.js. Las URL ya están configuradas en GitHub y Expo Snack.
+  > * No modificar la política de privacidad v0.5 ni el formulario de testers.
+  > * No reconstruir la aplicación desde cero.
+  > * No declarar completadas las pruebas humanas que todavía no se han realizado.
+  >
+  > Entrégame únicamente los archivos modificados, el App.js completo actualizado para Expo Snack, un ZIP organizado para subir a GitHub y la tabla de revisión gastronómica.
+- **Resultado:**
+  1. Recetario v3.1 (21 recetas, 1 porción): el agua aparece en los ingredientes cuando se usa (5 recetas); los pasos indican batir el huevo donde faltaba (arroz salteado, tortilla, tigrillo); el huevo frito se cocina hasta que la yema esté firme, como dice su advertencia; «con arroz» pasó del paso al consejo en el pollo; aviso de **queso fresco pasteurizado** (Listeria) en 5 recetas; aviso de pan sin gluten; aviso de revolver el huevo al microondas; redacción de cantidades.
+  2. Consejos: el de las tostadas («agrega un huevo duro») se reemplazó por cebolla o cilantro; nuevo consejo de avena con agua o bebida vegetal; el del arroz aclara que necesita olla.
+  3. Filtros: nuevo `movil/src/lib/recomendaciones.js`. El consejo se **oculta** (la receta no se excluye) si nombra algo restringido, en recetas locales, simuladas o de IA, y también al abrir favoritas guardadas antes. Las **sugerencias de compra** de la IA ahora pasan por el filtro (antes llegaban sin filtrar). Las advertencias no se filtran a propósito.
+  4. Pruebas independientes de la configuración: como `config.js` ya tiene la URL real, `jest.setup.js` simula una configuración vacía. Sin ese cambio, TM-07 y TM-18 fallaban (intentaban usar el servidor real).
+  5. Tabla de revisión gastronómica: hoja de Claude con casillas y menú de decisión, más `docs/avance-2/revision-gastronomica-recetario.md`. **La revisión humana sigue pendiente.**
+- **Pruebas automatizadas (entorno del agente):** Jest `movil/` **45/45** (nuevas: TM-20 consejos, sugerencias y coherencia; TM-21 consejo oculto en el detalle) · Jest sobre `snack/App.js` **23/23** · Vitest del servidor **59/59** (sin cambios, Gemini simulado) · flujo del contenido de `snack/` con Metro web, sin errores · secretos: 0. Se comprobó que TM-20 **falla con el recetario anterior** (detecta el consejo de huevo y las incoherencias) y pasa con el v3.1.
+- **Pruebas reales:** ninguna nueva. La revisión gastronómica, el iPhone y los 5 testers siguen pendientes.
+
+| # | Error real | Quién lo detectó | Corrección | Verificación |
+|---|---|---|---|---|
+| E-A2R-01 | El consejo de las tostadas recomendaba huevo, sin tener en cuenta veganos ni alérgicos | Equipo | Consejo nuevo, y la app oculta consejos incompatibles | TM-20, TM-21 |
+| E-A2R-02 | Los filtros no revisaban consejos ni sugerencias de compra de la IA | Agente, al revisar el punto 3 | `recomendaciones.js` en recetario, IA, modo demostración y detalle | TM-20 |
+| E-A2R-03 | El agua y el huevo batido se usaban en los pasos sin estar en la lista o sin indicarse | Agente, con la nueva prueba de coherencia | Ingredientes y pasos corregidos | TM-20 |
+| E-A2R-04 | El huevo frito de 3–4 min contradecía la advertencia de yema firme | Agente | Vuelta y cocción hasta yema firme | Revisión + TM-19 |
+| E-A2R-05 | Faltaba el aviso de queso fresco sin pasteurizar | Agente | Advertencia en 5 recetas y queso pasteurizado en los fideos | TM-19 |
+| E-A2R-06 | (agente) Las pruebas dependían de `config.js`: con la URL real del equipo, 2 pruebas intentaron usar el servidor real | Agente, al sincronizar con GitHub | Configuración simulada en `jest.setup.js`, sin tocar `config.js` | 45/45 |

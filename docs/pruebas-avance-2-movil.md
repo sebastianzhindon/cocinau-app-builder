@@ -4,13 +4,13 @@
 
 > **Qué es y qué no es esta evidencia.** Las pruebas automatizadas se ejecutaron en el entorno del agente (Linux), **no en un iPhone ni en un Android**. El render de tamaños usa react-native-web, que comparte código pero no es el motor nativo. Las pruebas de la PWA (`pruebas-avance-2.md`) son evidencia **histórica** de la versión anterior y no se cuentan aquí.
 
-## A. Pruebas AUTOMATIZADAS (ejecutadas por el agente) — cierre del 2026-12-10
+## A. Pruebas AUTOMATIZADAS (ejecutadas por el agente) — última ejecución: 2026-12-10, revisión del recetario v3.1
 Se ejecutaron en el entorno Linux del agente, sin teléfono, sin Expo Snack y sin llamadas reales a Gemini.
 
 | Nivel | Herramienta | Resultado | Evidencia |
 |---|---|---|---|
-| Lógica e interfaz de `movil/` | jest-expo + Testing Library, dobles oficiales de AsyncStorage, NetInfo y áreas seguras | **39/39** (humo, TM-01 a TM-15, TM-17 a TM-19) | `jest-movil.txt` |
-| Interfaz sobre `snack/App.js` (TM-16) | Las pruebas de humo, TM-04 a TM-10, TM-15 y las nuevas TM-17 y TM-18, ejecutadas contra el archivo que se carga en Snack | **21/21** | `jest-snack.txt` |
+| Lógica e interfaz de `movil/` | jest-expo + Testing Library, dobles oficiales de AsyncStorage, NetInfo y áreas seguras; configuración de despliegue simulada (sin red) | **45/45** (humo, TM-01 a TM-15, TM-17 a TM-21) | `jest-movil.txt` |
+| Interfaz sobre `snack/App.js` (TM-16) | Humo, TM-04 a TM-10, TM-15, TM-17, TM-18 y TM-21, ejecutadas contra el archivo que se carga en Snack | **23/23** | `jest-snack.txt` |
 | Contenido de `snack/` con Metro | Exportación web + Playwright: flujo completo, doble clic en favorita, recarga | Correcto, 0 errores de JavaScript | `snack-render-web.txt` |
 | Servidor (sin cambios en este cierre) | Vitest: validación, límites, CORS, sincronía con Snack y Gemini **con fetch simulado** (T-32) | **59/59** | `vitest-servidor.txt`, `vitest-gemini-simulado.txt` |
 | Tamaños | Render web: 5 tamaños × 8 pantallas | **40/40** sin desborde horizontal; capturas revisadas | `tamanos/`, `otras-ideas-02-03-iphone-se-web.png` |
@@ -28,6 +28,7 @@ Se ejecutaron en el entorno Linux del agente, sin teléfono, sin Expo Snack y si
 | MM-05 | iPhone con otra cuenta de Expo abre el Snack | *(completar)* |
 | MM-06 | Generación real con Gemini desde el teléfono | **Sin registro de éxito.** Último dato del equipo: 503 por alta demanda, confirmado por Google · *(completar)* |
 | M-01 | 20 consultas reales revisadas por una persona | *(completar)* |
+| RG-01 | **Revisión gastronómica humana del recetario v3.1** (`docs/avance-2/revision-gastronomica-recetario.md` u hoja de Claude) | *(completar: decisión por receta)* |
 | PC-01 | Prueba cerrada con testers (meta: 5) | **Sin resultados.** *(completar solo con datos reales)* |
 
 ## Pruebas de la app móvil (Jest)
@@ -51,6 +52,8 @@ Se ejecutaron en el entorno Linux del agente, sin teléfono, sin Expo Snack y si
 | TM-17 | Diseño y duplicados | «02»/«03» en una línea y sin ancho fijo; números de pasos; doble toque en el corazón guarda una vez; doble «Sí» registra una vez; cada aviso se anuncia una vez; recetario dice «no generada por IA» sin repetir el aviso de alergias | ✅ (6) |
 | TM-18 | Persistencia y navegación | Ingredientes, preferencias (45 min) y favorita sobreviven a cerrar y abrir; se abren las 6 pantallas y se vuelve de las apiladas | ✅ (2) |
 | TM-19 | Recetario v3 | Tiempo total ≥ suma de los pasos; advertencias de seguridad cuando hay huevo, pollo, salchicha, atún o arroz sobrante; ids únicos y ≥ 11 categorías; nunca dice «IA»; opciones veganas y sin utensilios con los filtros activos | ✅ (4) |
+| TM-20 | Consejos, sugerencias y coherencia | Consejo con huevo oculto a veganos y alérgicos; ningún consejo visible choca con 13 perfiles de dieta o alergia; consejo y sugerencias de la IA filtrados; cada ingrediente se usa en los pasos y todo lo que nombran los pasos está en los ingredientes; 1 porción | ✅ (4) |
+| TM-21 | Detalle | Favorita antigua con consejo de huevo: no se muestra a una persona vegana; sin restricciones sí se muestra | ✅ (2) |
 | TM-15 | Reducir movimiento | Con la preferencia, titulares visibles desde el primer fotograma; sin ella, empiezan ocultos para animarse | ✅ (2) |
 
 ## Pruebas nuevas del servidor (Vitest)

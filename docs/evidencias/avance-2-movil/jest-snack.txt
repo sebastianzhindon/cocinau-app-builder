@@ -1,4 +1,4 @@
-# Pruebas de interfaz contra snack/App.js — 2026-12-10T11:54:06-05:00 — entorno Jest, NO Snack ni Expo Go
+# Pruebas de interfaz contra snack/App.js — 2026-12-10T13:09:02-05:00 — entorno Jest, NO Snack ni Expo Go
 
 movil/__tests__/pulido.test.js
   ✓ TM-17 · diseño y acciones sin duplicar › los números «02» y «03» de «Otras ideas» van en una sola línea y sin ancho fijo
@@ -9,6 +9,8 @@ movil/__tests__/pulido.test.js
   ✓ TM-17 · diseño y acciones sin duplicar › receta del recetario: dice que no es IA y no repite el aviso de alergias
   ✓ TM-18 · persistencia y navegación de las seis pantallas › ingredientes, preferencias y favoritas sobreviven a cerrar y abrir la app
   ✓ TM-18 · persistencia y navegación de las seis pantallas › las seis pantallas se abren y se puede volver de las apiladas
+  ✓ TM-21 · el detalle oculta consejos incompatibles (también en favoritas antiguas) › favorita guardada con un consejo de huevo: no se muestra a una persona vegana
+  ✓ TM-21 · el detalle oculta consejos incompatibles (también en favoritas antiguas) › sin restricciones, el consejo actual sí se muestra
 
 movil/__tests__/interfaz.test.js
   ✓ TM-04 · HU-01/HU-02 despensa y persistencia › agrega, avisa duplicados, quita y conserva tras reabrir la app
@@ -22,11 +24,11 @@ movil/__tests__/interfaz.test.js
   ✓ TM-09 · HU-10 borrar mis datos › cancelar no borra; confirmar borra todo
   ✓ TM-10 · RNF-04 accesibilidad › todo control pulsable tiene rol y nombre accesible; pestañas con estado seleccionado
 
-movil/__tests__/humo.test.js
-  ✓ la app monta y muestra Mi despensa
-
 movil/__tests__/movimiento.test.js
   ✓ TM-15 · accesibilidad: «reducir movimiento» › con reducir movimiento, los titulares se ven desde el primer fotograma (sin animación)
   ✓ TM-15 · accesibilidad: «reducir movimiento» › sin la preferencia, los titulares empiezan ocultos para animar su entrada
 
-Tests: 21 passed, 21 total · Suites: 4/4
+movil/__tests__/humo.test.js
+  ✓ la app monta y muestra Mi despensa
+
+Tests: 23 passed, 23 total · Suites: 4/4

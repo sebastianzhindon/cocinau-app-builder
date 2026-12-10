@@ -10,6 +10,7 @@ import { IcoAtras, IcoCheck, IcoCorazon, IcoReloj } from '../componentes/Iconos.
 import { Pantalla } from '../componentes/Pantalla.js'
 import { utensiliosTexto } from './Recetas.js'
 import { color, fuente } from '../tema.js'
+import { consejoPermitido } from '../lib/recomendaciones.js'
 
 const ETIQUETA_ORIGEN = { ia: 'Receta generada con IA', simulado: 'Receta de ejemplo (modo demostración)', recetario: 'Del recetario de CocinaU' }
 const PROTEINAS = /\b(huevos?|pollo|carne|res|cerdo|chancho|pescado|atun|atún|camar[oó]n|salchichas?|chorizo|pavo)\b/i
@@ -75,6 +76,8 @@ export default function Detalle({ navigation, route }) {
   const nombres = estado.despensa.map((i) => i.nombre)
   const favorita = esFavorita(receta.id)
   const hayAlergias = estado.preferencias.alergias.length + estado.preferencias.alergiasOtras.length > 0
+  // También para favoritas guardadas antes de cambiar las preferencias: el consejo se oculta si nombra algo restringido.
+  const consejo = consejoPermitido(receta.consejo, estado.preferencias)
   const texto = [receta.titulo, ...receta.ingredientes.map((i) => i.nombre)].join(' ')
   const advertencias = [...(receta.advertencias ?? [])]
   if (PROTEINAS.test(texto) && !advertencias.some((a) => /cocci|cocin/i.test(a))) advertencias.push('Cocina por completo carnes, pollo, pescado y huevo antes de comer.')
@@ -143,7 +146,7 @@ export default function Detalle({ navigation, route }) {
           ))}
         </View>
         {advertencias.map((a) => <AvisoCocina key={a}>{a}</AvisoCocina>)}
-        {receta.consejo ? <AvisoNeutro titulo="Consejo">{receta.consejo}</AvisoNeutro> : null}
+        {consejo ? <AvisoNeutro titulo="Consejo">{consejo}</AvisoNeutro> : null}
       </View>
       <Dialogo visible={preguntar} titulo="¿Te sirvió?" onCerrar={() => setPreguntar(false)}>
         <T v="lead">Lo guardamos solo en este teléfono para contar las recetas que preparas.</T>

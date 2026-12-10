@@ -5,8 +5,8 @@ App nativa para iPhone y Android que se abre con **Expo Go**. Sin cuentas: todo 
 ## Ejecutar
 ```bash
 npm ci
-npm test            # 39 pruebas (jest-expo + Testing Library)
-npm run test:snack  # 21 pruebas de interfaz sobre ../snack/App.js
+npm test            # 45 pruebas (jest-expo + Testing Library)
+npm run test:snack  # 23 pruebas de interfaz sobre ../snack/App.js
 npx expo start      # escanea el QR con la cámara del iPhone (misma red y misma cuenta en Expo Go y en `npx expo login`)
 ```
 
