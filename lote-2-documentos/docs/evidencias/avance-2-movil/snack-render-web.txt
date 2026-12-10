@@ -1,5 +1,0 @@
-# Render web del contenido de snack/ con Metro y react-native-web — 2026-12-10T11:49:34-05:00
-# Proyecto temporal con App.js + config.js + imagenes.js de snack/ y el node_modules de movil/. NO es Expo Snack ni Expo Go.
-Flujo: 3 ingredientes → ¿Qué cocino? → «Modo demostración» → detalle → DOBLE clic en «Guardar en favoritas» → recargar → Favoritas.
-Resultado: la favorita quedó guardada una sola vez (botón «Quitar de favoritas» visible; 1 receta en Favoritas tras recargar); despensa conservada; 0 errores de JavaScript.
-Captura de «Otras ideas» (02/03 en una línea, 375 px, render web): otras-ideas-02-03-iphone-se-web.png
