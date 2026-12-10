@@ -7,7 +7,8 @@
   "scripts": {
     "test": "vitest run",
     "sincronizar": "node ../herramientas/sincronizar-compartido.mjs",
-    "check:secrets": "node ../herramientas/py.mjs ../skill/app-builder/scripts/check_secrets.py compartido lib netlify public ../movil/src ../movil/App.js"
+    "check:secrets": "node ../herramientas/py.mjs ../skill/app-builder/scripts/check_secrets.py compartido lib netlify public ../movil/src ../movil/App.js",
+    "diagnostico": "node herramientas/diagnostico-gemini.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.12"
@@ -15,5 +16,7 @@
   "devDependencies": {
     "vitest": "^5.1.2"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
