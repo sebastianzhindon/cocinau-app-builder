@@ -2,7 +2,7 @@
 
 **Materia:** Sistemas Inteligentes · Universidad Espíritu Santo (UEES)
 **Integrantes:** Sebastián Zhindon, Francisco Pazmiño
-**Entrega:** Avance 1 · versión 1.1 · 8 de diciembre de 2026
+**Entrega:** Avance 2 · versión 1.2 · 9 de diciembre de 2026
 
 > Convención: **[Confirmado]** = dato dado por el equipo. **[Hipótesis]** = supuesto pendiente de validar con entrevistas (ver `guion-entrevistas.md`). Aún no hay resultados de entrevistas.
 
@@ -26,7 +26,7 @@ Lo que distingue a CocinaU de un buscador de recetas:
 ## 4. Función inteligente
 **IA generativa [Confirmado]** que recibe la lista de ingredientes y las preferencias, y devuelve 3 recetas estructuradas (título, tiempo, dificultad, costo estimado, ingredientes que se tienen y que faltan, utensilios, pasos y advertencias).
 
-- **Restricciones al modelo:** priorizar ingredientes disponibles; porción para 1 persona; respetar obligatoriamente las restricciones y alergias; usar solo los utensilios marcados; pasos claros para principiantes; español neutro.
+- **Restricciones al modelo:** priorizar ingredientes disponibles; porción para 1 persona; usar solo los utensilios marcados; la dieta y las alergias **no se envían**: se filtran en el celular antes y después de consultar; pasos claros para principiantes; español neutro.
 - **Controles:** la clave de la API vive en una función del servidor, no en el navegador; se valida la entrada y la salida; se descartan las recetas que nombran un alérgeno declarado o sus sinónimos. Es un control preventivo, no una garantía: la app avisa que no puede asegurar la ausencia de alérgenos o trazas.
 - **Si la IA falla o se agota la cuota gratuita:** se muestran recetas de un catálogo local de respaldo.
 - **Revisión humana:** cada receta indica que fue generada por IA y recuerda revisar alergias y cocción. El equipo revisará una muestra de recetas generadas durante las pruebas.
@@ -34,9 +34,9 @@ Lo que distingue a CocinaU de un buscador de recetas:
 ## 5. Modelo de ingresos y sostenibilidad
 Para el estudiante, la app es **gratuita** y el objetivo del MVP académico es **0 USD** de gasto adicional usando niveles gratuitos de hosting y de IA **[Confirmado como objetivo; condiciones y cuotas pendientes de verificar]**. Posibles fuentes de ingreso a futuro **[Hipótesis]**:
 
-1. **Convenio institucional:** licencia para departamentos de bienestar estudiantil (alimentación saludable para foráneos).
+1. **Convenio institucional:** con la UEES u otras universidades (bienestar estudiantil).
 2. **Afiliación local:** enlaces patrocinados, siempre etiquetados, a tiendas o supermercados cercanos para los ingredientes que faltan.
-3. **Freemium:** funciones extra como el plan semanal o la lista de compras inteligente.
+3. **Freemium:** CocinaU Free gratuito y **CocinaU Plus a $2,99 al mes** (propuesta preliminar del equipo; p. ej., plan semanal o lista de compras inteligente). Meta futura: 1.000–5.000 usuarios activos. No implementado.
 
 ## 6. Métrica de éxito
 | | Definición |

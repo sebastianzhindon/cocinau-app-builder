@@ -41,3 +41,17 @@ Navegación principal con una barra inferior de 4 pestañas: **Despensa · Recet
 - Lenguaje cercano y en segunda persona ("tu despensa"), sin tecnicismos de cocina sin explicar.
 - Prototipo navegable de baja fidelidad: `docs/prototipo/index.html` (evidencia académica).
 - Propuesta visual complementaria de alta fidelidad del flujo P1 → generando → P3 → P4: `docs/propuesta-visual/index.html`. Identidad visual: `docs/identidad/guia-visual.html`.
+
+## Implementación (Avance 2)
+| Pantalla | Ruta | Archivo | Pestañas |
+|---|---|---|---|
+| P1 Mi despensa | `/` | `app/src/pantallas/Despensa.jsx` | Sí |
+| P2 Preferencias | `/preferencias` | `Preferencias.jsx` | No (botón volver) |
+| «Generando» + P3 Sugerencias | `/recetas` | `Recetas.jsx` | Sí |
+| P4 Detalle | `/receta/:id` | `Detalle.jsx` | No (botón volver) |
+| P5 Favoritas | `/favoritas` | `Favoritas.jsx` | Sí |
+| P6 Ajustes | `/ajustes` | `Ajustes.jsx` | Sí |
+| Política de privacidad | `/privacidad/` (HTML estático) | `app/public/privacidad/index.html` | — |
+| Página no encontrada | cualquier otra | `NoEncontrada.jsx` | No |
+
+Estados implementados en P3: sin pedir aún, generando (fases reales), resultados (receta destacada + filas numeradas), recetario de respaldo con el motivo, sin resultados con sugerencias, modo demostración identificado.

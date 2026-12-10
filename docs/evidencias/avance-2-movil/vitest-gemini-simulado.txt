@@ -1,0 +1,62 @@
+# Vitest servidor — 2026-12-10T11:52:55-05:00 — sin cambios en el servidor; T-32 (Gemini) con fetch SIMULADO, sin llamadas a Google
+ ✓ pruebas/gemini.test.js > T-32a · solicitud REST a Gemini (formato) > por defecto: gemini-3.5-flash-lite, responseMimeType + responseJsonSchema, thinkingLevel MINIMAL, sin temperature, 3 recetas 2ms
+ ✓ pruebas/gemini.test.js > T-32a · solicitud REST a Gemini (formato) > response_format usa responseFormat.text con mimeType APPLICATION_JSON; sin_esquema no envía esquema; OMITIR no envía thinkingConfig 1ms
+ ✓ pruebas/gemini.test.js > T-32a · solicitud REST a Gemini (formato) > la solicitud no incluye datos de salud y el esquema compartido no se modifica 0ms
+ ✓ pruebas/gemini.test.js > T-32a · solicitud REST a Gemini (formato) > extraerTexto ignora las partes de razonamiento 0ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > 503 y luego 200 → un reintento, éxito, con el modelo de respaldo si está configurado 851ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > 503 persistente → máximo 1 + IA_REINTENTOS intentos y luego IA_NO_DISPONIBLE (la app usa el recetario) 775ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > IA_REINTENTOS=0 → un solo intento 3ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > 400, 403, 404 y 429 NO se reintentan 6ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > el reintento consume cupo global: con límite de 1 por minuto no se reintenta 2ms
+ ✓ pruebas/gemini.test.js > T-32b · reintentos limitados ante fallos transitorios > sin tiempo suficiente dentro del plazo total no se reintenta 303ms
+ ✓ pruebas/gemini.test.js > T-32c · registros de diagnóstico sin secretos ni datos personales > registra estado, mensaje saneado, finishReason y tokens; nunca la clave, ingredientes ni IP 857ms
+ ✓ pruebas/gemini.test.js > T-32c · registros de diagnóstico sin secretos ni datos personales > respuesta cortada por MAX_TOKENS → RESPUESTA_INVALIDA con finishReason registrado y sin reintento 1ms
+ ✓ pruebas/gemini.test.js > T-32c · registros de diagnóstico sin secretos ni datos personales > sanear acota y oculta claves 0ms
+ ✓ pruebas/gemini.test.js > T-32d · herramienta de diagnóstico (con fetch SIMULADO) > prueba 4 variantes, informa HTTP/estado y nunca imprime la clave 8ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > respuesta válida de la IA → 200 con origen ia y sin enviar datos de salud 32ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > 429 del proveedor → CUOTA_AGOTADA 2ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > sin respuesta dentro del plazo → TIEMPO_AGOTADO 2005ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > texto no JSON → RESPUESTA_INVALIDA 3ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > interruptor IA_HABILITADA=false → 503 IA_DESACTIVADA sin llamar al proveedor 1ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > límite por IP y límite global diario 3ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > origen ajeno → 403; método GET → 405; cuerpo enorme → 413; sin clave → 503 1ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > modo simulado identificado como tal 1ms
+ ✓ pruebas/servidor.test.js > T-10 · HU-08 manejador del servidor: errores y controles > el prompt trata los ingredientes como datos 0ms
+ ✓ pruebas/servidor.test.js > T-25 · RNF-03 contador global con escritura condicional > 50 solicitudes simultáneas con límite 10: exactamente 10 permitidas y el contador queda en 10 35ms
+ ✓ pruebas/servidor.test.js > T-25 · RNF-03 contador global con escritura condicional > el patrón ingenuo leer-sumar-escribir SÍ pierde incrementos (demuestra la carrera que se evita) 10ms
+ ✓ pruebas/servidor.test.js > T-25 · RNF-03 contador global con escritura condicional > modo estricto: si el contador falla, no se consulta a la IA (503); en modo no estricto sí 2ms
+ ✓ pruebas/servidor.test.js > T-25 · RNF-03 contador global con escritura condicional > sin almacén de contador en modo estricto → 503; límite global por minuto 3ms
+ ✓ pruebas/servidor.test.js > T-28 · RNF-02/03 solicitudes de la app móvil > una app nativa (sin cabecera Origin) con cabecera de cliente válida es atendida 1ms
+ ✓ pruebas/servidor.test.js > T-28 · RNF-02/03 solicitudes de la app móvil > sin cabecera de cliente → 400 CLIENTE_NO_RECONOCIDO (no es seguridad: solo identifica clientes) 1ms
+ ✓ pruebas/servidor.test.js > T-28 · RNF-02/03 solicitudes de la app móvil > versión antigua → 426 ACTUALIZA_LA_APP 1ms
+ ✓ pruebas/servidor.test.js > T-28 · RNF-02/03 solicitudes de la app móvil > falsificar la cabecera de cliente no evita los límites del servidor 1ms
+ ✓ pruebas/servidor.test.js > T-29 · CORS para la vista web de Snack > preflight OPTIONS desde un origen permitido → 204 con cabeceras CORS 1ms
+ ✓ pruebas/servidor.test.js > T-29 · CORS para la vista web de Snack > POST desde origen permitido incluye CORS; origen no permitido → 403 sin CORS 2ms
+ ✓ pruebas/sincronia.test.js > T-30 · la lógica compartida de la app móvil es idéntica a la del servidor > mismos archivos y mismo contenido (si falla: npm run sincronizar) 3ms
+ ✓ pruebas/sincronia.test.js > T-31 · snack/ es la versión para Expo Snack SDK 58 generada desde movil/ > solo 5 archivos (importación sin duplicados) 0ms
+ ✓ pruebas/sincronia.test.js > T-31 · snack/ es la versión para Expo Snack SDK 58 generada desde movil/ > config.js e imagenes.js idénticos a movil/ (si falla: node herramientas/preparar-snack.mjs) 2ms
+ ✓ pruebas/sincronia.test.js > T-31 · snack/ es la versión para Expo Snack SDK 58 generada desde movil/ > App.js corresponde al código actual de movil/ (se omite si esbuild no está instalado) 73ms
+ ✓ pruebas/sincronia.test.js > T-31 · snack/ es la versión para Expo Snack SDK 58 generada desde movil/ > package.json de Snack: versiones del SDK 58 de Snack y ninguna dependencia problemática 2ms
+ ✓ pruebas/sincronia.test.js > T-31 · snack/ es la versión para Expo Snack SDK 58 generada desde movil/ > todo lo que App.js importa está declarado en package.json o es un archivo de snack/ 2ms
+ ✓ pruebas/compartido.test.js > T-05 · HU-05 validación de entrada > acepta una solicitud válida 2ms
+ ✓ pruebas/compartido.test.js > T-05 · HU-05 validación de entrada > rechaza menos de 2 ingredientes 0ms
+ ✓ pruebas/compartido.test.js > T-05 · HU-05 validación de entrada > rechaza valores fuera del catálogo 0ms
+ ✓ pruebas/compartido.test.js > T-05 · HU-05 validación de entrada > rechaza datos de salud: alergias o dieta nunca deben llegar al servidor 0ms
+ ✓ pruebas/compartido.test.js > T-05 · HU-05 validación de entrada > rechaza ingredientes que parecen instrucciones 0ms
+ ✓ pruebas/compartido.test.js > T-06 · HU-08 validación de la respuesta de la IA > normaliza recetas válidas 1ms
+ ✓ pruebas/compartido.test.js > T-06 · HU-08 validación de la respuesta de la IA > rechaza respuesta sin formato o con recetas incompletas 0ms
+ ✓ pruebas/compartido.test.js > T-06 · HU-08 validación de la respuesta de la IA > acepta lista vacía con sugerencias (sin resultados) 0ms
+ ✓ pruebas/compartido.test.js > T-07 · HU-04 filtro de alérgenos con sinónimos > descarta maní, cacahuate y mantequilla de maní 2ms
+ ✓ pruebas/compartido.test.js > T-07 · HU-04 filtro de alérgenos con sinónimos > aplica alergias escritas por la persona 0ms
+ ✓ pruebas/compartido.test.js > T-07 · HU-04 filtro de alérgenos con sinónimos > quita de la despensa lo restringido antes de consultar 1ms
+ ✓ pruebas/compartido.test.js > T-08 · HU-04 filtro de dieta > vegetariano descarta pollo; vegano descarta huevo 6ms
+ ✓ pruebas/compartido.test.js > T-09 · HU-03 tiempo máximo y utensilios > descarta recetas que superan el tiempo o usan utensilios no marcados 0ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Humita casera» 1ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Viche manabita» 0ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Colada de máchica» 1ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Fritada» 0ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Arroz con ajonjolí» 0ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > descarta «Encebollado» 1ms
+ ✓ pruebas/compartido.test.js > T-26 · HU-04 términos habituales en Ecuador (lista preventiva, no garantía) > no descarta «tomate riñón» ni «cebolla paiteña» en dieta vegetariana 0ms
+ Test Files  4 passed (4)
+      Tests  59 passed (59)
