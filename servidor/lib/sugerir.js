@@ -235,7 +235,7 @@ export function crearManejador({ env = {}, fetchFn = fetch, contadorLocal = crea
 
     const inicio = Date.now()
     const r = await llamarGemini(v.datos, cfg, fetchFn)
-    registrar(r.ok ? 'ia_ok' : `ia_error:${r.error}`, { ms: Date.now() - inicio }) // sin contenido de la solicitud
+    registrar(r.ok ? 'ia_ok' : `ia_error:${r.error}`, { ms: Date.now() - inicio, proveedorStatus: r.detalle ?? null, modelo: cfg.modelo, formato: cfg.formato })
     if (!r.ok) return json(r.estado, { error: r.error })
     return json(200, { origen: 'ia', modelo: cfg.modelo, ...r.ok })
   }
