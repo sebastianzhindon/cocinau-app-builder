@@ -968,3 +968,102 @@ Los resultados son preliminares y no permiten generalizar conclusiones debido al
 - Crear la etiqueta avance-2.
 
 **Estado:** validación real en curso. Aplicación funcional en los dispositivos probados, con limitaciones intermitentes de distribución mediante Expo Go.
+
+## Registro 14 — Rotación de credenciales y validación real de seguridad
+
+**Fecha:** 2026-12-11.
+**Responsable:** Sebastián Zhindon.
+**Aplicación:** CocinaU v0.3.0.
+**Skill:** app-builder v1.2.3.
+**Commit desplegado:** 02ee1d3.
+**Deploy ID:** 6b1cc4c3d092121c756f55bb.
+
+### Objetivo
+
+Realizar una rotación preventiva de la clave API de Gemini y comprobar que la aplicación continúa funcionando después de revocar la credencial anterior.
+
+### Procedimiento
+
+1. Creación de una nueva clave en Google AI Studio.
+2. Sustitución de GEMINI_API_KEY en el entorno de producción de Netlify.
+3. Conservación de la variable como secreto.
+4. Despliegue manual sin caché desde la rama avance-2.
+5. Comprobación de generación de recetas desde un iPhone.
+6. Revocación de la clave anterior.
+7. Nueva validación de generación de recetas.
+8. Revisión de los registros reales del servidor.
+
+### Incidencia de despliegue
+
+Los despliegues automáticos anteriores fueron cancelados porque Netlify no detectó cambios en el directorio base del servidor.
+
+Se realizó un despliegue manual mediante la opción
+"Retry without cache with latest branch commit".
+
+Todas las etapas del despliegue finalizaron correctamente.
+
+### Resultados reales de Gemini
+
+| Hora Ecuador | ID | Tiempo IA | Resultado |
+|---|---|---|---|
+| 22:52:42 | 37e174c9 | 1691 ms | HTTP 200 |
+| 22:54:34 | e4f6354b | 1529 ms | HTTP 200 |
+| 22:54:49 | 2e3fa857 | 7331 ms | HTTP 200 tras reintento |
+| 22:55:49 | 38c3f6a3 | 2653 ms | HTTP 200 |
+
+Modelo: gemini-3.5-flash-lite.
+Formato: legacy.
+Nivel de razonamiento: MINIMAL.
+
+Cuatro consultas exitosas, con un tiempo promedio
+de generación de 3301 ms.
+
+Tokens registrados en las consultas exitosas:
+1584 de entrada y 1829 de salida.
+
+### Validación del mecanismo de reintentos
+
+La solicitud 2e3fa857 recibió inicialmente HTTP 503
+con el mensaje "Authentication backend unavailable".
+
+El segundo intento obtuvo HTTP 200, confirmando
+el funcionamiento del mecanismo de recuperación
+ante errores temporales del proveedor.
+
+### Protección contra consumo excesivo
+
+La aplicación mostró el recetario local de respaldo
+al realizar consultas consecutivas por encima del
+límite permitido.
+
+Se observó una identificación clara de las recetas
+locales y de las recetas generadas mediante IA.
+
+### Resultado
+
+Rotación de seguridad completada en producción.
+
+La clave anterior fue revocada y se comprobó la
+generación posterior de recetas mediante IA,
+respaldada por registros HTTP 200.
+
+No se modificó el código fuente ni se contrataron
+servicios adicionales.
+
+Los entornos secundarios de Netlify no fueron
+verificados durante esta intervención.
+
+No se publicaron claves API completas.
+
+### Aprendizajes
+
+- Los cambios de credenciales requieren verificar
+  el funcionamiento del servidor publicado.
+- Los cambios exclusivamente documentales pueden
+  provocar que Netlify omita compilaciones.
+- Los reintentos limitados permiten recuperar
+  consultas ante errores temporales de Gemini.
+- El recetario de respaldo permite conservar la
+  funcionalidad cuando se limitan las consultas.
+- Las evidencias visuales deben complementarse
+  con registros técnicos del servidor.
