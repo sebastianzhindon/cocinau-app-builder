@@ -1,49 +1,332 @@
+
 # CocinaU
 
-**Menos vueltas. Más sabor.** Recetas sencillas con lo que ya tienes en casa, para estudiantes universitarios que viven solos.
+**Menos vueltas. Más sabor.**
 
-> Proyecto académico independiente: no es una aplicación oficial de la Universidad Espíritu Santo.
+Aplicación móvil inteligente que ayuda a estudiantes universitarios a preparar recetas sencillas, económicas y adaptadas a los ingredientes disponibles en casa.
 
-Proyecto de la materia **Sistemas Inteligentes**, Universidad Espíritu Santo (UEES).
-Integrantes: **Sebastián Zhindon** y **Francisco Pazmiño**.
+> Proyecto académico independiente. No es una aplicación oficial de la Universidad Espíritu Santo.
 
-CocinaU es el caso demostrativo del skill **app-builder**, que guía la creación de aplicaciones a partir de lenguaje natural en seis etapas: descubrimiento, requisitos, diseño, construcción, pruebas y despliegue.
+- **Universidad:** Universidad Espíritu Santo (UEES).
+- **Materia:** Sistemas Inteligentes.
+- **Integrantes:** Sebastián Zhindon y Francisco Pazmiño.
+- **Aplicación:** v0.3.0.
+- **Skill app-builder:** v1.2.3.
+- **Recetario:** v3.1.
+- **Etapa:** Avance 2 — Aplicación funcional y prueba cerrada.
+- **Corte de resultados:** 11 de diciembre de 2026.
 
-## Estado: Avance 2 (app móvil funcional, cierre del 2026-12-10)
-- **App móvil** React Native + Expo SDK 58, con 6 pantallas y sin WebView. Código fuente en [`movil/`](movil/README.md); versión para Expo Snack en [`snack/`](snack/README.md), con 5 archivos ([cómo importarla](docs/avance-2/movil/importar-en-snack.md)). Según el equipo, funciona en iPhone con Expo Go desde Snack.
-- **Servidor HTTPS** en Netlify ([`servidor/`](servidor/), commit `2888020`): `/api/sugerir` con Gemini, límites de consumo, reintentos limitados y política de privacidad. El último 503 de Gemini se debió a la alta demanda del modelo, según confirmó Google al equipo. Si la IA no responde, la app usa el recetario de respaldo (21 recetas v3.1 escritas por el equipo, identificadas como tales; [tabla de revisión gastronómica](docs/avance-2/revision-gastronomica-recetario.md), pendiente de la revisión humana).
-- **Pruebas** ([plan y resultados](docs/pruebas-avance-2-movil.md)): **automatizadas** del agente (Jest 45/45 en `movil/`, 23/23 sobre `snack/App.js`, servidor 59/59 con Gemini simulado, 40 capturas en render web) separadas de las **reales pendientes** (iPhone, VoiceOver, otra cuenta de Expo, generación real con Gemini y prueba con testers, sin resultados todavía).
-- Guías: [abrir en iPhone](docs/avance-2/movil/abrir-en-iphone.md) · [testers](docs/avance-2/movil/compartir-con-testers.md) · [despliegue](docs/avance-2/despliegue-windows-netlify.md) · [pendientes del equipo](docs/avance-2/pendientes-equipo.md). La PWA anterior se conserva en [`app/`](app/README.md) como evidencia histórica.
+## 1. Propósito del proyecto
+
+CocinaU es el caso demostrativo del skill **app-builder**, diseñado para guiar a un agente de inteligencia artificial durante la creación de aplicaciones mediante lenguaje natural.
+
+El skill organiza el desarrollo en seis etapas:
+
+1. Descubrimiento.
+2. Requisitos.
+3. Diseño.
+4. Construcción.
+5. Pruebas.
+6. Despliegue.
+
+El objetivo académico principal es desarrollar conocimiento reutilizable mediante una skill que pueda aplicarse posteriormente a otros proyectos.
+
+## 2. Probar CocinaU
+
+### Aplicación móvil
+
+https://snack.expo.dev/@sebaszhindon/cocinau-movil
+
+Para utilizar CocinaU:
+
+1. Instalar Expo Go en un dispositivo compatible.
+2. Abrir el enlace de Expo Snack.
+3. Conectar la aplicación con Expo Go.
+4. Agregar ingredientes a la despensa.
+5. Configurar preferencias y solicitar recetas.
+
+La distribución mediante Expo Go ha sido comprobada en dispositivos iPhone y Android, aunque se han registrado incidencias de acceso en algunos dispositivos externos.
+
+### Política de privacidad
+
+https://cocinau-app-builder.netlify.app/privacidad/
+
+### Formulario de evaluación
+
+https://forms.gle/1KyT3tKTb4C377Vi7
+
+La prueba cerrada del Avance 2 se consolidó con tres evaluaciones reales.
+
+## 3. Funcionalidades
+
+CocinaU cuenta con seis pantallas principales:
+
+| Pantalla | Funcionalidad |
+|---|---|
+| Mi despensa | Agregar, consultar y eliminar ingredientes. |
+| Preferencias | Configurar tiempo, dificultad, presupuesto, utensilios y restricciones alimentarias. |
+| Sugerencias | Obtener recetas generadas con IA o alternativas locales. |
+| Detalle | Consultar cantidades, ingredientes, preparación y advertencias. |
+| Favoritas | Guardar y consultar recetas. |
+| Ajustes | Consultar registros, preferencias, privacidad y evaluación. |
+
+La aplicación permite conservar datos localmente, registrar recetas cocinadas y valorar su utilidad sin necesidad de crear una cuenta.
+
+## 4. Arquitectura tecnológica
+
+| Componente | Tecnología |
+|---|---|
+| Aplicación móvil | React Native |
+| Entorno móvil | Expo SDK 58 |
+| Distribución de pruebas | Expo Snack y Expo Go |
+| Persistencia | AsyncStorage |
+| Servidor | Netlify Functions |
+| Inteligencia artificial | Gemini 3.5 Flash-Lite |
+| Repositorio | GitHub |
+| Evaluación de usuarios | Google Forms |
+
+La aplicación utiliza componentes de React Native y no consiste en una PWA encapsulada mediante WebView.
+
+### Funcionamiento de la IA
+
+La aplicación envía los ingredientes y los parámetros permitidos al servidor HTTPS mediante el endpoint `/api/sugerir`.
+
+El servidor realiza la consulta a Gemini, controla el consumo y devuelve las recomendaciones.
+
+Las claves API permanecen protegidas en el servidor y no forman parte del código público del cliente.
+
+Las restricciones alimentarias se procesan localmente mediante filtros preventivos.
+
+Cuando la IA no está disponible o se alcanza un límite de consumo, la aplicación ofrece alternativas de un recetario local con 21 recetas, identificándolas claramente como contenido no generado por IA.
+
+Los filtros no constituyen una garantía de ausencia de alérgenos. Las recetas generadas deben revisarse antes de cocinar.
+
+## 5. Estado del Avance 2
+
+La aplicación móvil funcional cuenta con:
+
+- Seis pantallas con navegación.
+- Persistencia local de datos.
+- Generación real de recetas mediante Gemini.
+- Recetario local de respaldo.
+- Preferencias y filtros alimentarios.
+- Política de privacidad publicada.
+- Skill actualizado a v1.2.3.
+- Scripts y plantillas reutilizables.
+- CHANGELOG actualizado.
+- Pruebas automatizadas y físicas.
+- Bitácora de uso de IA.
+- Evaluaciones de usuarios.
+- Evidencias de funcionamiento.
+- Guion de demostración de cinco minutos.
+
+El código móvil se encuentra en `movil/` y la versión optimizada para Expo Snack en `snack/`.
+
+La implementación PWA anterior se considera una etapa histórica del desarrollo y sus pruebas no se contabilizan como pruebas de la aplicación móvil actual.
+
+## 6. Pruebas y validación
+
+### Pruebas automatizadas
+
+Última ejecución reportada por el agente: 10 de diciembre de 2026.
+
+| Componente | Resultado |
+|---|---:|
+| Aplicación móvil (Jest) | 45/45 |
+| Versión Expo Snack (Jest) | 23/23 |
+| Servidor (Vitest) | 59/59 |
+| Total de ejecuciones aprobadas | 127/127 |
+| Comprobaciones de tamaños en render web | 40/40 |
+| Detección automatizada de secretos | 0 hallazgos |
+
+Las pruebas del servidor utilizaron simulaciones de Gemini. Las pruebas de la versión Snack y de la aplicación móvil incluyen casos compartidos, por lo que el total no representa 127 casos independientes.
+
+### Pruebas físicas
+
+Se comprobó el funcionamiento de CocinaU en iPhone y Android.
+
+La validación documentada en iPhone incluye:
+
+- Agregar y eliminar ingredientes.
+- Generar recetas mediante IA.
+- Solicitar otras ideas.
+- Consultar ingredientes y preparación.
+- Guardar favoritas.
+- Registrar recetas cocinadas.
+- Modificar preferencias.
+- Consultar la política de privacidad.
+- Cerrar y reabrir Expo Go.
+- Conservar ingredientes, favoritas y el resumen de preferencias.
+
+### Validación real del servidor
+
+El 11 de diciembre se completó una rotación preventiva de la clave API de producción.
+
+Se registraron cuatro solicitudes exitosas a Gemini con HTTP 200, incluyendo una recuperación automática después de un error HTTP 503.
+
+El tiempo promedio registrado para estas cuatro generaciones fue de aproximadamente 3,30 segundos, incluyendo el reintento.
+
+También se comprobó el funcionamiento del recetario de respaldo ante límites de consumo.
+
+## 7. Prueba cerrada con usuarios
+
+La prueba cerrada se consolidó con tres evaluaciones reales, dentro del rango de tres a cinco participantes autorizado por el profesor según lo comunicado por el equipo.
+
+| Indicador | Resultado |
+|---|---:|
+| Participantes | 3 |
+| Facilidad de uso | 4,00/5 |
+| Diseño visual | 4,00/5 |
+| Utilidad de las recetas | 4,33/5 |
+| Intención de uso cotidiano | 3,00/5 |
+| Promedio de las cuatro escalas | 76,67/100 |
+| Participantes que recibieron recetas con IA | 3/3 |
+| Participantes que recibieron recetas locales | 2/3 |
+| Participantes sin errores reportados | 2/3 |
+
+Se realizaron dos evaluaciones en dispositivos externos y una evaluación asistida desde el dispositivo del responsable.
+
+La utilidad de las recetas fue el indicador mejor valorado. La intención de uso cotidiano presenta oportunidades de mejora.
+
+Estos resultados son exploratorios y no representan estadísticamente a toda la población universitaria. El promedio presentado no constituye una puntuación SUS.
+
+## 8. Skill app-builder
+
+La skill evolucionó desde su versión inicial v1.0 hasta la versión v1.2.3.
+
+Incorpora instrucciones generales, referencias técnicas, plantillas, scripts y procedimientos reutilizables para proyectos de desarrollo de aplicaciones.
+
+- [SKILL.md](skill/app-builder/SKILL.md)
+- [CHANGELOG.md](skill/app-builder/CHANGELOG.md)
+- [Carpeta completa de la skill](skill/app-builder/)
+- [Propuestas de mejora](docs/propuestas-mejora-skill.md)
+- [Bitácora de uso de IA](docs/bitacora-ia.md)
+
+La bitácora conserva 14 registros del proceso de desarrollo, incluyendo prompts, resultados, errores, correcciones y validaciones.
+
+La reutilización de la skill por otro equipo se reserva para la siguiente etapa académica.
+
+## 9. Estructura del repositorio
+
+| Carpeta | Contenido |
+|---|---|
+| `movil/` | Código fuente de la aplicación React Native. |
+| `snack/` | Versión optimizada para Expo Snack. |
+| `servidor/` | Backend y política de privacidad. |
+| `skill/app-builder/` | Skill reutilizable, referencias, scripts y plantillas. |
+| `herramientas/` | Herramientas auxiliares de desarrollo. |
+| `docs/` | Documentación académica y técnica. |
+| `docs/evidencias/` | Evidencias de pruebas y desarrollo. |
+
+## 10. Documentación académica
+
+### Avance 1
+
+| Entregable | Documento |
+|---|---|
+| Caso de negocio | [Documento](docs/caso-negocio.md) |
+| PDF original del Avance 1 | [PDF de dos páginas](docs/caso-negocio.pdf) |
+| Caso de negocio actualizado | [PDF v1.2](docs/avance-2/caso-negocio-v1.2-avance-2.pdf) |
+| Guion de entrevistas | [Documento](docs/guion-entrevistas.md) |
+| Historias de usuario | [Requisitos](docs/requisitos.md) |
+| Mapa de pantallas | [Documento](docs/mapa-pantallas.md) |
+| Prototipo de baja fidelidad | [Prototipo](docs/prototipo/index.html) |
+| Identidad visual | [Guía](docs/identidad/guia-visual.html) |
+| Propuesta visual | [Prototipo complementario](docs/propuesta-visual/index.html) |
+
+### Avance 2
+
+| Entregable | Documento |
+|---|---|
+| Arquitectura | [Documentación técnica](docs/arquitectura.md) |
+| Seguridad y privacidad | [Documento](docs/seguridad-privacidad.md) |
+| Código móvil | [React Native](movil/) |
+| Versión Snack | [Expo Snack](snack/) |
+| Servidor | [Netlify](servidor/) |
+| Pruebas y resultados | [Validación móvil](docs/pruebas-avance-2-movil.md) |
+| Evidencias reales | [Capturas y validaciones](docs/evidencias/avance-2-movil/pruebas-reales/) |
+| Evidencias automatizadas | [Carpeta](docs/evidencias/avance-2-movil/) |
+| Bitácora | [Registros de IA](docs/bitacora-ia.md) |
+| Demostración | [Guion de cinco minutos](docs/guion-demo-avance-2.md) |
+| Skill | [app-builder v1.2.3](skill/app-builder/SKILL.md) |
+| Revisión gastronómica | [Recetario v3.1](docs/avance-2/revision-gastronomica-recetario.md) |
+| Estado del proyecto | [Documento](docs/estado.md) |
+
+## 11. Guías técnicas
+
+- [Abrir CocinaU en iPhone](docs/avance-2/movil/abrir-en-iphone.md).
+- [Importar el proyecto en Expo Snack](docs/avance-2/movil/importar-en-snack.md).
+- [Compartir con testers](docs/avance-2/movil/compartir-con-testers.md).
+- [Desplegar en Netlify](docs/avance-2/despliegue-windows-netlify.md).
+- [Documentación de pendientes del equipo](docs/avance-2/pendientes-equipo.md).
 
 ### Ejecutar las pruebas
+
+Desde la raíz del repositorio:
+
 ```bash
-cd movil && npm ci && npm test && npm run test:snack
-cd ../servidor && npm ci && npm test
+cd movil
+npm ci
+npm test
+npm run test:snack
+
+cd ../servidor
+npm ci
+npm test
 ```
 
-## Documentos (Avance 1, actualizados en el Avance 2)
-| Entregable | Archivo |
-|---|---|
-| Caso de negocio | [`docs/caso-negocio.md`](docs/caso-negocio.md) · [PDF de 2 páginas entregado en el Avance 1](docs/caso-negocio.pdf) · [PDF v1.2 actualizado en el Avance 2](docs/avance-2/caso-negocio-v1.2-avance-2.pdf) |
-| Guion de entrevistas | [`docs/guion-entrevistas.md`](docs/guion-entrevistas.md) |
-| Historias de usuario | [`docs/requisitos.md`](docs/requisitos.md) |
-| Arquitectura | [`docs/arquitectura.md`](docs/arquitectura.md) |
-| Mapa de pantallas | [`docs/mapa-pantallas.md`](docs/mapa-pantallas.md) |
-| Prototipo de baja fidelidad (evidencia obligatoria) | [`docs/prototipo/index.html`](docs/prototipo/index.html) (abrir en el navegador) |
-| Seguridad, privacidad y viabilidad | [`docs/seguridad-privacidad.md`](docs/seguridad-privacidad.md) |
-| Guía de identidad visual | [`docs/identidad/guia-visual.html`](docs/identidad/guia-visual.html) |
-| Propuesta visual del flujo principal | [`docs/propuesta-visual/index.html`](docs/propuesta-visual/index.html) |
-| Comprobaciones y capturas | [`docs/evidencias/comprobaciones.md`](docs/evidencias/comprobaciones.md) |
-| Propuestas de mejora del skill | [`docs/propuestas-mejora-skill.md`](docs/propuestas-mejora-skill.md) |
-| Bitácora de uso de IA | [`docs/bitacora-ia.md`](docs/bitacora-ia.md) |
-| Estado del proyecto | [`docs/estado.md`](docs/estado.md) |
-| Skill (v1.2.3) | [`skill/app-builder/`](skill/app-builder/SKILL.md) · [`CHANGELOG`](skill/app-builder/CHANGELOG.md) |
+## 12. Seguridad, privacidad y costos
 
+CocinaU funciona sin registro obligatorio.
 
-## Stack
-React Native + Expo SDK 58 (Expo Go / Snack) · AsyncStorage (sin cuentas) · Netlify Function `/api/sugerir` · Gemini 3.5 Flash-Lite (nivel gratuito) · objetivo de 0 USD. Visión comercial (solo hipótesis): [`docs/avance-2/modelo-comercial.md`](docs/avance-2/modelo-comercial.md).
+Los ingredientes, preferencias y favoritas se conservan localmente. Los datos necesarios para generar recetas se transmiten mediante HTTPS.
 
-## Repositorio
+La clave API de Gemini permanece protegida en las variables de entorno del servidor.
+
+La credencial anterior fue revocada y el funcionamiento de producción fue validado después de su sustitución.
+
+El proyecto mantiene el objetivo de cero dólares de gasto adicional mediante servicios gratuitos y límites de consumo.
+
+No se han implementado pagos, suscripciones ni funcionalidades premium.
+
+## 13. Limitaciones y trabajo futuro
+
+- Acceso intermitente mediante Expo Go en algunos dispositivos externos.
+- Disponibilidad variable del proveedor de IA.
+- Comprobaciones físicas adicionales de filtros alimentarios.
+- Validación con VoiceOver y TalkBack.
+- Comprobación física del respaldo sin conexión.
+- Revisión gastronómica humana definitiva.
+- Verificación de distribución independiente con el editor cerrado.
+- Validación de entornos secundarios del servidor.
+- Muestra exploratoria reducida de usuarios.
+- Entrevistas iniciales e hipótesis comerciales pendientes de validación.
+- Reutilización de la skill por otro equipo.
+
+Estas limitaciones se documentan para orientar las siguientes etapas y no se presentan como pruebas completadas.
+
+## 14. Visión comercial
+
+CocinaU contempla un posible modelo freemium y convenios universitarios.
+
+Las propuestas comerciales son hipótesis pendientes de validación y no representan ingresos, convenios ni precios confirmados.
+
+[Consultar modelo comercial](docs/avance-2/modelo-comercial.md).
+
+## 15. Control de versiones
+
+Repositorio:
+
 https://github.com/sebastianzhindon/cocinau-app-builder
 
-Ramas: `avance-2` (trabajo actual). La etiqueta `avance-1` no se modifica. Las entrevistas no se han ejecutado; las hipótesis permanecen pendientes de validación.
+- `main`: conserva el trabajo original del Avance 1.
+- `avance-1`: etiqueta histórica del primer avance.
+- `avance-2`: rama de desarrollo y cierre del segundo avance.
+
+La etiqueta original `avance-1` permanece intacta.
+
+---
+
+**CocinaU — Menos vueltas. Más sabor.**
+
+Proyecto académico de Sebastián Zhindon y Francisco Pazmiño.
