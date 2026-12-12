@@ -835,3 +835,136 @@ Al revisar el repositorio antes de empaquetar, el agente detectó que `docs/caso
 | E-A2R-04 | El huevo frito de 3–4 min contradecía la advertencia de yema firme | Agente | Vuelta y cocción hasta yema firme | Revisión + TM-19 |
 | E-A2R-05 | Faltaba el aviso de queso fresco sin pasteurizar | Agente | Advertencia en 5 recetas y queso pasteurizado en los fideos | TM-19 |
 | E-A2R-06 | (agente) Las pruebas dependían de `config.js`: con la URL real del equipo, 2 pruebas intentaron usar el servidor real | Agente, al sincronizar con GitHub | Configuración simulada en `jest.setup.js`, sin tocar `config.js` | 45/45 |
+
+## Registro 13 — Validación real, distribución móvil y prueba cerrada
+
+- **Fecha:** 10 y 11 de diciembre de 2026.
+- **Responsable:** Sebastián Zhindon.
+- **Agentes utilizados:** ChatGPT y Claude.
+- **Etapa del skill:** pruebas, validación y publicación.
+- **Versión de la app:** 0.3.0.
+- **Versión del skill:** app-builder v1.2.3.
+- **Recetario:** v3.1.
+- **Commit de referencia:** 061f66d.
+- **Objetivo:** comprobar el funcionamiento real de CocinaU en dispositivos móviles, habilitar la prueba cerrada y detectar problemas de distribución.
+
+### Solicitudes realizadas a la IA
+
+Se solicitó asistencia para:
+
+1. Sincronizar la configuración de Expo Snack y GitHub.
+2. Actualizar la política de privacidad con un contacto institucional.
+3. Diseñar e integrar un formulario de evaluación.
+4. Revisar las recetas y recomendaciones alimentarias.
+5. Diagnosticar los problemas de acceso mediante Expo Go.
+6. Analizar los resultados preliminares de los testers.
+
+### Resultados de implementación
+
+- Política de privacidad actualizada a la versión 0.5, con correo institucional y descripción de los registros técnicos, reintentos de Gemini y recetario de respaldo.
+- Formulario de evaluación integrado en Ajustes.
+- Configuración sincronizada entre Expo Snack y el código fuente del repositorio.
+- Recetario v3.1 y skill v1.2.3 incorporados a GitHub.
+- Revisión documental asistida por IA de las 21 recetas. No se realizó una comprobación culinaria física de todas ellas.
+- Aplicación compartida con usuarios externos para iniciar la prueba cerrada.
+
+### Pruebas reales en dispositivos
+
+| Prueba | Dispositivo | Resultado |
+|---|---|---|
+| Apertura de CocinaU | iPhone del responsable | Correcto |
+| Generación de recetas mediante Gemini | iPhone del responsable | Correcto |
+| Guardado y acceso a favoritas | iPhone del responsable | Correcto |
+| Persistencia de despensa | iPhone del responsable | Correcto en una prueba anterior |
+| Modificación de preferencias | iPhone del responsable | Correcto |
+| Apertura del formulario | iPhone del responsable | Correcto |
+| Apertura de política de privacidad | iPhone del responsable | Correcto |
+| Acceso público sin iniciar sesión | Chrome incógnito | Correcto en vista web |
+| Apertura mediante Expo Go | Samsung Android | Correcto, con demora inicial aproximada de cinco minutos |
+| Generación real de recetas | Samsung Android | Correcto |
+| Generación de otras ideas | Samsung Android | Correcto |
+| Acceso de tester externo | iPhone de una compañera | Correcto |
+| Acceso desde otros iPhone | Dispositivos externos | Intermitente; errores de propiedad o conexión |
+
+### Incidencias detectadas
+
+| ID | Problema | Diagnóstico | Acción aplicada | Estado |
+|---|---|---|---|---|
+| E-A2V-01 | El enlace compartido no cargaba en algunos dispositivos | Problema de acceso o conexión de Expo Go | Comprobar proyecto guardado, acceso público y conexión mediante QR | Parcialmente resuelto |
+| E-A2V-02 | Expo Go indicaba que el proyecto pertenecía a otra cuenta | Restricción de propiedad o autenticación observada en iOS | Reintentar la conexión sin compartir credenciales | Intermitente |
+| E-A2V-03 | Error de identificador useEffect6 declarado dos veces | Posible duplicación temporal del código durante una sesión de ejecución | Comprobar el archivo guardado y abrir una nueva sesión | No reproducido posteriormente; causa no confirmada |
+| E-A2V-04 | Demora inicial de aproximadamente cinco minutos en Android | Causa exacta no confirmada; posible carga inicial de Expo | Esperar la conexión y comprobar la generación de recetas | Acceso conseguido |
+| E-A2V-05 | Gemini devolvía errores HTTP 503 | Indisponibilidad temporal del proveedor | Reintento limitado y recetario local de respaldo, implementados previamente | Mitigado; no eliminado |
+
+### Evidencia de funcionamiento de la IA
+
+En las pruebas reales del 10 de diciembre se registraron respuestas HTTP 200 de Gemini, con tiempos de generación de 2421 ms y 7131 ms.
+
+También se observaron respuestas HTTP 503 del proveedor. La aplicación mostró su recetario de respaldo en lugar de presentar las recetas locales como generadas por IA.
+
+El 11 de diciembre se confirmó nuevamente la generación real de recetas y la función «Otras ideas» desde un teléfono Samsung externo.
+
+### Resultados preliminares de la prueba cerrada
+
+Fecha de corte: 11 de diciembre de 2026.
+
+Evaluaciones recibidas: 3 de 5 previstas.
+
+- Dos evaluaciones en iPhone y una en Android.
+- Una evaluación en iPhone fue asistida desde el dispositivo del responsable.
+- Todos los participantes confirmaron ser mayores de edad y aceptar participar voluntariamente.
+
+| Indicador | Resultado preliminar |
+|---|---|
+| Facilidad de uso | 4,00/5 |
+| Diseño visual | 4,00/5 |
+| Utilidad de las recetas | 4,33/5 |
+| Intención de uso cotidiano | 3,00/5 |
+| Promedio simple de valoraciones | 76,67/100 |
+| Recibieron recetas generadas con IA | 3/3 |
+| Recibieron también recetas de respaldo | 2/3 |
+| No reportaron errores | 2/3 |
+| Reportaron problemas de apertura | 1/3 |
+
+El promedio simple de valoraciones no corresponde a una puntuación SUS ni a una calificación académica.
+
+### Observaciones de los usuarios
+
+- Solicitud de mayor variedad de platos.
+- Sugerencias para mejorar la claridad visual y los colores.
+- Valoración favorable de la integración del formulario.
+- Intención de uso cotidiano moderada.
+- Necesidad de mejorar la experiencia de acceso mediante Expo Go.
+
+Los resultados son preliminares y no permiten generalizar conclusiones debido al tamaño reducido de la muestra.
+
+### Aprendizajes reutilizables para el skill
+
+1. Comprobar la distribución desde dispositivos de terceros, no únicamente desde la cuenta del desarrollador.
+2. Diferenciar errores de la aplicación, problemas de infraestructura y restricciones de las plataformas de distribución.
+3. Verificar el acceso público antes de compartir una aplicación con los testers.
+4. No considerar una conexión exitosa como garantía de disponibilidad permanente.
+5. Registrar separadamente las pruebas asistidas y las independientes.
+6. Distinguir las pruebas automatizadas de las pruebas realizadas en dispositivos físicos.
+7. Mantener una alternativa funcional cuando un proveedor de IA presenta errores temporales.
+
+### Decisiones del equipo
+
+- Conservar la arquitectura móvil React Native/Expo.
+- Mantener Gemini y Netlify sin modificaciones innecesarias.
+- Continuar utilizando Expo Go como modalidad de prueba académica autorizada por el profesor.
+- No compartir credenciales personales con los testers.
+- Evitar nuevas funcionalidades hasta finalizar la recopilación de resultados.
+- Incorporar las mejoras justificadas por los testers durante el Avance 3.
+
+### Pendientes
+
+- Recibir las dos evaluaciones restantes.
+- Consolidar los resultados finales de la prueba cerrada.
+- Verificar la reapertura independiente de la aplicación sin una sesión activa del editor.
+- Completar las comprobaciones humanas de seguridad alimentaria y persistencia pendientes.
+- Confirmar la rotación de cualquier clave API compartida accidentalmente durante el desarrollo.
+- Preparar la demostración de cinco minutos.
+- Crear la etiqueta avance-2.
+
+**Estado:** validación real en curso. Aplicación funcional en los dispositivos probados, con limitaciones intermitentes de distribución mediante Expo Go.
