@@ -212,3 +212,93 @@ Las recetas mostradas como generadas con IA no se contrastaron individualmente c
 Esta validación no representa una nueva evaluación externa ni modifica el número de testers registrados.
 
 No se modificó el código de la aplicación ni se ejecutaron nuevamente las pruebas automatizadas.
+
+## Cierre de la prueba cerrada — Avance 2
+
+**Fecha de cierre:** 2026-12-11.
+**Aplicación:** CocinaU v0.3.0.
+**Skill:** app-builder v1.2.3.
+**Participantes:** 3 evaluaciones reales.
+
+### Alcance
+
+El profesor autorizó una prueba cerrada de entre
+tres y cinco participantes mediante Expo Go.
+
+Aunque la meta inicial del equipo era alcanzar
+cinco evaluaciones, se decidió cerrar esta etapa
+con tres respuestas auténticas.
+
+Dos participantes realizaron pruebas en dispositivos
+externos y una participante realizó una evaluación
+asistida desde el dispositivo del responsable.
+
+### Resultados definitivos
+
+| Indicador | Resultado |
+|---|---|
+| Participantes | 3 |
+| Dispositivos declarados | 2 iPhone y 1 Android |
+| Facilidad de uso | 4,00/5 |
+| Diseño visual | 4,00/5 |
+| Utilidad de las recetas | 4,33/5 |
+| Intención de uso cotidiano | 3,00/5 |
+| Promedio general de las cuatro escalas | 76,67/100 |
+| Participantes que recibieron recetas con IA | 3/3 |
+| Participantes que recibieron recetas locales | 2/3 |
+| Participantes sin errores reportados | 2/3 |
+| Participantes con problemas de apertura | 1/3 |
+
+### Interpretación
+
+La utilidad de las recetas fue el indicador mejor
+valorado, seguido de la facilidad de uso y el diseño.
+
+La intención de uso cotidiano obtuvo una valoración
+moderada, lo que representa una oportunidad de mejora.
+
+Los participantes aportaron observaciones relacionadas
+con la variedad de recetas y la claridad visual.
+
+### Propuestas para el Avance 3
+
+- Mejorar la estabilidad del acceso mediante Expo Go.
+- Evaluar la ampliación de la variedad de recetas.
+- Revisar la claridad visual de las pantallas.
+- Investigar qué funcionalidades aumentarían la
+  intención de uso frecuente.
+- Completar las comprobaciones complementarias de
+  accesibilidad y restricciones alimentarias.
+- Verificar la portabilidad de la skill mediante
+  su utilización por otro equipo.
+
+### Limitaciones
+
+La muestra es pequeña y no representa estadísticamente
+a toda la población universitaria.
+
+Una evaluación fue asistida, por lo que no se
+acreditan tres instalaciones independientes.
+
+Los resultados corresponden a una evaluación
+exploratoria del producto y no constituyen una
+puntuación SUS ni una calificación académica.
+
+### Cierre
+
+Se cierra la recolección de respuestas del Avance 2
+con tres evaluaciones reales, dentro del rango
+autorizado por el profesor según lo comunicado
+por el equipo.
+
+Este cierre sustituye las referencias anteriores
+a dos evaluaciones adicionales pendientes.
+
+Las pruebas técnicas del responsable se mantienen
+separadas de las evaluaciones de los participantes.
+
+La rotación de la clave API de producción también
+queda completada y documentada en el Registro 14
+de la bitácora de IA.
+
+No se modificó el código de la aplicación.
