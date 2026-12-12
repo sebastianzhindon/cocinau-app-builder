@@ -159,3 +159,56 @@ Ver Registro 11 de la bitácora: E-A2F-01 (números partidos en iPhone, informad
 
 ## Seguimiento del cierre (2026-12-11)
 Ver Registro 13 de `docs/bitacora-ia.md` para incidencias de Expo Go, resultados reales de Gemini y evaluación preliminar. No se modificó el código ni se ejecutaron nuevamente las pruebas automatizadas al actualizar este documento.
+
+## Validación complementaria en iPhone (2026-12-11)
+
+Se realizó una prueba real mediante una grabación de pantalla de 2 minutos y 52 segundos, utilizando CocinaU v0.3.0 en Expo Go.
+
+| Prueba | Resultado |
+|---|---|
+| Apertura y navegación | Correcto |
+| Agregar y eliminar ingredientes | Correcto |
+| Generación de recetas identificadas como IA | Correcto: tres tandas observadas |
+| Generación de otras ideas | Correcto |
+| Consulta de ingredientes y preparación | Correcto |
+| Advertencias de seguridad alimentaria | Visibles |
+| Guardado de favoritas | Correcto |
+| Registro de recetas cocinadas | Correcto |
+| Modificación de preferencias | Correcto |
+| Acceso a política de privacidad | Correcto |
+| MM-02: diseño y teclado | Correcto en el recorrido observado |
+| MM-03: persistencia de despensa | Correcto: 7 ingredientes conservados |
+| MM-03: persistencia de favoritas | Correcto: 2 favoritas conservadas |
+| MM-03: persistencia de preferencias | Resumen conservado al reabrir |
+| Restricciones alimentarias | Maní y soya seleccionados y conservados |
+| Estabilidad durante el recorrido | Sin errores bloqueantes observados |
+
+### Evidencias
+
+Se incorporaron 20 capturas extraídas de la grabación original, numeradas del 10 al 29, junto con un informe de validación en:
+
+`docs/evidencias/avance-2-movil/pruebas-reales/`
+
+### Conclusiones
+
+La prueba confirma el funcionamiento del flujo principal de CocinaU en un dispositivo iPhone real, incluyendo la persistencia de datos después de salir y reabrir Expo Go.
+
+Los resultados complementan y actualizan los estados anteriores de MM-02, MM-03 y MM-06.
+
+### Limitaciones y pruebas pendientes
+
+- Filtro específico de dieta vegana.
+- Filtro específico de alergia al pescado.
+- Funcionamiento sin conexión en dispositivo físico.
+- Accesibilidad mediante VoiceOver y TalkBack.
+- Distribución independiente con la computadora apagada.
+- Revisión gastronómica humana del recetario.
+- Confirmación de rotación de la clave API.
+- Completar las cinco evaluaciones de usuarios.
+- Completar la meta interna de 20 consultas reales.
+
+Las recetas mostradas como generadas con IA no se contrastaron individualmente con los registros del servidor durante esta grabación.
+
+Esta validación no representa una nueva evaluación externa ni modifica el número de testers registrados.
+
+No se modificó el código de la aplicación ni se ejecutaron nuevamente las pruebas automatizadas.
