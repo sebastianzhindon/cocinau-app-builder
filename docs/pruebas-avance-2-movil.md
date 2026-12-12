@@ -1,6 +1,6 @@
 # CocinaU — Pruebas de la app móvil (React Native/Expo, Avance 2)
 
-Última ejecución: 2026-12-10 (hora de Ecuador) · Node 22 · expo 58.1.2 / react-native 0.88.2 en `movil/` · Snack: expo ~58.0.26 / react-native 0.88.1. Evidencias en `docs/evidencias/avance-2-movil/`.
+Última ejecución automatizada: 2026-12-10 · Corte de pruebas reales: 2026-12-11 (hora de Ecuador) · Node 22 · expo 58.1.2 / react-native 0.88.2 en `movil/` · Snack: expo ~58.0.26 / react-native 0.88.1. Evidencias en `docs/evidencias/avance-2-movil/`.
 
 > **Qué es y qué no es esta evidencia.** Las pruebas automatizadas se ejecutaron en el entorno del agente (Linux), **no en un iPhone ni en un Android**. El render de tamaños usa react-native-web, que comparte código pero no es el motor nativo. Las pruebas de la PWA (`pruebas-avance-2.md`) son evidencia **histórica** de la versión anterior y no se cuentan aquí.
 
@@ -17,19 +17,69 @@ Se ejecutaron en el entorno Linux del agente, sin teléfono, sin Expo Snack y si
 | Secretos | `check_secrets.py` | **0 hallazgos** | `secretos.txt` |
 | SDK | `expo install --check` sin conexión | Al día (menos fiable sin conexión) | `expo-install-check.txt` |
 
-## B. Pruebas REALES pendientes (las ejecuta el equipo; no inventar resultados)
-| ID | Prueba | Estado |
+## B. Pruebas REALES (equipo y testers) — corte: 2026-12-11
+
+Versión de referencia: CocinaU 0.3.0, recetario v3.1, skill app-builder v1.2.3, commit de código `061f66d`. Los resultados siguientes proceden de observaciones comunicadas por el equipo y respuestas del formulario; no son una nueva ejecución automatizada.
+
+| ID | Prueba | Resultado observado | Estado |
+|---|---|---|---|
+| MM-00 | Snack SDK 58: vista web y My Device | Vista web en incógnito sin iniciar sesión; apertura en iPhone propio y Samsung externo. Hubo una incidencia puntual de código duplicado en una sesión. | Funcional con incidencias |
+| MM-01 | Abrir en iPhone con Expo Go | El responsable abrió la versión v3.1, generó recetas (ejemplo: raviolis), accedió a favoritas, preferencias, formulario y privacidad. | Correcto en el dispositivo probado |
+| MM-02 | Áreas seguras, teclado, gestos y números 02/03 | En la versión anterior al recetario v3.1 se verificó visualmente la corrección de los números 02/03. En v3.1 se observó la interfaz en iPhone y Samsung. No se completó el protocolo de teclado, gestos y áreas seguras. | Parcial |
+| MM-03 | Persistencia al cerrar y reabrir | Cinco ingredientes se conservaron en el iPhone en una prueba anterior; otro teléfono empezó con despensa vacía. En la versión actual, 2 de 3 encuestados marcaron que cerraron y reabrieron conservando datos. Falta verificar individualmente preferencias, favoritas y registros tras reinicio, sin sesión activa del editor. | Parcial |
+| MM-04 | VoiceOver / TalkBack | No se ha documentado ejecución física con lector de pantalla. | Pendiente |
+| MM-05 | iPhone externo con Expo Go | Una compañera consiguió abrir CocinaU; otros iPhone mostraron error de propiedad o quedaron cargando. No se verificó la identidad de la cuenta Expo utilizada por la compañera ni una reapertura independiente estable. | Parcial; acceso intermitente |
+| MM-06 | Gemini real en teléfono | Generación con IA confirmada por el responsable en iPhone y Samsung; «Otras ideas» también funcionó en Android. Hubo respuestas 503 en pruebas previas con respaldo local. | Correcto en consultas exitosas; proveedor intermitente |
+| MM-07 | Formulario y política de privacidad | Ambos enlaces abrieron desde Ajustes en el iPhone. La compañera valoró positivamente el acceso al formulario. | Correcto |
+| MM-08 | Filtros de consejos y sugerencias v3.1 | Cubiertos por TM-20 y TM-21; falta comprobación específica en un teléfono real. | Pendiente de prueba física |
+| M-01 | 20 consultas reales revisadas por una persona | Hay consultas exitosas y fallidas documentadas; no se dispone de un registro individual completo de 20 consultas revisadas. | Parcial |
+| RG-01 | Revisión gastronómica humana v3.1 | Revisión documental asistida por IA de 21 recetas. No consta aprobación humana por receta ni cocción física de todas ellas. | Pendiente de validación humana |
+| PC-01 | Prueba cerrada (meta del equipo: 5) | 3 formularios recibidos; una evaluación en iPhone fue asistida. | En curso: 3/5 |
+
+### B.1. Evidencia de Gemini real
+
+| Fecha | Resultado observado | Evidencia comunicada por el equipo |
 |---|---|---|
-| MM-00 | Snack SDK 58 carga la versión actual (web y My Device) | El equipo informó que la versión anterior funcionaba en iPhone con Expo Go · **versión de cierre: pendiente** |
-| MM-01 | Abrir en iPhone con Expo Go | Informado por el equipo (versión anterior) · *(completar con la versión de cierre)* |
-| MM-02 | Áreas seguras, teclado, gestos; **«02»/«03» en una línea** (E-A2F-01) | *(completar)* |
-| MM-03 | Persistencia real: cerrar Expo Go y reabrir (despensa, preferencias, favoritas) | *(completar)* |
-| MM-04 | VoiceOver / TalkBack: cada aviso se oye una sola vez | *(completar)* |
-| MM-05 | iPhone con otra cuenta de Expo abre el Snack | *(completar)* |
-| MM-06 | Generación real con Gemini desde el teléfono | **Sin registro de éxito.** Último dato del equipo: 503 por alta demanda, confirmado por Google · *(completar)* |
-| M-01 | 20 consultas reales revisadas por una persona | *(completar)* |
-| RG-01 | **Revisión gastronómica humana del recetario v3.1** (`docs/avance-2/revision-gastronomica-recetario.md` u hoja de Claude) | *(completar: decisión por receta)* |
-| PC-01 | Prueba cerrada con testers (meta: 5) | **Sin resultados.** *(completar solo con datos reales)* |
+| 2026-12-10 | HTTP 200; generación exitosa | Registro Netlify `13354411`: modelo gemini-3.5-flash-lite, 2421 ms de intento, 374 tokens de entrada y 539 de salida. |
+| 2026-12-10 | HTTP 200; generación exitosa | Registro Netlify `d79d31d2`: mismo modelo, 7131 ms de intento, 380 tokens de entrada y 497 de salida. Receta de arroz con atún y cebolla mostrada como generada con IA. |
+| 2026-12-10 | HTTP 503 por alta demanda | El equipo informó errores del proveedor y comprobó que la app mostró el recetario local de respaldo. |
+| 2026-12-11 | IA real desde Android | Samsung externo: apertura tras aproximadamente cinco minutos, generación de recetas y función «Otras ideas» exitosas. |
+
+Los tiempos de los registros corresponden al intento del proveedor, no a la latencia total percibida por el usuario. Las pruebas reales no se suman a las 127 pruebas automatizadas reportadas.
+
+### B.2. Prueba cerrada: resultados preliminares
+
+Formulario: https://forms.gle/1KyT3tKTb4C377Vi7
+
+| Indicador | Resultado (n = 3) |
+|---|---|
+| Participación voluntaria y mayoría de edad | 3/3 |
+| Dispositivos declarados | 2 iPhone, 1 Android |
+| Facilidad de uso | 4,00/5 |
+| Diseño visual | 4,00/5 |
+| Utilidad de recetas | 4,33/5 |
+| Intención de uso cotidiano | 3,00/5 |
+| Promedio simple de las cuatro escalas | 76,67/100 |
+| Recibieron recetas con IA | 3/3 |
+| Recibieron también recetas de respaldo | 2/3 |
+| Sin errores reportados en el formulario | 2/3 |
+| Problemas al abrir la aplicación | 1/3 |
+| Agregar ingredientes y configurar preferencias | 3/3 en cada función |
+| Generar recetas, consultar detalle, guardar favoritas, marcar como cocinada y reabrir conservando datos | 2/3 en cada función, según autoinforme |
+
+El promedio no es una puntuación SUS ni una calificación académica. Una participante evaluó CocinaU con asistencia desde el iPhone del responsable; otro participante utilizó Samsung tras un intento fallido en su propio iPhone. Las respuestas son anónimas y no acreditan por sí mismas la instalación independiente ni la ejecución de todos los casos de prueba. Se registraron sugerencias de mayor variedad de platos y claridad visual. La intención de uso moderada se analizará al completar la muestra. Faltan dos evaluaciones para alcanzar la meta de cinco.
+
+### B.3. Incidencias de distribución y limitaciones
+
+| ID | Incidencia | Resultado / acción |
+|---|---|---|
+| E-A2V-01 | Enlace compartido no carga en algunos teléfonos | Se comprobó que el Snack está guardado y es accesible en navegador sin sesión. Acceso nativo conseguido en algunos dispositivos. |
+| E-A2V-02 | Expo Go: «This playground belongs to @sebaszhindon» | Error observado en iPhone externo. Se reintentó sin compartir credenciales; una compañera accedió, pero no se ha confirmado una solución estable. |
+| E-A2V-03 | `Identifier 'useEffect6' has already been declared (3155:22)` | Posible código duplicado en una sesión. Se comprobó posteriormente la apertura de la app; no se confirmó la causa ni una corrección definitiva. |
+| E-A2V-04 | Carga inicial de aproximadamente cinco minutos en Samsung | Se consiguió abrir y generar recetas. Causa exacta no confirmada. |
+| E-A2V-05 | Gemini HTTP 503 | Reintento limitado y recetario local de respaldo implementados previamente. Mitigado, no eliminado. |
+
+No se ha demostrado la disponibilidad permanente con el editor cerrado y la computadora apagada. No compartir credenciales. Antes de la demo, comprobar la conexión y preparar evidencia alternativa de las pruebas exitosas. Las capturas de dispositivos, registros Netlify y resumen de Forms fueron comunicados durante el seguimiento; queda pendiente adjuntarlas al repositorio y comprobar que no expongan información personal ni secretos.
 
 ## Pruebas de la app móvil (Jest)
 | ID | Área | Qué comprueba | Resultado |
@@ -67,17 +117,20 @@ Se ejecutaron en el entorno Linux del agente, sin teléfono, sin Expo Snack y si
 ## Tamaños (render web, no nativo)
 iPhone SE (375), iPhone 15 (393), iPhone 15 Pro Max (430), Android 360 y caso extremo 320 px · pantallas: despensa vacía y con datos, generando, sugerencias, detalle, preferencias, favoritas y ajustes. Los textos largos se ajustan sin cortar; el botón principal queda sobre la barra de pestañas.
 
-## Manuales pendientes (detalle de cómo hacerlas)
-| ID | Prueba | Cómo | Resultado |
-|---|---|---|---|
-| MM-00 | **Importar `snack/` en Snack SDK 58 y que cargue** (web y My Device) sin errores de dependencias | `docs/avance-2/movil/importar-en-snack.md` | *(completar con el resultado y el mensaje exacto)* |
-| MM-01 | Abrir en iPhone con Expo Go (SDK compatible) | `docs/avance-2/movil/abrir-en-iphone.md` | *(completar)* |
-| MM-02 | Áreas seguras, teclado y gestos en iPhone con isla dinámica y en un Android | Escribir ingredientes, abrir/cerrar teclado, volver con gesto | *(completar)* |
-| MM-03 | Persistencia real: cerrar Expo Go por completo y reabrir | Despensa y favoritas siguen | *(completar)* |
-| MM-04 | VoiceOver (iPhone) / TalkBack (Android) en el flujo principal | Activar en Ajustes de accesibilidad | *(completar)* |
-| MM-05 | **iPhone con OTRA cuenta de Expo** abre el Snack del equipo | Camino A; si falla, camino B (copia propia) | *(completar con el mensaje exacto)* |
-| MM-06 | IA real desde el teléfono tras desplegar Netlify | Recetas con «Generadas con IA» | *(completar)* |
-| M-01 | 20 consultas reales revisadas por una persona | Ver guía de despliegue | *(completar)* |
+## Manuales pendientes (detalle de cómo completarlas)
+
+Los resultados ya observados están en la sección B. Esta tabla recoge únicamente comprobaciones aún pendientes o parciales.
+
+| ID | Comprobación restante | Cómo |
+|---|---|---|
+| MM-02 | Teclado, gestos y áreas seguras en ambos sistemas | Escribir ingredientes, abrir/cerrar teclado, recorrer pantallas y volver con gesto. |
+| MM-03 | Persistencia de preferencias, favoritas y registros; reapertura independiente | Guardar datos, cerrar Expo Go y el editor, reabrir y contrastar cada dato. |
+| MM-04 | VoiceOver / TalkBack | Activar lector de pantalla y comprobar anuncios, etiquetas y navegación. |
+| MM-05 | Acceso y reapertura estable en iPhone de terceros | Probar desde otra cuenta, sin compartir credenciales; registrar mensajes y resultado exactos. |
+| MM-08 | Filtros de consejos y sugerencias en dispositivo físico | Probar restricciones ficticias, comprobar consejos y sugerencias; no utilizar la prueba como garantía de seguridad alimentaria. |
+| M-01 | Completar registro individual de 20 consultas reales | Registrar despensa, resultado, origen, tiempo y revisión, respetando las cuotas. |
+| RG-01 | Revisión gastronómica humana | Revisar y anotar decisiones en `docs/avance-2/revision-gastronomica-recetario.md`. |
+| PC-01 | Completar cinco evaluaciones | Recibir dos formularios adicionales, distinguir pruebas asistidas e independientes y consolidar resultados. |
 
 ## Defectos encontrados en la migración
 | ID | Defecto | Corrección | Estado |
@@ -103,3 +156,6 @@ iPhone SE (375), iPhone 15 (393), iPhone 15 Pro Max (430), Android 360 y caso ex
 
 ## Defectos del cierre (2026-12-10)
 Ver Registro 11 de la bitácora: E-A2F-01 (números partidos en iPhone, informado por el equipo) a E-A2F-09.
+
+## Seguimiento del cierre (2026-12-11)
+Ver Registro 13 de `docs/bitacora-ia.md` para incidencias de Expo Go, resultados reales de Gemini y evaluación preliminar. No se modificó el código ni se ejecutaron nuevamente las pruebas automatizadas al actualizar este documento.
