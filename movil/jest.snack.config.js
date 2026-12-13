@@ -7,5 +7,5 @@ module.exports = {
   roots: ['<rootDir>', '<rootDir>/../snack'],
   moduleDirectories: ['node_modules', '<rootDir>/node_modules'],
   moduleNameMapper: { '^\\.\\./App$': '<rootDir>/../snack/App.js' },
-  testMatch: ['**/__tests__/(humo|interfaz|movimiento|pulido).test.js'],
+  testMatch: ['**/__tests__/(humo|interfaz|movimiento|pulido|snack).test.js'],
 }

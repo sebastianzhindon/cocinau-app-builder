@@ -1,5 +1,18 @@
 # Historial
 
+## 2.0 — Skill reutilizable por otros equipos (2026-12-13)
+Consolida los aprendizajes reales de un proyecto completo (web → móvil, IA con cuota, distribución sin tiendas y prueba con usuarios). Todo es genérico.
+
+### Cambiado (incompatible con 1.x en estructura)
+- `SKILL.md` reescrito: principios no negociables (evidencia, medido/estimado/no registrado, credenciales, aprobaciones, verificación fechada, mínimo suficiente, personas reales), arranque para proyectos nuevos y existentes, **tabla de puertas de calidad** por etapa con salidas mínimas y criterio de salida, temas transversales y entregas académicas.
+- La etapa 6 pasa a llamarse «Distribución» e incluye las pruebas con usuarios y las alternativas a las tiendas.
+### Añadido
+- Referencias: `platforms.md` (validación previa de plataformas y compatibilidad de dependencias), `security.md` (credenciales, rotación, entornos secundarios, datos sensibles), `ai-usage.md` (solicitud al modelo, control de consumo por capas, reintentos, alternativa local, mensajes de límite con restablecimiento fiable), `user-testing.md` (acceso desde terceros, informe de la prueba, distribución alternativa), `evidence.md`, `quality.md` (definición de terminado, gravedad, regresiones, contenido curado, accesibilidad mínima), `portability.md`.
+- `engineering.md`: persistencia sin pérdida entre versiones, errores con alternativa y pruebas independientes de la configuración de producción. `deployment.md`: comprobaciones antes de cada entrega.
+- Scripts (solo biblioteca estándar): `check_dependencies.py`, `evidence_manifest.py`, `check_skill.py`.
+- Plantillas: criterios de aceptación, informe de la prueba cerrada, ficha de publicación, protocolo y observaciones de portabilidad, estructura del informe técnico; campos nuevos en `registro-etapa.md`.
+- `INSTALAR.md`: instalación y uso por otros equipos.
+
 ## 1.2.3 — Filtros sobre recomendaciones y revisión humana del contenido (2026-12-10)
 ### Añadido
 - `references/mobile.md` §9: los filtros de restricciones cubren también consejos y sugerencias (locales y de IA); ocultar la recomendación en lugar de excluir el contenido; no filtrar advertencias; pruebas con todos los perfiles; prueba de coherencia entre instrucciones e insumos; pruebas independientes de la configuración desplegada; tabla de revisión humana sin declararla aprobada.

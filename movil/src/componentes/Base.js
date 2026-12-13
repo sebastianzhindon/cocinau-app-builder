@@ -37,7 +37,7 @@ export function T({ v = 'texto', style, children, ...props }) {
 export const estilosTexto = StyleSheet.create({
   texto: { fontFamily: fuente.texto, fontSize: 16, lineHeight: 23, color: color.carbon },
   lead: { fontFamily: fuente.texto, fontSize: 15, lineHeight: 22, color: color.gris },
-  nota: { fontFamily: fuente.textoMedio, fontSize: 13, lineHeight: 18, color: color.gris },
+  nota: { fontFamily: fuente.textoMedio, fontSize: 13.5, lineHeight: 19, color: color.gris },
   eyebrow: { fontFamily: fuente.textoBold, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', color: color.rojo },
   display: { fontFamily: fuente.titulo, fontSize: 34, lineHeight: 37, letterSpacing: -0.8, color: color.carbon },
   seccion: { fontFamily: fuente.tituloCursiva, fontSize: 20, lineHeight: 25, color: color.carbon },

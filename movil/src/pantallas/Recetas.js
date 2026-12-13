@@ -3,7 +3,8 @@ import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'reac
 import NetInfo from '@react-native-community/netinfo'
 import { MARCA } from '../componentes/imagenes.js'
 import { useCocinaU } from '../lib/estado.js'
-import { pedirRecetas, comprobarLimites } from '../lib/clienteIA.js'
+import { pedirRecetas, comprobarLimites, consultasRestantes, MAX_SOLICITUDES_DIA } from '../lib/clienteIA.js'
+import { API_URL } from '../config.js'
 import { recetasDeRespaldo } from '../lib/recetario.js'
 import { estadoIngrediente } from '../lib/despensa.js'
 import { UTENSILIOS } from '../compartido/reglas.js'
@@ -105,7 +106,7 @@ export default function Recetas({ navigation, route }) {
     setAviso('')
     if (limite?.motivo === 'tope_diario') {
       const { recetas, sugerencias } = recetasDeRespaldo(nombres, estado.preferencias)
-      return guardarResultado({ estado: recetas.length ? 'respaldo' : 'vacio', origen: 'recetario', recetas, sugerencias, mensaje: 'Llegaste al máximo de consultas a la IA por hoy en este teléfono. Aquí tienes el recetario.' })
+      return guardarResultado({ estado: recetas.length ? 'respaldo' : 'vacio', origen: 'recetario', recetas, sugerencias, mensaje: `Usaste las ${MAX_SOLICITUDES_DIA} consultas a la IA de hoy en este teléfono. Se renuevan a medianoche (00:00, hora de tu teléfono). Mientras, aquí tienes el recetario.` })
     }
     enCurso.current = true
     setFase('preparando')
@@ -209,11 +210,18 @@ export default function Recetas({ navigation, route }) {
         )}
         <View style={{ alignItems: 'center', marginTop: 16, gap: 4 }}>
           <Enlace titulo="↻ Ver otras ideas" onPress={pedir} accessibilityLabel="Ver otras ideas de recetas" />
+          {API_URL ? <T v="nota" style={{ textAlign: 'center' }}>{textoRestantes(consultasRestantes(estado.uso))}</T> : null}
           <Text accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4} style={estilos.aviso}>{aviso}</Text>
         </View>
       </Pad>
     </Pantalla>
   )
+}
+
+/** Consultas con IA que quedan hoy en este teléfono; se renuevan a medianoche local. */
+export function textoRestantes(n) {
+  if (n <= 0) return 'Sin consultas a la IA por hoy en este teléfono · se renuevan a las 00:00'
+  return `Te ${n === 1 ? 'queda 1 consulta' : `quedan ${n} consultas`} a la IA hoy en este teléfono`
 }
 
 const estilos = StyleSheet.create({

@@ -17,3 +17,11 @@ Aplica límites en el servidor (por cliente y globales, configurables por variab
 ## Notas de pruebas
 - Un control con `aria-disabled` puede no ser pulsable para la herramienta de pruebas: verifica el mensaje y el estado, sin forzar comportamientos irreales.
 - Si un resultado depende de un servicio externo no disponible, márcalo como pendiente y prueba el contrato con dobles (respuestas simuladas).
+
+## Persistencia y manejo de errores (v2.0)
+- **Una clave de almacenamiento versionada** y una función de migración tolerante a datos incompletos o corruptos; si falla la lectura, la app arranca con un estado inicial y lo indica, sin bloquearse.
+- **Las actualizaciones no borran datos del usuario.** Antes de publicar una versión, prueba que los datos guardados por la versión anterior se cargan sin pérdida, incluidos elementos que ya no existen en el catálogo nuevo (p. ej., favoritos de contenido retirado).
+- No escribas en el almacenamiento antes de terminar de leerlo (evita sobrescribir con el estado vacío).
+- Cada fallo externo (sin conexión, tiempo agotado, límite, respuesta inválida) tiene un mensaje concreto, una acción posible y, si existe, una alternativa local.
+- Las pruebas no dependen de la configuración de producción: simula la configuración (URL vacía o servidor de prueba) en el entorno de pruebas, sin editar el archivo del equipo.
+- Las fechas de los límites «diarios» usan la zona horaria que el usuario entiende (la del dispositivo) o se explica cuál se usa.

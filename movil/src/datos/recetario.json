@@ -1,5 +1,5 @@
 {
- "_nota": "Recetario de respaldo v3.1 (revisión del agente, 2026-12-10): 21 recetas para 1 porción; tiempos que incluyen hervir agua y picar; ingredientes coherentes con los pasos (incluida el agua); advertencias de cocción y manipulación segura (huevo firme, pollo sin partes rosadas, arroz sobrante, queso fresco pasteurizado); consejos compatibles con dietas y alergias (además se ocultan en la app si mencionan algo restringido). NO es generado por IA. PENDIENTE: revisión gastronómica humana del equipo.",
+ "_nota": "Recetario de respaldo v4.0 (agente, 2026-12-13): 27 recetas para 1 porción (21 de v3.1 + 6 nuevas: fréjol guisado, ensalada de garbanzo, tallarín con verduras, mote pillo, llapingachos y batido de guineo). Temperaturas internas de referencia del USDA FSIS (pollo y sobras 74 °C; platos con huevo 71 °C) cuando hay termómetro; consejos compatibles con dietas y alergias. NO es generado por IA. La revisión automatizada (pruebas TM-19 a TM-22) NO sustituye la revisión gastronómica humana, pendiente para las 27 recetas.",
  "recetas": [
   {
    "id": "r-arroz-huevo-frito",
@@ -35,8 +35,8 @@
     "Ponlo sobre el arroz y agrega sal."
    ],
    "advertencias": [
-    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
-    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro)."
    ],
    "tipo": "huevo",
    "consejo": "Si no tienes arroz cocido y tienes olla: cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos, y úsalo enseguida."
@@ -80,7 +80,7 @@
     "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida."
    ],
    "advertencias": [
-    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina)."
    ],
    "tipo": "huevo"
   },
@@ -129,8 +129,8 @@
     "Incorpora el arroz y la sal, y mezcla 3–4 minutos, hasta que el arroz esté bien caliente."
    ],
    "advertencias": [
-    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
-    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro)."
    ],
    "tipo": "arroz"
   },
@@ -186,7 +186,7 @@
     "Sirve sobre el arroz."
    ],
    "advertencias": [
-    "Calienta la salchicha hasta que esté bien caliente por dentro.",
+    "Calienta la salchicha hasta que esté bien caliente por dentro (74 °C si tienes termómetro).",
     "Si el agua del arroz se seca antes de 18 minutos, agrega 2 cucharadas de agua caliente y baja el fuego."
    ],
    "tipo": "salteado"
@@ -231,7 +231,7 @@
     "Vuelve al sartén a fuego bajo, tapado, 5 minutos; dale la vuelta con ayuda de un plato y cocina 3 minutos."
    ],
    "advertencias": [
-    "Comprueba que el centro esté firme al presionarlo con una cuchara; si sigue líquido, cocina tapado 2 minutos más.",
+    "Comprueba que el centro esté firme al presionarlo con una cuchara (71 °C si tienes termómetro); si sigue líquido, cocina tapado 2 minutos más.",
     "Para darle la vuelta, usa un plato más grande que el sartén y hazlo sobre el lavabo: el aceite caliente puede gotear."
    ],
    "tipo": "tortilla"
@@ -739,7 +739,7 @@
     "Agrega la salchicha en rodajas y cocina 4 minutos, hasta que esté bien caliente. Escurre sobre papel absorbente (si tienes) y sala."
    ],
    "advertencias": [
-    "Calienta la salchicha hasta que esté bien caliente por dentro.",
+    "Calienta la salchicha hasta que esté bien caliente por dentro (74 °C si tienes termómetro).",
     "Seca bien las papas: el agua hace que el aceite salpique."
    ],
    "tipo": "papas"
@@ -795,7 +795,7 @@
     "Agrega el queso desmenuzado y mezcla 1 minuto."
    ],
    "advertencias": [
-    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
     "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
    ],
    "tipo": "platano"
@@ -851,7 +851,7 @@
     "Prueba un trozo grande: debe estar blanco por dentro. Sirve caliente."
    ],
    "advertencias": [
-    "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes.",
+    "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes (74 °C en el centro del trozo más grueso si tienes termómetro).",
     "No laves el pollo crudo: el agua esparce bacterias. Lava la tabla, el cuchillo y tus manos con jabón después de tocarlo."
    ],
    "tipo": "salteado",
@@ -902,7 +902,7 @@
     "Sirve con el aguacate en cubos, sal y unas gotas de limón (si tienes)."
    ],
    "advertencias": [
-    "Cocina el huevo al menos 10 minutos desde que hierve para que la yema quede firme."
+    "Cocina el huevo al menos 10 minutos desde que hierve para que la clara y la yema queden firmes."
    ],
    "tipo": "ensalada"
   },
@@ -950,7 +950,7 @@
     "Apaga, agrega el queso en cubos, tapa 1 minuto para que se ablande y sirve."
    ],
    "advertencias": [
-    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes.",
+    "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro).",
     "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
    ],
    "tipo": "arroz"
@@ -1032,11 +1032,341 @@
     "Si queda parte líquida, calienta de 10 en 10 segundos. Agrega el queso y espera 1 minuto."
    ],
    "advertencias": [
-    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
     "Usa una taza apta para microondas y tómala con un paño: el borde quema.",
     "Revuelve entre cada calentada: el huevo puede inflarse y salpicar si se calienta de corrido."
    ],
    "tipo": "huevo"
+  },
+  {
+   "id": "r-frejol-guisado",
+   "titulo": "Fréjol guisado exprés",
+   "tiempoMin": 20,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "fréjol rojo cocido o de lata",
+     "cantidad": "1 taza (180 g), escurrido",
+     "clave": "frejol"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad (120 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "comino molido",
+     "cantidad": "1 pizca",
+     "clave": "comino",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "½ taza (125 ml)",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla"
+   ],
+   "pasos": [
+    "Escurre y enjuaga el fréjol. Pica la cebolla, el tomate (y el ajo) en cuadritos.",
+    "En la olla, sofríe la cebolla, el tomate (y el ajo) con el aceite a fuego medio, 4 minutos.",
+    "Agrega el fréjol, el agua, sal (y el comino). Cocina a fuego medio-bajo 10 minutos, moviendo a ratos, hasta que espese.",
+    "Aplasta algunos granos con una cuchara para que quede más cremoso y sirve caliente."
+   ],
+   "advertencias": [
+    "Usa fréjol ya cocido o de lata: el fréjol rojo crudo o poco cocido puede causar intoxicación.",
+    "No uses latas hinchadas, oxidadas o muy abolladas."
+   ],
+   "tipo": "menestra",
+   "consejo": "Con arroz y maduro es un plato completo."
+  },
+  {
+   "id": "r-ensalada-garbanzo",
+   "titulo": "Ensalada de garbanzo",
+   "tiempoMin": 10,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "garbanzo cocido o de lata",
+     "cantidad": "1 taza (160 g), escurrido",
+     "clave": "garbanzo"
+    },
+    {
+     "nombre": "tomate riñón",
+     "cantidad": "1 unidad (120 g)",
+     "clave": "tomate"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "pepino",
+     "cantidad": "½ unidad (100 g)",
+     "clave": "pepino",
+     "opcional": true
+    },
+    {
+     "nombre": "limón",
+     "cantidad": "1 unidad",
+     "clave": "limon",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    }
+   ],
+   "utensilios": [],
+   "pasos": [
+    "Escurre y enjuaga el garbanzo.",
+    "Lava el tomate, el pepino y el limón. Pica el tomate, el pepino y la cebolla en cuadritos.",
+    "Mezcla todo con sal, el jugo del limón (si tienes) y el aceite."
+   ],
+   "advertencias": [
+    "Lava las verduras y el limón antes de cortarlos: esta receta no se cocina.",
+    "Cómela enseguida o guárdala tapada en la refrigeradora hasta por 1 día; no la dejes más de 2 horas fuera."
+   ],
+   "tipo": "ensalada",
+   "consejo": "Con cilantro picado o unas rodajas de aguacate queda más fresca."
+  },
+  {
+   "id": "r-tallarin-verduras",
+   "titulo": "Tallarín salteado con verduras",
+   "tiempoMin": 25,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "fideo (tallarín)",
+     "cantidad": "100 g",
+     "clave": "fideo"
+    },
+    {
+     "nombre": "zanahoria",
+     "cantidad": "½ unidad (40 g)",
+     "clave": "zanahoria"
+    },
+    {
+     "nombre": "pimiento",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "pimiento"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "½ unidad (60 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "ajo",
+     "cantidad": "1 diente",
+     "clave": "ajo",
+     "opcional": true
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "1 litro (para los fideos)",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla",
+    "sarten"
+   ],
+   "pasos": [
+    "Hierve el agua con sal en la olla y cocina el fideo el tiempo del paquete (8–10 minutos). Escúrrelo.",
+    "Mientras tanto, corta la zanahoria, el pimiento y la cebolla en tiras finas (y pica el ajo).",
+    "Saltéalos en el sartén con el aceite a fuego medio-alto, 5 minutos, moviendo.",
+    "Agrega el fideo y sal, y mezcla 2 minutos, hasta que todo esté caliente."
+   ],
+   "advertencias": [
+    "Escurre los fideos con cuidado y lejos de la cara: el vapor quema.",
+    "Si eres vegano o alérgico al huevo, revisa la etiqueta del fideo: algunos llevan huevo."
+   ],
+   "tipo": "pasta",
+   "consejo": "Con un poco de cilantro picado al final queda más fresco."
+  },
+  {
+   "id": "r-mote-pillo",
+   "titulo": "Mote pillo exprés",
+   "tiempoMin": 15,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "mote cocido",
+     "cantidad": "1 taza (160 g)",
+     "clave": "mote"
+    },
+    {
+     "nombre": "huevos",
+     "cantidad": "2 unidades",
+     "clave": "huevo"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "¼ de unidad (30 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "mantequilla",
+     "cantidad": "1 cucharada (15 g)",
+     "clave": "mantequilla"
+    },
+    {
+     "nombre": "leche",
+     "cantidad": "2 cucharadas",
+     "clave": "leche",
+     "opcional": true
+    },
+    {
+     "nombre": "cilantro picado",
+     "cantidad": "1 cucharada",
+     "clave": "cilantro",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "sarten"
+   ],
+   "pasos": [
+    "Bate los huevos con sal (y la leche, si tienes) en un plato hondo. Pica la cebolla.",
+    "Derrite la mantequilla en el sartén a fuego medio y sofríe la cebolla 2 minutos.",
+    "Agrega el mote y mezcla 3 minutos, hasta que esté bien caliente.",
+    "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida. Termina con el cilantro, si tienes."
+   ],
+   "advertencias": [
+    "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+    "Si el mote ya estaba cocido y guardado, debe haber estado en la refrigeradora; caliéntalo hasta que humee."
+   ],
+   "tipo": "desayuno",
+   "consejo": "Acompáñalo con una taza de café o de agua aromática."
+  },
+  {
+   "id": "r-llapingachos",
+   "titulo": "Llapingachos exprés",
+   "tiempoMin": 35,
+   "dificultad": "media",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "papa chola",
+     "cantidad": "2 unidades medianas (300 g)",
+     "clave": "papa"
+    },
+    {
+     "nombre": "queso fresco",
+     "cantidad": "40 g",
+     "clave": "queso"
+    },
+    {
+     "nombre": "cebolla paiteña",
+     "cantidad": "2 cucharadas picada fina (20 g)",
+     "clave": "cebolla"
+    },
+    {
+     "nombre": "aceite",
+     "cantidad": "1 cucharada",
+     "clave": "aceite"
+    },
+    {
+     "nombre": "agua",
+     "cantidad": "la necesaria para cubrir las papas (unas 3 tazas)",
+     "clave": "agua"
+    }
+   ],
+   "utensilios": [
+    "olla",
+    "sarten"
+   ],
+   "pasos": [
+    "Pela las papas, córtalas en trozos y cocínalas en la olla con agua y sal, 15–18 minutos, hasta que estén suaves.",
+    "Escúrrelas, aplástalas en un puré firme junto con la cebolla picada fina y deja entibiar 5 minutos.",
+    "Forma 4 tortillas con el puré, pon queso desmenuzado en el centro de cada una y ciérralas.",
+    "Dóralas en el sartén con el aceite a fuego medio, 3–4 minutos por lado, volteándolas con una espátula."
+   ],
+   "advertencias": [
+    "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria.",
+    "Coloca las tortillas en el aceite caliente con cuidado: puede salpicar."
+   ],
+   "tipo": "papas",
+   "consejo": "Con aguacate y una ensalada de tomate y cebolla quedan completos."
+  },
+  {
+   "id": "r-batido-guineo-avena",
+   "titulo": "Batido de guineo y avena",
+   "tiempoMin": 5,
+   "dificultad": "facil",
+   "costoExtra": 0,
+   "porciones": 1,
+   "ingredientes": [
+    {
+     "nombre": "guineo",
+     "cantidad": "1 unidad madura",
+     "clave": "guineo"
+    },
+    {
+     "nombre": "avena en hojuelas",
+     "cantidad": "3 cucharadas (20 g)",
+     "clave": "avena"
+    },
+    {
+     "nombre": "leche",
+     "cantidad": "1 taza (250 ml)",
+     "clave": "leche"
+    },
+    {
+     "nombre": "canela en polvo",
+     "cantidad": "1 pizca",
+     "clave": "canela",
+     "opcional": true
+    }
+   ],
+   "utensilios": [
+    "licuadora"
+   ],
+   "pasos": [
+    "Pela el guineo y córtalo en trozos.",
+    "Pon el guineo, la avena y la leche en la licuadora (y la canela, si tienes).",
+    "Licúa 1 minuto, hasta que quede suave, y sírvelo enseguida."
+   ],
+   "advertencias": [
+    "Tapa bien la licuadora antes de encenderla y no metas cucharas mientras gira."
+   ],
+   "tipo": "desayuno",
+   "consejo": "Si no tomas leche de vaca, prepáralo con una bebida vegetal sin azúcar o con agua fría."
   }
  ]
 }

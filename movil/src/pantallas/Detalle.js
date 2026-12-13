@@ -111,10 +111,17 @@ export default function Detalle({ navigation, route }) {
           <T v="nota" style={{ fontSize: 13.5 }}>1 porción</T>
           <T v="nota" style={{ fontSize: 13.5 }}>{utensiliosTexto(receta.utensilios)}</T>
         </View>
-        {receta.origen === 'ia' && <AvisoIA>Generada con IA: puede contener errores. Revisa ingredientes y alergias antes de cocinar.</AvisoIA>}
+        {/* v0.4.0: un solo aviso rosado para IA + alergias (antes eran dos cajas seguidas; observación de claridad visual de la prueba cerrada). */}
+        {receta.origen === 'ia' && (
+          <AvisoIA>
+            {hayAlergias
+              ? 'Generada con IA: puede contener errores. CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas: revisa siempre los ingredientes antes de cocinar.'
+              : 'Generada con IA: puede contener errores. Revisa ingredientes y alergias antes de cocinar.'}
+          </AvisoIA>
+        )}
         {receta.origen === 'simulado' && <AvisoDemo>Receta de ejemplo: no fue generada por inteligencia artificial.</AvisoDemo>}
         {receta.origen === 'recetario' && <AvisoNeutro titulo="Recetario de CocinaU">Receta escrita por el equipo, no generada por inteligencia artificial.{hayAlergias ? '' : ' Revisa los ingredientes si tienes alergias.'}</AvisoNeutro>}
-        {hayAlergias && <AvisoIA>CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</AvisoIA>}
+        {hayAlergias && receta.origen !== 'ia' && <AvisoIA>CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</AvisoIA>}
 
         <T v="seccion" accessibilityRole="header" style={{ marginTop: 10 }}>Ingredientes <Text style={{ fontFamily: fuente.texto, fontSize: 13, color: color.gris }}>· 1 porción</Text></T>
         <View>
@@ -145,7 +152,8 @@ export default function Detalle({ navigation, route }) {
             </View>
           ))}
         </View>
-        {advertencias.map((a) => <AvisoCocina key={a}>{a}</AvisoCocina>)}
+        {/* Una sola tarjeta de seguridad con viñetas (antes, una tarjeta repetida por cada advertencia). */}
+        {advertencias.length > 0 && <AvisoCocina>{advertencias.length === 1 ? advertencias[0] : advertencias.map((a) => `• ${a}`).join('\n')}</AvisoCocina>}
         {consejo ? <AvisoNeutro titulo="Consejo">{consejo}</AvisoNeutro> : null}
       </View>
       <Dialogo visible={preguntar} titulo="¿Te sirvió?" onCerrar={() => setPreguntar(false)}>

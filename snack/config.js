@@ -1,6 +1,6 @@
 export const API_URL = 'https://cocinau-app-builder.netlify.app/api/sugerir'
 
-export const VERSION_APP = '0.3.0'
+export const VERSION_APP = '0.4.0'
 export const CLIENTE = `movil/${VERSION_APP}`
 export const PLAZO_IA_MS = 25000
 

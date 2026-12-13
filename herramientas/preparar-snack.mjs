@@ -89,7 +89,13 @@ export async function construirSnack() {
 // No edites este archivo en Snack: cambia movil/ y vuelve a generar. Para conectar el servidor edita config.js.
 // Huella: ${huella} · Sin claves de API.
 `
-  return { app: cabecera + codigo, huella }
+  // Un mismo nombre importado dos veces rompe Snack («Identifier … has already been declared», E-A2V-03).
+  const nombres = lineas.filter(esImport).flatMap((l) => [...l.matchAll(/(?:\bas\s+|[{,]\s*)(\w+)(?=\s*[,}])/g)].map((m) => m[1]))
+  const repetidos = nombres.filter((n, i) => nombres.indexOf(n) !== i)
+  if (repetidos.length) throw new Error(`Importaciones duplicadas en App.js: ${repetidos.join(', ')}`)
+  // Marca final: si al pegar en Snack aparece código después de ella, el archivo se pegó dos veces.
+  const pie = `\n// ── FIN de App.js de CocinaU (huella ${huella}). No debe haber nada después de esta línea. ──\n`
+  return { app: cabecera + codigo.replace(/\s*$/, '') + pie, huella }
 }
 
 async function main() {

@@ -5,7 +5,8 @@ export const color = {
   crema: '#F8F5EF',
   carbon: '#252320',
   mostaza: '#D9A441',
-  gris: '#6B645B',
+  // v0.4.0: gris más oscuro para el texto secundario (contraste 6,9:1 sobre crema; antes 5,4:1).
+  gris: '#5A544C',
   linea: '#E5DDD0',
   papel: '#FFFDF9',
   rojoSuave: '#F3E3E2',

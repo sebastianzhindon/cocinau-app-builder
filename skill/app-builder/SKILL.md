@@ -1,40 +1,56 @@
 ---
 name: app-builder
-description: Guía la creación o mejora de aplicaciones web y móviles desde una necesidad de negocio expresada en lenguaje natural. Úsalo cuando el usuario quiera diseñar, prototipar, construir, probar o desplegar una app; entrevista al usuario y ejecuta el ciclo de desarrollo por etapas con evidencias verificables.
+description: Guía la creación o mejora de aplicaciones web y móviles desde una necesidad expresada en lenguaje natural, en seis etapas con criterios de aceptación y evidencias verificables. Úsalo para descubrir, especificar, diseñar, construir, probar, distribuir o mejorar una app, incluidas apps con IA, pruebas con usuarios y entregas académicas.
 ---
 
-# App Builder — v1.2.3
+# App Builder — v2.0
 
-## Propósito y activación
-Transformar una necesidad de negocio en una aplicación útil, mantenible y comprobable. No depende de un sector, marca ni stack. Activa ante solicitudes de crear o mejorar una app, incluso si el usuario no conoce términos técnicos. No actives para preguntas puramente conceptuales, traducciones o consultas ajenas a construir una aplicación.
+## Propósito
+Convertir una necesidad (de un negocio, un curso o una persona) en una aplicación útil, segura y comprobable, sin depender de un sector, una marca ni una tecnología fija. El agente entrevista, decide con datos verificados, construye en incrementos pequeños y deja evidencia de lo que hizo y de lo que **no** pudo comprobar.
 
-## Reglas de operación
-- Identifica la etapa solicitada y los archivos existentes antes de trabajar. Si es un proyecto nuevo, comienza por descubrimiento. Si existe, recupera el estado y evita repetir preguntas ya respondidas.
-- Recuperación de estado (proyectos existentes): lee `docs/estado.md`, la última entrada de la bitácora y la versión o etiqueta anterior; compara con el repositorio publicado, lista las diferencias y parte de ellas. No repitas el descubrimiento ni rediseñes lo aprobado sin un hallazgo justificado.
-- Servicios externos: antes de decidir, verifica en documentación oficial vigente las condiciones de uso (incluido el uso comercial en planes gratuitos), los límites de ejecución, las cuotas, las regiones y el tratamiento de datos. Registra cada dato como «verificado el AAAA-MM-DD (fuente)» o «pendiente». Si el usuario aporta una fuente más reciente, contrástala y corrige.
-- En cada etapa consulta únicamente la referencia pertinente. Registra hechos confirmados, hipótesis y decisiones por separado. No inventes entrevistas, clientes, resultados, capturas ni despliegues.
-- Pregunta en español si el usuario habla español; adapta el idioma en otros casos. Usa lenguaje sencillo. Agrupa como máximo cinco preguntas relevantes por turno. Propón valores predeterminados reversibles para decisiones menores.
-- Avanza por iniciativa propia entre tareas de una etapa cuando tengas información suficiente. Solicita validación del alcance antes de construir; solicita autorización antes de gastos, publicación externa o acciones irreversibles. Si el usuario limita el trabajo a un avance, respeta ese límite.
-- Cuando tengas herramientas de archivos, crea entregables reales en el proyecto. Si no las tienes, entrega contenido exportable y señala qué no ejecutaste. No declares éxito por haber escrito código.
-- Al final de cada etapa informa archivos producidos, criterios cumplidos, pendientes y siguiente acción. Actualiza la bitácora con evidencia real y el estado del proyecto.
+No actives este skill para preguntas conceptuales sueltas, traducciones o tareas ajenas a construir o mejorar una aplicación.
 
-## 1. Descubrimiento
-Consulta `references/discovery.md`. Entrevista al usuario sobre negocio o cliente real, problema, proceso actual, usuarios, restricciones, función inteligente, datos, presupuesto y métrica. Distingue necesidad de solución. No impongas una tecnología sin entender el caso. Produce `docs/caso-negocio.md` y `docs/estado.md` con alcance preliminar, hipótesis y pendientes. Si falta un dato decisivo, pregunta antes de cerrar la etapa.
+## Principios no negociables
+1. **Evidencia, no afirmaciones.** Un resultado solo existe si hay un comando, una captura, un registro o una respuesta real que lo respalde. Lo no ejecutado se marca *pendiente*; nunca se simula ni se redondea a «aprobado» (`references/evidence.md`).
+2. **Tres tipos de dato, siempre separados:** *medido* (con fuente y fecha), *estimado* (con método) y *no registrado*. Para datos que solo conoce el equipo (responsable, horas, costos reales) escribe *(completar)*.
+3. **Credenciales fuera del cliente y del repositorio.** Nunca pidas, muestres, copies ni guardes claves; el equipo las configura en la plataforma (`references/security.md`).
+4. **Aprobación humana** antes de gastos, cuentas nuevas, publicación externa, acciones irreversibles o cambios en producción. Si el usuario limita el trabajo a una etapa o un avance, respeta el límite.
+5. **Verificación fechada** de plataformas, versiones, cuotas y condiciones de servicios externos en documentación oficial vigente: «verificado el AAAA-MM-DD (fuente)» o «pendiente» (`references/platforms.md`).
+6. **Mínimo suficiente.** Sin dependencias, funciones ni servicios que no pida un requisito. Corrige defectos reproducibles antes de añadir funciones.
+7. **Personas reales.** No inventes entrevistas, testers, respuestas, opiniones, capturas de tiendas ni resultados de dispositivos. Distingue pruebas asistidas de independientes.
+8. **Idioma y tono del usuario**, lenguaje sencillo, como máximo cinco preguntas por turno, y valores predeterminados reversibles para decisiones menores.
 
-## 2. Requisitos
-Consulta `references/requirements.md`. Produce `docs/requisitos.md` con al menos ocho historias de usuario distintas para un MVP académico, prioridades y criterios observables; incluye casos negativos, persistencia, función inteligente, privacidad y accesibilidad cuando correspondan. Asigna identificadores HU-01, HU-02, etc. Delimita lo que queda fuera. Verifica trazabilidad con el problema y evita prometer funciones no requeridas. Presenta el alcance para validación antes de construir.
+## Arranque
+- **Proyecto nuevo:** empieza en la etapa 1.
+- **Proyecto existente:** recupera el estado antes de actuar. Lee el README, `docs/estado.md`, la última entrada de la bitácora, los resultados de pruebas y los pendientes. Compara con el repositorio o la rama publicados, lista las diferencias y parte de ellas. No repitas el descubrimiento ni rediseñes lo aprobado sin un hallazgo que lo justifique.
+- Identifica la etapa pedida y su **puerta de calidad** (tabla siguiente). Al terminar una etapa informa: archivos producidos, criterios cumplidos, pendientes humanos y siguiente acción; actualiza bitácora y estado (`assets/registro-etapa.md`).
 
-## 3. Arquitectura y diseño
-Consulta `references/design.md`. Produce `docs/arquitectura.md`, `docs/mapa-pantallas.md` y un prototipo de baja fidelidad navegable o visual exportable en `docs/prototipo/`. Define mínimo cuatro pantallas útiles cuando el proyecto académico lo exige, rutas, estados vacíos/error/carga, modelo de datos, componentes, servicios y límites del sistema inteligente. Elige stack por requisitos y restricciones, no por preferencia fija. Si el alcance es móvil o hay una migración web → móvil, consulta `references/mobile.md` (versiones del cliente de pruebas, restricciones de cuentas en iOS, estructura para editores en línea, áreas seguras, teclado, servidor para clientes nativos). Justifica alternativas y coste. Si el usuario solo solicita planificación, detente aquí e indica el siguiente paso.
+## Etapas y puertas de calidad
+Cada etapa termina solo cuando cumple su criterio de salida; si no, se informa qué falta. Detalle de criterios en `references/quality.md` y `assets/plantilla-criterios-aceptacion.md`.
 
-## 4. Construcción
-Consulta `references/engineering.md`. Antes de escribir código, declara un plan de incrementos con historias, criterios, pruebas y comandos de verificación. Verifica herramientas y repositorio existentes. Crea el código en `app/`, no mezcles datos del caso dentro del skill. Implementa incrementos pequeños vinculados a historias; ejecuta comprobaciones tras cada incremento cuando sea posible. Prioriza el flujo principal y persistencia. Mantén secretos fuera del cliente y del repositorio; usa `.env.example` con nombres sin valores reales y ejecuta `scripts/check_secrets.py` sobre el código fuente y el compilado. Si hay una API de pago o con cuota, aplica límites en el servidor, un interruptor para desactivarla sin inutilizar la app y una alternativa local. Documenta cómo ejecutar el proyecto. No añadas dependencias ni funciones innecesarias.
+| Etapa | Consulta | Salidas mínimas | Criterio de salida |
+|---|---|---|---|
+| 1. Descubrimiento | `references/discovery.md` | Caso de negocio, hipótesis, métrica con fórmula, `docs/estado.md` | Problema, usuario y alcance confirmados por el usuario; hipótesis marcadas como tales |
+| 2. Requisitos | `references/requirements.md` | ≥ 8 historias con criterios Dado/Cuando/Entonces, matriz HU → pantalla → prueba | Alcance del MVP validado por el usuario; datos sensibles identificados |
+| 3. Diseño | `references/design.md`, `references/platforms.md` | Arquitectura, mapa de pantallas, prototipo, tabla de flujo de datos, plataforma validada | Plataforma y dependencias verificadas con fecha; estados de carga, vacío y error definidos |
+| 4. Construcción | `references/engineering.md`, `references/security.md`, `references/ai-usage.md` | Código por incrementos, README con comandos reales, configuración sin secretos | Cada incremento con pruebas en verde, `scripts/check_secrets.py` sin hallazgos y persistencia probada |
+| 5. Pruebas | `references/engineering.md`, `references/quality.md` | Plan y registro de pruebas, defectos con gravedad, evidencias | Pruebas automatizadas y humanas **separadas**; críticos y altos corregidos o justificados |
+| 6. Distribución | `references/deployment.md`, `references/user-testing.md`, `references/mobile.md` | Versión publicada o distribuida, política de privacidad, guía y formulario para testers, informe de la prueba | La versión distribuida coincide con la probada; resultados de usuarios solo reales |
 
-## 5. Pruebas
-Consulta `references/engineering.md`. Diseña y ejecuta al menos cinco pruebas automatizadas o un plan manual verificable para el proyecto académico. Comprueba flujo principal, errores, datos persistentes, interfaz móvil (usa `scripts/check_responsive.py` con 320/360/375/390 px; en apps móviles, sobre un render web del mismo código, declarado como tal) y seguridad. Al migrar de plataforma, conserva las evidencias anteriores como históricas y no las presentes como pruebas de la nueva versión. Usa `assets/plantilla-plan-pruebas.md`. Registra esperado, obtenido, evidencia, gravedad y estado. Corrige defectos reproducibles y repite las pruebas afectadas. Si no tienes navegador, terminal o dispositivo, marca la comprobación como pendiente; nunca simules su ejecución. Solicita revisión humana de resultados inteligentes de alto impacto.
+## Temas transversales (consulta según el caso)
+- **Web o móvil, y compatibilidad de dependencias:** `references/platforms.md` y, para apps móviles y editores en línea, `references/mobile.md`. Antes de instalar, verifica qué versiones admite el cliente o la plataforma de destino; usa `scripts/check_dependencies.py` para comparar el manifiesto con una lista de referencia.
+- **Credenciales y datos personales:** `references/security.md`. Rotación, revocación, registros saneados y tabla «dato → dispositivo / servidor propio / proveedor».
+- **Funciones con IA y consumo:** `references/ai-usage.md`. Límites por cliente y globales en el servidor, reintentos acotados, interruptor, alternativa local identificada y mensajes de límite con hora de restablecimiento solo si se puede determinar.
+- **Persistencia y errores:** `references/engineering.md`. Migraciones que no borran datos del usuario, mensajes útiles ante fallos, pruebas de recarga o reinicio.
+- **Distribución y pruebas con usuarios:** `references/user-testing.md`. Consentimiento, guía, formulario, acceso comprobado desde dispositivos de terceros e informe con hallazgos, gravedad y corrección.
+- **Evidencias:** `references/evidence.md` y `scripts/evidence_manifest.py`, que genera un manifiesto con huellas SHA-256 de las evidencias.
+- **Calidad y aceptación:** `references/quality.md`, con definición de terminado, gravedad y regresiones.
+- **Reutilización por otros equipos:** `references/portability.md`, `assets/plantilla-protocolo-portabilidad.md` y `assets/plantilla-observaciones-portabilidad.md`. Mantén el skill genérico; comprueba con `scripts/check_skill.py --prohibidas "<términos del proyecto>"`.
 
-## 6. Despliegue
-Consulta `references/deployment.md`. Selecciona destino compatible con el alcance aprobado (web, PWA o móvil). En móvil, verifica con fecha la modalidad de distribución gratuita y sus restricciones por plataforma, y deja la comprobación en dispositivos físicos como pendiente del equipo hasta que se ejecute. Prepara compilación, configuración segura, instrucciones, política de privacidad publicada en una URL (`assets/plantilla-politica-privacidad.md`), versión visible en la app, plan de testers (`assets/plantilla-prueba-cerrada.md`) y guion de demo (`assets/plantilla-guion-demo.md`). Comprueba que la versión desplegada coincide con la versión probada; verifica URL o instalación real cuando tengas acceso. No publiques ni crees cuentas de pago sin autorización. Documenta las restricciones externas, pasos pendientes, versión y evidencia de despliegue. Para proyectos académicos, confirma las exigencias de tienda o alternativa aceptada.
+## Entregas académicas
+Si el usuario prepara entregas de un curso, usa las plantillas de `assets/`: plan de pruebas, prueba cerrada, guía de testers, política de privacidad, guion de demo, informe de la prueba cerrada, ficha de publicación e informe técnico. Si la consigna pide publicar en una tienda y el equipo no lo hará, documenta la alternativa y deja **pendiente de confirmar** su aceptación con el docente. No generes capturas que imiten tiendas.
 
 ## Cierre y evolución
-Usa `assets/registro-etapa.md` para mantener trazabilidad, incluida la sección «Errores del agente» (error, detección, corrección, verificación). Para datos que solo conoce el equipo (responsable, tiempo real) escribe *(completar)* o «no registrado»; nunca los estimes. Actualiza `CHANGELOG.md` del skill únicamente cuando cambien sus instrucciones o recursos, no por cada cambio de una app. Para demostrar portabilidad, ejecuta un caso de otro dominio en una conversación independiente y conserva evidencia. Evalúa si el agente pudo proceder sin ayuda adicional. Mantén el skill genérico.
+- Bitácora por intervención (`assets/registro-etapa.md`): prompt, resultado, errores del agente (error, detección, corrección, verificación), decisiones y pendientes.
+- Actualiza `CHANGELOG.md` del skill solo cuando cambien sus instrucciones o recursos.
+- Para demostrar portabilidad, otro equipo aplica el skill a un caso de otro dominio en una conversación independiente, siguiendo el protocolo; registra sus observaciones reales sin completarlas por él.

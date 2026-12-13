@@ -19,7 +19,7 @@ describe('TM-11 · HU-05 IA a través del servidor', () => {
     expect(screen.queryByText('Modo demostración. ')).toBeNull()
     const [url, op] = global.fetch.mock.calls[0]
     expect(url).toBe('https://cocinau.test/api/sugerir')
-    expect(op.headers['x-cocinau-cliente']).toBe('movil/0.3.0')
+    expect(op.headers['x-cocinau-cliente']).toBe('movil/0.4.0')
     expect(JSON.stringify(op)).not.toMatch(/GEMINI|api[_-]?key/i) // ninguna clave en el cliente
   })
 })

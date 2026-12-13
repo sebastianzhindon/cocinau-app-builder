@@ -2,7 +2,7 @@
   "expo": {
     "name": "CocinaU",
     "slug": "cocinau",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Menos vueltas. Más sabor. Recetas sencillas con lo que tienes en casa (proyecto académico UEES).",
     "orientation": "portrait",
     "userInterfaceStyle": "light",

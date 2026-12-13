@@ -18,3 +18,9 @@
 |   |            |                 |            |              |
 
 Convenciones: escribe *(completar)* o «no registrado» para los datos que solo conoce el equipo (responsable, tiempo real). No fabriques errores para cumplir una cuota.
+
+## Campos añadidos en v2.0
+- Tipo de cada dato citado: **medido** (fuente, fecha) · **estimado** (método) · **no registrado**.
+- Pruebas: automatizadas (comando + resultado) · simuladas (qué se simuló) · humanas (quién, dispositivo, asistida o independiente) · pendientes.
+- Cambios que requieren redesplegar el servidor: sí/no, con justificación.
+- Datos del usuario: ¿la versión conserva los datos guardados por la anterior? Prueba que lo demuestra.

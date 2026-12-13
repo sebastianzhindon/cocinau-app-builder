@@ -10,11 +10,11 @@ Aplicación móvil inteligente que ayuda a estudiantes universitarios a preparar
 - **Universidad:** Universidad Espíritu Santo (UEES).
 - **Materia:** Sistemas Inteligentes.
 - **Integrantes:** Sebastián Zhindon y Francisco Pazmiño.
-- **Aplicación:** v0.3.0.
-- **Skill app-builder:** v1.2.3.
-- **Recetario:** v3.1.
-- **Etapa:** Avance 2 — Aplicación funcional y prueba cerrada.
-- **Corte de resultados:** 11 de diciembre de 2026.
+- **Aplicación:** v0.4.0 (cambios en [CHANGELOG.md](CHANGELOG.md)).
+- **Skill app-builder:** v2.0.
+- **Recetario:** v4.0 (27 recetas; revisión gastronómica humana pendiente).
+- **Etapa:** Avance 3 — Actualización controlada, skill v2.0 y preparación de la publicación (rama `avance-3`, sin etiqueta todavía).
+- **Corte de resultados de la prueba cerrada:** 11 de diciembre de 2026. Cambios del Avance 3: 13 de diciembre de 2026.
 
 ## 1. Propósito del proyecto
 
@@ -27,7 +27,7 @@ El skill organiza el desarrollo en seis etapas:
 3. Diseño.
 4. Construcción.
 5. Pruebas.
-6. Despliegue.
+6. Despliegue (en la v2.0: Distribución).
 
 El objetivo académico principal es desarrollar conocimiento reutilizable mediante una skill que pueda aplicarse posteriormente a otros proyectos.
 
@@ -97,11 +97,25 @@ Las claves API permanecen protegidas en el servidor y no forman parte del códig
 
 Las restricciones alimentarias se procesan localmente mediante filtros preventivos.
 
-Cuando la IA no está disponible o se alcanza un límite de consumo, la aplicación ofrece alternativas de un recetario local con 21 recetas, identificándolas claramente como contenido no generado por IA.
+Cuando la IA no está disponible o se alcanza un límite de consumo, la aplicación ofrece alternativas de un recetario local con 27 recetas, identificándolas claramente como contenido no generado por IA.
 
 Los filtros no constituyen una garantía de ausencia de alérgenos. Las recetas generadas deben revisarse antes de cocinar.
 
-## 5. Estado del Avance 2
+## 5. Estado del Avance 3
+
+Cambios de v0.4.0, basados en la prueba cerrada y en una revisión técnica (detalle en el [informe de la prueba cerrada](docs/avance-3/informe-prueba-cerrada.md)):
+
+- Recetario v4.0: 6 recetas nuevas (27 en total), utensilios coherentes y temperaturas internas de referencia.
+- Mayor claridad visual: mejor contraste del texto secundario, un solo aviso de IA y alergias, y advertencias de seguridad agrupadas.
+- Límite de consultas comunicado: cuántas quedan hoy en el teléfono y cuándo se renuevan. El tope del teléfono ahora se reinicia a medianoche local.
+- Prevención del error de identificadores duplicados al pegar en Snack.
+- Servidor **sin cambios**: no requiere un nuevo despliegue en Netlify.
+- Skill app-builder v2.0, preparada para que la reutilicen otros equipos.
+- Ficha de publicación, distribución por Expo Go (aceptación del profesor pendiente), paquete de portabilidad y borrador del informe técnico.
+
+Pendiente: verificar v0.4.0 en un iPhone y un Android reales (ver [pendientes del equipo](docs/avance-3/pendientes-equipo.md)).
+
+## 5.1. Estado del Avance 2 (histórico)
 
 La aplicación móvil funcional cuenta con:
 
@@ -128,18 +142,18 @@ La implementación PWA anterior se considera una etapa histórica del desarrollo
 
 ### Pruebas automatizadas
 
-Última ejecución reportada por el agente: 10 de diciembre de 2026.
+Última ejecución: 13 de diciembre de 2026, sobre v0.4.0 ([evidencias](docs/evidencias/avance-3/)). En el Avance 2 eran 45/45, 23/23 y 59/59.
 
 | Componente | Resultado |
 |---|---:|
-| Aplicación móvil (Jest) | 45/45 |
-| Versión Expo Snack (Jest) | 23/23 |
+| Aplicación móvil (Jest) | 55/55 |
+| Versión Expo Snack (Jest) | 26/26 |
 | Servidor (Vitest) | 59/59 |
-| Total de ejecuciones aprobadas | 127/127 |
+| Total de ejecuciones aprobadas | 140/140 |
 | Comprobaciones de tamaños en render web | 40/40 |
 | Detección automatizada de secretos | 0 hallazgos |
 
-Las pruebas del servidor utilizaron simulaciones de Gemini. Las pruebas de la versión Snack y de la aplicación móvil incluyen casos compartidos, por lo que el total no representa 127 casos independientes.
+Las pruebas del servidor utilizaron simulaciones de Gemini. Las pruebas de la versión Snack y de la aplicación móvil incluyen casos compartidos, por lo que el total no representa 140 casos independientes.
 
 ### Pruebas físicas
 
@@ -192,7 +206,7 @@ Estos resultados son exploratorios y no representan estadísticamente a toda la 
 
 ## 8. Skill app-builder
 
-La skill evolucionó desde su versión inicial v1.0 hasta la versión v1.2.3.
+La skill evolucionó desde su versión inicial v1.0 hasta la versión v2.0, que añade puertas de calidad por etapa, referencias de plataformas, seguridad, consumo de IA, pruebas con usuarios, evidencias, calidad y portabilidad, además de scripts de verificación e instrucciones de instalación ([INSTALAR.md](skill/app-builder/INSTALAR.md)).
 
 Incorpora instrucciones generales, referencias técnicas, plantillas, scripts y procedimientos reutilizables para proyectos de desarrollo de aplicaciones.
 
@@ -202,9 +216,9 @@ Incorpora instrucciones generales, referencias técnicas, plantillas, scripts y 
 - [Propuestas de mejora](docs/propuestas-mejora-skill.md)
 - [Bitácora de uso de IA](docs/bitacora-ia.md)
 
-La bitácora conserva 14 registros del proceso de desarrollo, incluyendo prompts, resultados, errores, correcciones y validaciones.
+La bitácora conserva 15 registros del proceso de desarrollo, incluyendo prompts, resultados, errores, correcciones y validaciones.
 
-La reutilización de la skill por otro equipo se reserva para la siguiente etapa académica.
+La prueba de reutilización por otro equipo está preparada en el [paquete de portabilidad](docs/avance-3/portabilidad/), y sus resultados están **pendientes**.
 
 ## 9. Estructura del repositorio
 
@@ -252,6 +266,21 @@ La reutilización de la skill por otro equipo se reserva para la siguiente etapa
 | Revisión gastronómica | [Recetario v3.1](docs/avance-2/revision-gastronomica-recetario.md) |
 | Estado del proyecto | [Documento](docs/estado.md) |
 
+### Avance 3
+
+| Entregable | Documento |
+|---|---|
+| Informe de la prueba cerrada | [Documento](docs/avance-3/informe-prueba-cerrada.md) |
+| Nueva versión v0.4.0 | [Historial de versiones](CHANGELOG.md) · [Código](movil/) · [Snack](snack/) |
+| Skill v2.0 | [SKILL.md](skill/app-builder/SKILL.md) · [CHANGELOG](skill/app-builder/CHANGELOG.md) · [Instalación](skill/app-builder/INSTALAR.md) |
+| Ficha de publicación | [Ficha](docs/avance-3/ficha-publicacion.md) · [Gráficos y capturas](docs/avance-3/ficha-publicacion/) |
+| Distribución alternativa | [Expo Go](docs/avance-3/distribucion-expo-go.md) |
+| Prueba de portabilidad | [Paquete](docs/avance-3/portabilidad/) (resultados pendientes) |
+| Informe técnico | [Borrador](docs/avance-3/informe-tecnico-borrador.md) |
+| Pruebas | [Resultados](docs/avance-3/pruebas-avance-3.md) · [Evidencias](docs/evidencias/avance-3/) |
+| Revisión gastronómica | [Recetario v4.0](docs/avance-3/revision-gastronomica-recetario-v4.md) |
+| Pendientes | [Lista del equipo](docs/avance-3/pendientes-equipo.md) |
+
 ## 11. Guías técnicas
 
 - [Abrir CocinaU en iPhone](docs/avance-2/movil/abrir-en-iphone.md).
@@ -296,12 +325,14 @@ No se han implementado pagos, suscripciones ni funcionalidades premium.
 - Comprobaciones físicas adicionales de filtros alimentarios.
 - Validación con VoiceOver y TalkBack.
 - Comprobación física del respaldo sin conexión.
-- Revisión gastronómica humana definitiva.
+- Revisión gastronómica humana definitiva (27 recetas).
+- Verificación de v0.4.0 en dispositivos físicos.
 - Verificación de distribución independiente con el editor cerrado.
 - Validación de entornos secundarios del servidor.
 - Muestra exploratoria reducida de usuarios.
 - Entrevistas iniciales e hipótesis comerciales pendientes de validación.
-- Reutilización de la skill por otro equipo.
+- Prueba de portabilidad de la skill con un equipo externo.
+- Confirmación del profesor sobre Expo Go como alternativa de publicación.
 
 Estas limitaciones se documentan para orientar las siguientes etapas y no se presentan como pruebas completadas.
 
@@ -321,9 +352,10 @@ https://github.com/sebastianzhindon/cocinau-app-builder
 
 - `main`: conserva el trabajo original del Avance 1.
 - `avance-1`: etiqueta histórica del primer avance.
-- `avance-2`: rama de desarrollo y cierre del segundo avance.
+- `avance-2`: rama de desarrollo y cierre del segundo avance (etiqueta `avance-2`).
+- `avance-3`: rama del tercer avance. La etiqueta `avance-3` se creará después de la revisión del equipo.
 
-La etiqueta original `avance-1` permanece intacta.
+Las etiquetas `avance-1` y `avance-2` permanecen intactas.
 
 ---
 

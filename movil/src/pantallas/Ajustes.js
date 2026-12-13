@@ -6,6 +6,7 @@ import { IcoSig } from '../componentes/Iconos.js'
 import { Simbolo } from '../componentes/Marca.js'
 import { Pad, Pantalla } from '../componentes/Pantalla.js'
 import { API_URL, URL_FORMULARIO, URL_PRIVACIDAD, VERSION_APP } from '../config.js'
+import { consultasRestantes, MAX_SOLICITUDES_DIA } from '../lib/clienteIA.js'
 import { color, fuente } from '../tema.js'
 
 function FilaEnlace({ texto, onPress, desactivada }) {
@@ -53,6 +54,11 @@ export default function Ajustes({ navigation }) {
         </View>
         <T v="nota" style={{ marginTop: 10 }}>No pedimos nombre, correo ni ubicación. En su plan gratuito, Google puede usar lo que se le envía para mejorar sus servicios: por eso nunca enviamos datos personales ni de salud. Lo que escribas como ingrediente sí se envía: no escribas ahí datos personales.</T>
         <T v="nota" style={{ marginTop: 8 }}>Modo actual: {modo}.</T>
+        {API_URL ? (
+          <T v="nota" style={{ marginTop: 8 }}>
+            Consultas a la IA hoy en este teléfono: {MAX_SOLICITUDES_DIA - consultasRestantes(estado.uso)} de {MAX_SOLICITUDES_DIA}. Se renuevan a medianoche (00:00, hora de tu teléfono). El servidor de CocinaU y el proveedor de IA tienen además sus propios límites.
+          </T>
+        ) : null}
 
         <Boton titulo="Borrar mis datos" variante="peligro" onPress={() => setConfirmar(true)} style={{ marginTop: 22 }} />
 

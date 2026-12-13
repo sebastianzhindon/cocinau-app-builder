@@ -1,7 +1,7 @@
 // CocinaU · Menos vueltas. Más sabor. — versión para Expo Snack (SDK 58).
 // GENERADO con `node herramientas/preparar-snack.mjs` a partir de movil/ (fuente de verdad, con pruebas).
 // No edites este archivo en Snack: cambia movil/ y vuelve a generar. Para conectar el servidor edita config.js.
-// Huella: a53a663eda55 · Sin claves de API.
+// Huella: d7e6fe780dbc · Sin claves de API.
 import { useEffect as useEffect6 } from "react";
 import { ActivityIndicator, StatusBar, View as View12 } from "react-native";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
@@ -35,6 +35,7 @@ import { useCallback as useCallback2, useEffect as useEffect4, useRef as useRef4
 import { Animated as Animated3, Easing as Easing3, Image as Image4, Pressable as Pressable4, StyleSheet as StyleSheet5, Text as Text5, View as View7 } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { MARCA as MARCA2 } from "./imagenes.js";
+import { API_URL as API_URL2 } from "./config.js";
 import { useRef as useRef5, useState as useState7 } from "react";
 import { Animated as Animated4, Easing as Easing4, Pressable as Pressable5, StyleSheet as StyleSheet6, Text as Text6, View as View8 } from "react-native";
 import { useSafeAreaInsets as useSafeAreaInsets3 } from "react-native-safe-area-context";
@@ -42,7 +43,7 @@ import { useState as useState8 } from "react";
 import { Pressable as Pressable6, StyleSheet as StyleSheet7, Text as Text7, View as View9 } from "react-native";
 import { useState as useState9 } from "react";
 import { Linking, Pressable as Pressable7, StyleSheet as StyleSheet8, Text as Text8, View as View10 } from "react-native";
-import { API_URL as API_URL2, URL_FORMULARIO, URL_PRIVACIDAD, VERSION_APP } from "./config.js";
+import { API_URL as API_URL3, URL_FORMULARIO, URL_PRIVACIDAD, VERSION_APP } from "./config.js";
 
 // App.js
 
@@ -589,7 +590,7 @@ function despensaPermitida(despensa, prefs) {
 
 // src/datos/recetario.json
 var recetario_default = {
-  _nota: "Recetario de respaldo v3.1 (revisión del agente, 2026-12-10): 21 recetas para 1 porción; tiempos que incluyen hervir agua y picar; ingredientes coherentes con los pasos (incluida el agua); advertencias de cocción y manipulación segura (huevo firme, pollo sin partes rosadas, arroz sobrante, queso fresco pasteurizado); consejos compatibles con dietas y alergias (además se ocultan en la app si mencionan algo restringido). NO es generado por IA. PENDIENTE: revisión gastronómica humana del equipo.",
+  _nota: "Recetario de respaldo v4.0 (agente, 2026-12-13): 27 recetas para 1 porción (21 de v3.1 + 6 nuevas: fréjol guisado, ensalada de garbanzo, tallarín con verduras, mote pillo, llapingachos y batido de guineo). Temperaturas internas de referencia del USDA FSIS (pollo y sobras 74 °C; platos con huevo 71 °C) cuando hay termómetro; consejos compatibles con dietas y alergias. NO es generado por IA. La revisión automatizada (pruebas TM-19 a TM-22) NO sustituye la revisión gastronómica humana, pendiente para las 27 recetas.",
   recetas: [
     {
       id: "r-arroz-huevo-frito",
@@ -625,8 +626,8 @@ var recetario_default = {
         "Ponlo sobre el arroz y agrega sal."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
-        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro)."
       ],
       tipo: "huevo",
       consejo: "Si no tienes arroz cocido y tienes olla: cocina ½ taza de arroz crudo en 1 taza de agua con sal, tapado, a fuego bajo 18 minutos, y úsalo enseguida."
@@ -670,7 +671,7 @@ var recetario_default = {
         "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina)."
       ],
       tipo: "huevo"
     },
@@ -719,8 +720,8 @@ var recetario_default = {
         "Incorpora el arroz y la sal, y mezcla 3–4 minutos, hasta que el arroz esté bien caliente."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
-        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes."
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro)."
       ],
       tipo: "arroz"
     },
@@ -776,7 +777,7 @@ var recetario_default = {
         "Sirve sobre el arroz."
       ],
       advertencias: [
-        "Calienta la salchicha hasta que esté bien caliente por dentro.",
+        "Calienta la salchicha hasta que esté bien caliente por dentro (74 °C si tienes termómetro).",
         "Si el agua del arroz se seca antes de 18 minutos, agrega 2 cucharadas de agua caliente y baja el fuego."
       ],
       tipo: "salteado"
@@ -821,7 +822,7 @@ var recetario_default = {
         "Vuelve al sartén a fuego bajo, tapado, 5 minutos; dale la vuelta con ayuda de un plato y cocina 3 minutos."
       ],
       advertencias: [
-        "Comprueba que el centro esté firme al presionarlo con una cuchara; si sigue líquido, cocina tapado 2 minutos más.",
+        "Comprueba que el centro esté firme al presionarlo con una cuchara (71 °C si tienes termómetro); si sigue líquido, cocina tapado 2 minutos más.",
         "Para darle la vuelta, usa un plato más grande que el sartén y hazlo sobre el lavabo: el aceite caliente puede gotear."
       ],
       tipo: "tortilla"
@@ -1329,7 +1330,7 @@ var recetario_default = {
         "Agrega la salchicha en rodajas y cocina 4 minutos, hasta que esté bien caliente. Escurre sobre papel absorbente (si tienes) y sala."
       ],
       advertencias: [
-        "Calienta la salchicha hasta que esté bien caliente por dentro.",
+        "Calienta la salchicha hasta que esté bien caliente por dentro (74 °C si tienes termómetro).",
         "Seca bien las papas: el agua hace que el aceite salpique."
       ],
       tipo: "papas"
@@ -1385,7 +1386,7 @@ var recetario_default = {
         "Agrega el queso desmenuzado y mezcla 1 minuto."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
         "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "platano"
@@ -1441,7 +1442,7 @@ var recetario_default = {
         "Prueba un trozo grande: debe estar blanco por dentro. Sirve caliente."
       ],
       advertencias: [
-        "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes.",
+        "Cocina el pollo por completo: sin partes rosadas por dentro y con jugos transparentes (74 °C en el centro del trozo más grueso si tienes termómetro).",
         "No laves el pollo crudo: el agua esparce bacterias. Lava la tabla, el cuchillo y tus manos con jabón después de tocarlo."
       ],
       tipo: "salteado",
@@ -1492,7 +1493,7 @@ var recetario_default = {
         "Sirve con el aguacate en cubos, sal y unas gotas de limón (si tienes)."
       ],
       advertencias: [
-        "Cocina el huevo al menos 10 minutos desde que hierve para que la yema quede firme."
+        "Cocina el huevo al menos 10 minutos desde que hierve para que la clara y la yema queden firmes."
       ],
       tipo: "ensalada"
     },
@@ -1540,7 +1541,7 @@ var recetario_default = {
         "Apaga, agrega el queso en cubos, tapa 1 minuto para que se ablande y sirve."
       ],
       advertencias: [
-        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes.",
+        "Usa arroz cocido que se haya refrigerado dentro de 1 hora después de cocinarlo y que tenga máximo 1 día; caliéntalo hasta que humee por todas partes (74 °C si tienes termómetro).",
         "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria."
       ],
       tipo: "arroz"
@@ -1622,11 +1623,341 @@ var recetario_default = {
         "Si queda parte líquida, calienta de 10 en 10 segundos. Agrega el queso y espera 1 minuto."
       ],
       advertencias: [
-        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas.",
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
         "Usa una taza apta para microondas y tómala con un paño: el borde quema.",
         "Revuelve entre cada calentada: el huevo puede inflarse y salpicar si se calienta de corrido."
       ],
       tipo: "huevo"
+    },
+    {
+      id: "r-frejol-guisado",
+      titulo: "Fréjol guisado exprés",
+      tiempoMin: 20,
+      dificultad: "facil",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "fréjol rojo cocido o de lata",
+          cantidad: "1 taza (180 g), escurrido",
+          clave: "frejol"
+        },
+        {
+          nombre: "cebolla paiteña",
+          cantidad: "¼ de unidad (30 g)",
+          clave: "cebolla"
+        },
+        {
+          nombre: "tomate riñón",
+          cantidad: "1 unidad (120 g)",
+          clave: "tomate"
+        },
+        {
+          nombre: "ajo",
+          cantidad: "1 diente",
+          clave: "ajo",
+          opcional: true
+        },
+        {
+          nombre: "comino molido",
+          cantidad: "1 pizca",
+          clave: "comino",
+          opcional: true
+        },
+        {
+          nombre: "aceite",
+          cantidad: "1 cucharada",
+          clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "½ taza (125 ml)",
+          clave: "agua"
+        }
+      ],
+      utensilios: [
+        "olla"
+      ],
+      pasos: [
+        "Escurre y enjuaga el fréjol. Pica la cebolla, el tomate (y el ajo) en cuadritos.",
+        "En la olla, sofríe la cebolla, el tomate (y el ajo) con el aceite a fuego medio, 4 minutos.",
+        "Agrega el fréjol, el agua, sal (y el comino). Cocina a fuego medio-bajo 10 minutos, moviendo a ratos, hasta que espese.",
+        "Aplasta algunos granos con una cuchara para que quede más cremoso y sirve caliente."
+      ],
+      advertencias: [
+        "Usa fréjol ya cocido o de lata: el fréjol rojo crudo o poco cocido puede causar intoxicación.",
+        "No uses latas hinchadas, oxidadas o muy abolladas."
+      ],
+      tipo: "menestra",
+      consejo: "Con arroz y maduro es un plato completo."
+    },
+    {
+      id: "r-ensalada-garbanzo",
+      titulo: "Ensalada de garbanzo",
+      tiempoMin: 10,
+      dificultad: "facil",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "garbanzo cocido o de lata",
+          cantidad: "1 taza (160 g), escurrido",
+          clave: "garbanzo"
+        },
+        {
+          nombre: "tomate riñón",
+          cantidad: "1 unidad (120 g)",
+          clave: "tomate"
+        },
+        {
+          nombre: "cebolla paiteña",
+          cantidad: "¼ de unidad (30 g)",
+          clave: "cebolla"
+        },
+        {
+          nombre: "pepino",
+          cantidad: "½ unidad (100 g)",
+          clave: "pepino",
+          opcional: true
+        },
+        {
+          nombre: "limón",
+          cantidad: "1 unidad",
+          clave: "limon",
+          opcional: true
+        },
+        {
+          nombre: "aceite",
+          cantidad: "1 cucharada",
+          clave: "aceite"
+        }
+      ],
+      utensilios: [],
+      pasos: [
+        "Escurre y enjuaga el garbanzo.",
+        "Lava el tomate, el pepino y el limón. Pica el tomate, el pepino y la cebolla en cuadritos.",
+        "Mezcla todo con sal, el jugo del limón (si tienes) y el aceite."
+      ],
+      advertencias: [
+        "Lava las verduras y el limón antes de cortarlos: esta receta no se cocina.",
+        "Cómela enseguida o guárdala tapada en la refrigeradora hasta por 1 día; no la dejes más de 2 horas fuera."
+      ],
+      tipo: "ensalada",
+      consejo: "Con cilantro picado o unas rodajas de aguacate queda más fresca."
+    },
+    {
+      id: "r-tallarin-verduras",
+      titulo: "Tallarín salteado con verduras",
+      tiempoMin: 25,
+      dificultad: "facil",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "fideo (tallarín)",
+          cantidad: "100 g",
+          clave: "fideo"
+        },
+        {
+          nombre: "zanahoria",
+          cantidad: "½ unidad (40 g)",
+          clave: "zanahoria"
+        },
+        {
+          nombre: "pimiento",
+          cantidad: "½ unidad (60 g)",
+          clave: "pimiento"
+        },
+        {
+          nombre: "cebolla paiteña",
+          cantidad: "½ unidad (60 g)",
+          clave: "cebolla"
+        },
+        {
+          nombre: "ajo",
+          cantidad: "1 diente",
+          clave: "ajo",
+          opcional: true
+        },
+        {
+          nombre: "aceite",
+          cantidad: "1 cucharada",
+          clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "1 litro (para los fideos)",
+          clave: "agua"
+        }
+      ],
+      utensilios: [
+        "olla",
+        "sarten"
+      ],
+      pasos: [
+        "Hierve el agua con sal en la olla y cocina el fideo el tiempo del paquete (8–10 minutos). Escúrrelo.",
+        "Mientras tanto, corta la zanahoria, el pimiento y la cebolla en tiras finas (y pica el ajo).",
+        "Saltéalos en el sartén con el aceite a fuego medio-alto, 5 minutos, moviendo.",
+        "Agrega el fideo y sal, y mezcla 2 minutos, hasta que todo esté caliente."
+      ],
+      advertencias: [
+        "Escurre los fideos con cuidado y lejos de la cara: el vapor quema.",
+        "Si eres vegano o alérgico al huevo, revisa la etiqueta del fideo: algunos llevan huevo."
+      ],
+      tipo: "pasta",
+      consejo: "Con un poco de cilantro picado al final queda más fresco."
+    },
+    {
+      id: "r-mote-pillo",
+      titulo: "Mote pillo exprés",
+      tiempoMin: 15,
+      dificultad: "facil",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "mote cocido",
+          cantidad: "1 taza (160 g)",
+          clave: "mote"
+        },
+        {
+          nombre: "huevos",
+          cantidad: "2 unidades",
+          clave: "huevo"
+        },
+        {
+          nombre: "cebolla paiteña",
+          cantidad: "¼ de unidad (30 g)",
+          clave: "cebolla"
+        },
+        {
+          nombre: "mantequilla",
+          cantidad: "1 cucharada (15 g)",
+          clave: "mantequilla"
+        },
+        {
+          nombre: "leche",
+          cantidad: "2 cucharadas",
+          clave: "leche",
+          opcional: true
+        },
+        {
+          nombre: "cilantro picado",
+          cantidad: "1 cucharada",
+          clave: "cilantro",
+          opcional: true
+        }
+      ],
+      utensilios: [
+        "sarten"
+      ],
+      pasos: [
+        "Bate los huevos con sal (y la leche, si tienes) en un plato hondo. Pica la cebolla.",
+        "Derrite la mantequilla en el sartén a fuego medio y sofríe la cebolla 2 minutos.",
+        "Agrega el mote y mezcla 3 minutos, hasta que esté bien caliente.",
+        "Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida. Termina con el cilantro, si tienes."
+      ],
+      advertencias: [
+        "Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina).",
+        "Si el mote ya estaba cocido y guardado, debe haber estado en la refrigeradora; caliéntalo hasta que humee."
+      ],
+      tipo: "desayuno",
+      consejo: "Acompáñalo con una taza de café o de agua aromática."
+    },
+    {
+      id: "r-llapingachos",
+      titulo: "Llapingachos exprés",
+      tiempoMin: 35,
+      dificultad: "media",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "papa chola",
+          cantidad: "2 unidades medianas (300 g)",
+          clave: "papa"
+        },
+        {
+          nombre: "queso fresco",
+          cantidad: "40 g",
+          clave: "queso"
+        },
+        {
+          nombre: "cebolla paiteña",
+          cantidad: "2 cucharadas picada fina (20 g)",
+          clave: "cebolla"
+        },
+        {
+          nombre: "aceite",
+          cantidad: "1 cucharada",
+          clave: "aceite"
+        },
+        {
+          nombre: "agua",
+          cantidad: "la necesaria para cubrir las papas (unas 3 tazas)",
+          clave: "agua"
+        }
+      ],
+      utensilios: [
+        "olla",
+        "sarten"
+      ],
+      pasos: [
+        "Pela las papas, córtalas en trozos y cocínalas en la olla con agua y sal, 15–18 minutos, hasta que estén suaves.",
+        "Escúrrelas, aplástalas en un puré firme junto con la cebolla picada fina y deja entibiar 5 minutos.",
+        "Forma 4 tortillas con el puré, pon queso desmenuzado en el centro de cada una y ciérralas.",
+        "Dóralas en el sartén con el aceite a fuego medio, 3–4 minutos por lado, volteándolas con una espátula."
+      ],
+      advertencias: [
+        "Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria.",
+        "Coloca las tortillas en el aceite caliente con cuidado: puede salpicar."
+      ],
+      tipo: "papas",
+      consejo: "Con aguacate y una ensalada de tomate y cebolla quedan completos."
+    },
+    {
+      id: "r-batido-guineo-avena",
+      titulo: "Batido de guineo y avena",
+      tiempoMin: 5,
+      dificultad: "facil",
+      costoExtra: 0,
+      porciones: 1,
+      ingredientes: [
+        {
+          nombre: "guineo",
+          cantidad: "1 unidad madura",
+          clave: "guineo"
+        },
+        {
+          nombre: "avena en hojuelas",
+          cantidad: "3 cucharadas (20 g)",
+          clave: "avena"
+        },
+        {
+          nombre: "leche",
+          cantidad: "1 taza (250 ml)",
+          clave: "leche"
+        },
+        {
+          nombre: "canela en polvo",
+          cantidad: "1 pizca",
+          clave: "canela",
+          opcional: true
+        }
+      ],
+      utensilios: [
+        "licuadora"
+      ],
+      pasos: [
+        "Pela el guineo y córtalo en trozos.",
+        "Pon el guineo, la avena y la leche en la licuadora (y la canela, si tienes).",
+        "Licúa 1 minuto, hasta que quede suave, y sírvelo enseguida."
+      ],
+      advertencias: [
+        "Tapa bien la licuadora antes de encenderla y no metas cucharas mientras gira."
+      ],
+      tipo: "desayuno",
+      consejo: "Si no tomas leche de vaca, prepáralo con una bebida vegetal sin azúcar o con agua fría."
     }
   ]
 };
@@ -1715,9 +2046,10 @@ var MAX_SOLICITUDES_DIA = 20;
 var MENSAJES = {
   IA_DESACTIVADA: "La generación con IA está pausada por ahora. Te mostramos recetas del recetario de CocinaU.",
   IA_NO_CONFIGURADA: "La IA todavía no está configurada en el servidor. Te mostramos recetas del recetario de CocinaU.",
-  CUOTA_AGOTADA: "La IA alcanzó su límite gratuito por ahora. Te mostramos recetas del recetario de CocinaU.",
+  CUOTA_AGOTADA: "El proveedor de IA alcanzó su límite gratuito por ahora (no sabemos a qué hora se renueva). Te mostramos recetas del recetario de CocinaU.",
   LIMITE_GLOBAL: "CocinaU alcanzó su límite de consultas a la IA por ahora. Te mostramos recetas del recetario.",
-  LIMITE_POR_USUARIO: "Hiciste muchas consultas seguidas. Espera un momento; mientras, aquí tienes el recetario.",
+  LIMITE_POR_USUARIO: "Hiciste muchas consultas seguidas. Espera 1 minuto y vuelve a intentarlo; mientras, aquí tienes el recetario.",
+  LIMITE_GLOBAL_MINUTO: "CocinaU recibió muchas consultas en este minuto. Intenta de nuevo en 1 minuto; mientras, aquí tienes el recetario.",
   TIEMPO_AGOTADO: "La IA tardó demasiado. Te mostramos recetas del recetario de CocinaU.",
   SIN_CONEXION: "Sin conexión. Te mostramos recetas del recetario de CocinaU.",
   RESPUESTA_INVALIDA: "La IA respondió con un formato inesperado. Te mostramos recetas del recetario.",
@@ -1725,8 +2057,29 @@ var MENSAJES = {
   ACTUALIZA_LA_APP: "Hay una versión nueva de CocinaU. Pide al equipo el enlace actualizado. Mientras, aquí tienes el recetario.",
   IA_NO_DISPONIBLE: "La IA no está disponible ahora. Te mostramos recetas del recetario de CocinaU."
 };
+var dos = (n) => String(n).padStart(2, "0");
+function fechaLocal(ahora = Date.now()) {
+  const d = new Date(ahora);
+  return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+}
+function horaLocal(fecha) {
+  const d = new Date(fecha);
+  return `${dos(d.getHours())}:${dos(d.getMinutes())}`;
+}
+function consultasRestantes(uso, ahora = Date.now()) {
+  const usadas = uso?.fecha === fechaLocal(ahora) ? uso.solicitudes : 0;
+  return Math.max(0, MAX_SOLICITUDES_DIA - usadas);
+}
+function proximoReinicioServidor(ahora = Date.now()) {
+  const d = new Date(ahora);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1));
+}
+function cuandoSeRestablece(fecha, ahora = Date.now()) {
+  const dia = fechaLocal(fecha) === fechaLocal(ahora) ? "hoy" : "mañana";
+  return `${dia} a las ${horaLocal(fecha)}`;
+}
 function comprobarLimites(uso, ahora = Date.now()) {
-  const fecha = new Date(ahora).toISOString().slice(0, 10);
+  const fecha = fechaLocal(ahora);
   const solicitudes = uso?.fecha === fecha ? uso.solicitudes : 0;
   const desde = ahora - (uso?.ultima ?? 0);
   if (uso?.ultima && desde < ESPERA_ENTRE_SOLICITUDES_MS) return { motivo: "espera", restanteMs: ESPERA_ENTRE_SOLICITUDES_MS - desde };
@@ -1734,14 +2087,20 @@ function comprobarLimites(uso, ahora = Date.now()) {
   return null;
 }
 function registrarUso(uso, ahora = Date.now()) {
-  const fecha = new Date(ahora).toISOString().slice(0, 10);
+  const fecha = fechaLocal(ahora);
   return { fecha, solicitudes: (uso?.fecha === fecha ? uso.solicitudes : 0) + 1, ultima: ahora };
 }
 var secuencia = 0;
 var conId = (recetas, origen) => recetas.map((r) => ({ ...r, id: r.id ?? `${origen}-${Date.now().toString(36)}-${++secuencia}`, origen: r.origen ?? origen }));
-function respaldo(despensa, prefs, codigo) {
+function respaldo(despensa, prefs, codigo, mensaje) {
   const { recetas, sugerencias } = recetasDeRespaldo(despensa, prefs);
-  return { estado: recetas.length ? "respaldo" : "vacio", origen: "recetario", recetas, sugerencias, codigo, mensaje: MENSAJES[codigo] ?? MENSAJES.IA_NO_DISPONIBLE };
+  return { estado: recetas.length ? "respaldo" : "vacio", origen: "recetario", recetas, sugerencias, codigo, mensaje: mensaje ?? MENSAJES[codigo] ?? MENSAJES.IA_NO_DISPONIBLE };
+}
+function mensajeLimiteGlobal(r, ahora) {
+  const reintentar = r?.headers?.get?.("retry-after");
+  if (reintentar) return { codigo: "LIMITE_GLOBAL_MINUTO", mensaje: MENSAJES.LIMITE_GLOBAL_MINUTO };
+  const cuando = cuandoSeRestablece(proximoReinicioServidor(ahora), ahora);
+  return { codigo: "LIMITE_GLOBAL", mensaje: `CocinaU alcanzó su límite diario de consultas a la IA. Se restablece ${cuando} (hora de tu teléfono). Mientras, aquí tienes el recetario.` };
 }
 async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, enLinea = true, alFase = () => {
 }, plazoMs = PLAZO_IA_MS, apiUrl = API_URL } = {}) {
@@ -1781,7 +2140,13 @@ async function pedirRecetas(nombresDespensa, prefs, { fetchFn = fetch, enLinea =
     datos = await r.json();
   } catch {
   }
-  if (!r.ok || !datos || !Array.isArray(datos.recetas)) return respaldo(nombresDespensa, prefs, datos?.error ?? "IA_NO_DISPONIBLE");
+  if (!r.ok || !datos || !Array.isArray(datos.recetas)) {
+    if (datos?.error === "LIMITE_GLOBAL") {
+      const { codigo, mensaje } = mensajeLimiteGlobal(r, Date.now());
+      return respaldo(nombresDespensa, prefs, codigo, mensaje);
+    }
+    return respaldo(nombresDespensa, prefs, datos?.error ?? "IA_NO_DISPONIBLE");
+  }
   alFase("filtrando");
   const origen = datos.origen === "simulado" ? "simulado" : "ia";
   if (!datos.recetas.length) {
@@ -1893,7 +2258,8 @@ var color = {
   crema: "#F8F5EF",
   carbon: "#252320",
   mostaza: "#D9A441",
-  gris: "#6B645B",
+  // v0.4.0: gris más oscuro para el texto secundario (contraste 6,9:1 sobre crema; antes 5,4:1).
+  gris: "#5A544C",
   linea: "#E5DDD0",
   papel: "#FFFDF9",
   rojoSuave: "#F3E3E2",
@@ -1966,7 +2332,7 @@ function T({ v = "texto", style, children, ...props }) {
 var estilosTexto = StyleSheet.create({
   texto: { fontFamily: fuente.texto, fontSize: 16, lineHeight: 23, color: color.carbon },
   lead: { fontFamily: fuente.texto, fontSize: 15, lineHeight: 22, color: color.gris },
-  nota: { fontFamily: fuente.textoMedio, fontSize: 13, lineHeight: 18, color: color.gris },
+  nota: { fontFamily: fuente.textoMedio, fontSize: 13.5, lineHeight: 19, color: color.gris },
   eyebrow: { fontFamily: fuente.textoBold, fontSize: 12, letterSpacing: 1, textTransform: "uppercase", color: color.rojo },
   display: { fontFamily: fuente.titulo, fontSize: 34, lineHeight: 37, letterSpacing: -0.8, color: color.carbon },
   seccion: { fontFamily: fuente.tituloCursiva, fontSize: 20, lineHeight: 25, color: color.carbon },
@@ -2588,7 +2954,7 @@ function Recetas({ navigation, route }) {
     setAviso("");
     if (limite?.motivo === "tope_diario") {
       const { recetas, sugerencias } = recetasDeRespaldo(nombres, estado.preferencias);
-      return guardarResultado({ estado: recetas.length ? "respaldo" : "vacio", origen: "recetario", recetas, sugerencias, mensaje: "Llegaste al máximo de consultas a la IA por hoy en este teléfono. Aquí tienes el recetario." });
+      return guardarResultado({ estado: recetas.length ? "respaldo" : "vacio", origen: "recetario", recetas, sugerencias, mensaje: `Usaste las ${MAX_SOLICITUDES_DIA} consultas a la IA de hoy en este teléfono. Se renuevan a medianoche (00:00, hora de tu teléfono). Mientras, aquí tienes el recetario.` });
     }
     enCurso.current = true;
     setFase("preparando");
@@ -2679,10 +3045,15 @@ function Recetas({ navigation, route }) {
           </View7>}
         <View7 style={{ alignItems: "center", marginTop: 16, gap: 4 }}>
           <Enlace titulo="↻ Ver otras ideas" onPress={pedir} accessibilityLabel="Ver otras ideas de recetas" />
+          {API_URL2 ? <T v="nota" style={{ textAlign: "center" }}>{textoRestantes(consultasRestantes(estado.uso))}</T> : null}
           <Text5 accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4} style={estilos4.aviso}>{aviso}</Text5>
         </View7>
       </Pad>
     </Pantalla>;
+}
+function textoRestantes(n) {
+  if (n <= 0) return "Sin consultas a la IA por hoy en este teléfono · se renuevan a las 00:00";
+  return `Te ${n === 1 ? "queda 1 consulta" : `quedan ${n} consultas`} a la IA hoy en este teléfono`;
 }
 var estilos4 = StyleSheet5.create({
   circulo: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: "#C9BFB1", alignItems: "center", justifyContent: "center" },
@@ -2780,10 +3151,15 @@ function Detalle({ navigation, route }) {
           <T v="nota" style={{ fontSize: 13.5 }}>1 porción</T>
           <T v="nota" style={{ fontSize: 13.5 }}>{utensiliosTexto(receta.utensilios)}</T>
         </View8>
-        {receta.origen === "ia" && <AvisoIA>Generada con IA: puede contener errores. Revisa ingredientes y alergias antes de cocinar.</AvisoIA>}
+        {
+    /* v0.4.0: un solo aviso rosado para IA + alergias (antes eran dos cajas seguidas; observación de claridad visual de la prueba cerrada). */
+  }
+        {receta.origen === "ia" && <AvisoIA>
+            {hayAlergias ? "Generada con IA: puede contener errores. CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas: revisa siempre los ingredientes antes de cocinar." : "Generada con IA: puede contener errores. Revisa ingredientes y alergias antes de cocinar."}
+          </AvisoIA>}
         {receta.origen === "simulado" && <AvisoDemo>Receta de ejemplo: no fue generada por inteligencia artificial.</AvisoDemo>}
         {receta.origen === "recetario" && <AvisoNeutro titulo="Recetario de CocinaU">Receta escrita por el equipo, no generada por inteligencia artificial.{hayAlergias ? "" : " Revisa los ingredientes si tienes alergias."}</AvisoNeutro>}
-        {hayAlergias && <AvisoIA>CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</AvisoIA>}
+        {hayAlergias && receta.origen !== "ia" && <AvisoIA>CocinaU intenta excluir tus alergias, pero no puede garantizar recetas libres de alérgenos o trazas. Revisa siempre los ingredientes.</AvisoIA>}
 
         <T v="seccion" accessibilityRole="header" style={{ marginTop: 10 }}>Ingredientes <Text6 style={{ fontFamily: fuente.texto, fontSize: 13, color: color.gris }}>· 1 porción</Text6></T>
         <View8>
@@ -2810,7 +3186,10 @@ function Detalle({ navigation, route }) {
               <T style={{ flex: 1, fontSize: 15.5, lineHeight: 23 }}>{p}</T>
             </View8>)}
         </View8>
-        {advertencias.map((a) => <AvisoCocina key={a}>{a}</AvisoCocina>)}
+        {
+    /* Una sola tarjeta de seguridad con viñetas (antes, una tarjeta repetida por cada advertencia). */
+  }
+        {advertencias.length > 0 && <AvisoCocina>{advertencias.length === 1 ? advertencias[0] : advertencias.map((a) => `• ${a}`).join("\n")}</AvisoCocina>}
         {consejo ? <AvisoNeutro titulo="Consejo">{consejo}</AvisoNeutro> : null}
       </View8>
       <Dialogo visible={preguntar} titulo="¿Te sirvió?" onCerrar={() => setPreguntar(false)}>
@@ -2895,7 +3274,7 @@ function Ajustes({ navigation }) {
   const [confirmar, setConfirmar] = useState9(false);
   const n = estado.registros.length;
   const utiles = estado.registros.filter((r) => r.util).length;
-  const modo = API_URL2 ? "IA a través del servidor de CocinaU" : "Modo demostración local (sin servidor configurado)";
+  const modo = API_URL3 ? "IA a través del servidor de CocinaU" : "Modo demostración local (sin servidor configurado)";
   return <Pantalla>
       <Pad><T v="eyebrow" style={{ minHeight: 44, paddingTop: 14 }}>Ajustes</T></Pad>
       <Pad>
@@ -2923,6 +3302,9 @@ function Ajustes({ navigation }) {
         </View10>
         <T v="nota" style={{ marginTop: 10 }}>No pedimos nombre, correo ni ubicación. En su plan gratuito, Google puede usar lo que se le envía para mejorar sus servicios: por eso nunca enviamos datos personales ni de salud. Lo que escribas como ingrediente sí se envía: no escribas ahí datos personales.</T>
         <T v="nota" style={{ marginTop: 8 }}>Modo actual: {modo}.</T>
+        {API_URL3 ? <T v="nota" style={{ marginTop: 8 }}>
+            Consultas a la IA hoy en este teléfono: {MAX_SOLICITUDES_DIA - consultasRestantes(estado.uso)} de {MAX_SOLICITUDES_DIA}. Se renuevan a medianoche (00:00, hora de tu teléfono). El servidor de CocinaU y el proveedor de IA tienen además sus propios límites.
+          </T> : null}
 
         <Boton titulo="Borrar mis datos" variante="peligro" onPress={() => setConfirmar(true)} style={{ marginTop: 22 }} />
 
@@ -3148,3 +3530,4 @@ function App({ almacen, movimientoReducido }) {
 export {
   App as default
 };
+// ── FIN de App.js de CocinaU (huella d7e6fe780dbc). No debe haber nada después de esta línea. ──

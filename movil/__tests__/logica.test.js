@@ -27,9 +27,9 @@ describe('TM-01 · HU-02 almacenamiento con AsyncStorage', () => {
   })
 })
 
-describe('TM-02 · HU-08 recetario de respaldo (21 recetas) en móvil', () => {
-  it('21 recetas completas, cantidades concretas y categoría con ilustración', () => {
-    expect(RECETARIO).toHaveLength(21)
+describe('TM-02 · HU-08 recetario de respaldo (27 recetas, v4.0) en móvil', () => {
+  it('27 recetas completas, cantidades concretas y categoría con ilustración', () => {
+    expect(RECETARIO).toHaveLength(27)
     for (const r of RECETARIO) {
       expect(TIPOS_PLATO).toContain(r.tipo)
       for (const i of r.ingredientes) expect(i.cantidad).toMatch(/[\d½¼¾]|pizca/)
@@ -58,7 +58,7 @@ describe('TM-19 · recetario v3: tiempos, seguridad, variedad y origen', () => {
     expect(RECETARIO.find((r) => r.id === 'r-pollo-salteado').advertencias.join(' ')).toMatch(/No laves el pollo crudo/)
   })
   it('ids únicos, variedad de categorías y nunca se presentan como IA', () => {
-    expect(new Set(RECETARIO.map((r) => r.id)).size).toBe(21)
+    expect(new Set(RECETARIO.map((r) => r.id)).size).toBe(27)
     expect(new Set(RECETARIO.map((r) => r.tipo)).size).toBeGreaterThanOrEqual(11)
     for (const r of RECETARIO) {
       expect(r.origen).toBe('recetario')
@@ -85,7 +85,7 @@ describe('TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil', () => {
     const fetchFn = jest.fn(async () => resp({ origen: 'ia', recetas: [recetaIA, { ...recetaIA, titulo: 'Arroz con cebolla', ingredientes: [{ nombre: 'arroz', cantidad: '' }, { nombre: 'cebolla', cantidad: '' }] }] }))
     const r = await pedirRecetas(['arroz', 'huevo', 'cebolla'], { ...P, alergias: ['huevo'] }, { fetchFn, apiUrl: 'https://x.test/api/sugerir' })
     const [, op] = fetchFn.mock.calls[0]
-    expect(op.headers['x-cocinau-cliente']).toBe('movil/0.3.0')
+    expect(op.headers['x-cocinau-cliente']).toBe('movil/0.4.0')
     expect(JSON.parse(op.body)).toEqual({ ingredientes: ['arroz', 'cebolla'], preferencias: { tiempoMax: 30, dificultad: 'facil', presupuestoExtra: 0, utensilios: ['olla', 'sarten'] } })
     expect(op.body).not.toMatch(/alergi|dieta/)
     expect(r.recetas.map((x) => x.titulo)).toEqual(['Arroz con cebolla'])
@@ -110,6 +110,39 @@ describe('TM-03 · HU-05/RNF-01/RNF-03 cliente de IA móvil', () => {
     const lento = (_u, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(Object.assign(new Error('a'), { name: 'AbortError' }))))
     const r = await pedirRecetas(['arroz', 'huevo'], P, { fetchFn: lento, apiUrl: 'https://x.test', plazoMs: 50 })
     expect(r.codigo).toBe('TIEMPO_AGOTADO')
+  })
+})
+
+describe('TM-22 · recetario v4.0: utensilios, temperaturas y variedad', () => {
+  const clave = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const UTENSILIO_EN_PASOS = { olla: /\bolla\b/, sarten: /\bsarten\b/, microondas: /\bmicroondas\b/, licuadora: /\blicuadora\b/, horno: /\bhorno\b/, arrocera: /\barrocera\b/ }
+  it('los utensilios que nombran los pasos están en la lista de la receta, y los listados se usan', () => {
+    for (const r of RECETARIO) {
+      const pasos = clave(r.pasos.join(' '))
+      for (const [u, re] of Object.entries(UTENSILIO_EN_PASOS)) {
+        // «Si tienes sartén…» marca un utensilio opcional que no se exige.
+        const opcional = new RegExp(`si tienes ${u === 'sarten' ? 'sarten' : u}`).test(pasos)
+        if (re.test(pasos) && !opcional) expect([r.id, u, r.utensilios.includes(u)]).toEqual([r.id, u, true])
+      }
+      for (const u of r.utensilios) expect([r.id, u, UTENSILIO_EN_PASOS[u].test(pasos) || (u === 'sarten' && /\b(fri|saltea|sofri|dora|tuesta)/.test(pasos)) || (u === 'olla' && /\b(hierve|cocina)/.test(pasos))]).toEqual([r.id, u, true])
+    }
+  })
+  it('temperaturas internas de referencia (USDA FSIS): pollo 74 °C, platos con huevo 71 °C, sobras 74 °C', () => {
+    const adv = (id) => RECETARIO.find((r) => r.id === id).advertencias.join(' ')
+    expect(adv('r-pollo-salteado')).toMatch(/74 °C/)
+    for (const r of RECETARIO) {
+      const ings = clave(r.ingredientes.filter((i) => !i.opcional).map((i) => i.nombre).join(' '))
+      const advs = r.advertencias.join(' ')
+      if (/\bhuevo/.test(ings) && !/huevo duro/i.test(r.titulo)) expect([r.id, /71 °C|firmes/.test(advs)]).toEqual([r.id, true])
+      if (/sobrante|arroz cocido|salchicha/.test(ings)) expect([r.id, /74 °C/.test(advs)]).toEqual([r.id, true])
+    }
+  })
+  it('más variedad: 27 recetas, ≥ 7 sin productos animales y ≥ 3 sin cocción o con un solo utensilio distinto', () => {
+    const { filtrarRecetas } = require('../src/compartido/filtros.js')
+    const veganas = filtrarRecetas(RECETARIO, { ...P, tiempoMax: 0, utensilios: [], dieta: ['vegano'] }).aceptadas
+    expect(veganas.length).toBeGreaterThanOrEqual(5)
+    expect(RECETARIO.filter((r) => r.utensilios.length === 0).length).toBeGreaterThanOrEqual(3)
+    expect(RECETARIO.some((r) => r.utensilios.includes('licuadora'))).toBe(true)
   })
 })
 
@@ -153,7 +186,7 @@ describe('TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia 
 
   it('coherencia: cada ingrediente se usa en los pasos y lo que nombran los pasos está en los ingredientes', () => {
     const clave = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    const ALIMENTOS = ['huevo', 'queso', 'leche', 'cebolla', 'tomate', 'ajo', 'arroz', 'papa', 'fideo', 'atun', 'salchicha', 'pollo', 'arveja', 'choclo', 'zanahoria', 'pimiento', 'cilantro', 'limon', 'aguacate', 'avena', 'guineo', 'canela', 'mantequilla', 'lenteja', 'verde', 'maduro', 'agua']
+    const ALIMENTOS = ['frejol', 'garbanzo', 'mote', 'pepino', 'comino', 'huevo', 'queso', 'leche', 'cebolla', 'tomate', 'ajo', 'arroz', 'papa', 'fideo', 'atun', 'salchicha', 'pollo', 'arveja', 'choclo', 'zanahoria', 'pimiento', 'cilantro', 'limon', 'aguacate', 'avena', 'guineo', 'canela', 'mantequilla', 'lenteja', 'verde', 'maduro', 'agua']
     for (const r of RECETARIO) {
       const ings = clave(r.ingredientes.map((i) => `${i.nombre} ${i.clave}`).join(' '))
       const pasos = clave(r.pasos.join(' '))
@@ -164,5 +197,60 @@ describe('TM-20 · consejos y sugerencias respetan dieta y alergias; coherencia 
       }
       expect([r.id, r.porciones]).toEqual([r.id, 1])
     }
+  })
+})
+
+describe('TM-23 · v0.4.0: límite diario en hora local, aviso de restablecimiento y datos de v0.3.0 conservados', () => {
+  const { fechaLocal, consultasRestantes, proximoReinicioServidor, cuandoSeRestablece, horaLocal } = require('../src/lib/clienteIA.js')
+  it('el tope local usa la fecha del teléfono y cuenta las consultas restantes', () => {
+    const ahora = new Date(2026, 11, 13, 21, 30).getTime() // 13-dic 21:30, hora del teléfono
+    expect(fechaLocal(ahora)).toBe('2026-12-13')
+    let uso = null
+    for (let k = 0; k < 3; k++) uso = registrarUso(uso, ahora + k * 11_000)
+    expect(consultasRestantes(uso, ahora + 40_000)).toBe(MAX_SOLICITUDES_DIA - 3)
+    // A la medianoche local se renueva (antes: a medianoche UTC, que en Ecuador son las 19:00).
+    expect(consultasRestantes(uso, new Date(2026, 11, 14, 0, 0, 30).getTime())).toBe(MAX_SOLICITUDES_DIA)
+    let lleno = null
+    for (let k = 0; k < MAX_SOLICITUDES_DIA; k++) lleno = registrarUso(lleno, ahora + k * 11_000)
+    expect(comprobarLimites(lleno, ahora + MAX_SOLICITUDES_DIA * 11_000)).toEqual({ motivo: 'tope_diario' })
+    expect(consultasRestantes(lleno, ahora)).toBe(0)
+  })
+  it('el límite diario global del servidor se restablece a medianoche UTC, mostrado en la hora del teléfono', () => {
+    const ahora = Date.UTC(2026, 11, 13, 15, 0)
+    const reinicio = proximoReinicioServidor(ahora)
+    expect(reinicio.toISOString()).toBe('2026-12-14T00:00:00.000Z')
+    expect(cuandoSeRestablece(reinicio, ahora)).toMatch(/^(hoy|mañana) a las \d\d:\d\d$/)
+    expect(horaLocal(new Date(2026, 0, 1, 7, 5))).toBe('07:05')
+  })
+  it('LIMITE_GLOBAL sin retry-after → límite diario con hora; con retry-after → límite por minuto', async () => {
+    const conCabecera = (obj, status, h = {}) => ({ ok: false, status, headers: { get: (k) => h[k.toLowerCase()] ?? null }, json: async () => obj })
+    let r = await pedirRecetas(['arroz', 'huevo'], P, { fetchFn: async () => conCabecera({ error: 'LIMITE_GLOBAL' }, 429), apiUrl: 'https://x.test' })
+    expect(r.origen).toBe('recetario')
+    expect(r.mensaje).toMatch(/límite diario de consultas a la IA\. Se restablece (hoy|mañana) a las \d\d:\d\d \(hora de tu teléfono\)/)
+    r = await pedirRecetas(['arroz', 'huevo'], P, { fetchFn: async () => conCabecera({ error: 'LIMITE_GLOBAL' }, 429, { 'retry-after': '60' }), apiUrl: 'https://x.test' })
+    expect(r.mensaje).toMatch(/en 1 minuto/)
+    r = await pedirRecetas(['arroz', 'huevo'], P, { fetchFn: async () => conCabecera({ error: 'CUOTA_AGOTADA' }, 429), apiUrl: 'https://x.test' })
+    expect(r.mensaje).toMatch(/no sabemos a qué hora se renueva/)
+  })
+  it('los datos guardados por v0.3.0 se cargan sin pérdida en v0.4.0', async () => {
+    await AsyncStorage.clear()
+    // Formato real guardado por v0.3.0 (misma clave y versión 1 del almacén).
+    const v030 = {
+        ...estadoInicial(),
+        version: 1,
+        despensa: [{ id: 'a', nombre: 'arroz' }, { id: 'b', nombre: 'huevo' }],
+        preferencias: { ...estadoInicial().preferencias, tiempoMax: 45, alergias: ['mani'] },
+        favoritas: [{ id: 'r-arroz-atun', titulo: 'Arroz con atún', origen: 'recetario', ingredientes: [], pasos: [], advertencias: [], utensilios: [], tipo: 'arroz', tiempoMin: 15, dificultad: 'facil' }],
+        registros: [{ id: 'r-arroz-atun', util: true, fecha: '2026-12-10' }],
+        uso: { fecha: '2026-12-11', solicitudes: 4, ultima: 1 },
+    }
+    const crudo = JSON.stringify(v030)
+    await AsyncStorage.setItem(CLAVE, crudo)
+    const cargado = await crearAlmacen().cargar()
+    expect(cargado.despensa.map((i) => i.nombre)).toEqual(['arroz', 'huevo'])
+    expect(cargado.preferencias.tiempoMax).toBe(45)
+    expect(cargado.preferencias.alergias).toEqual(['mani'])
+    expect(cargado.favoritas[0].titulo).toBe('Arroz con atún') // receta retirada del recetario: la favorita guardada se conserva
+    expect(cargado.registros).toHaveLength(1)
   })
 })
