@@ -1,0 +1,11 @@
+# Métricas de código medidas — 2026-12-13T01:51:16-05:00 — líneas físicas con wc -l (incluyen comentarios y líneas en blanco)
+| Conjunto | Archivos | Líneas |
+|---|---|---|
+| App móvil (movil/App.js + src/, sin compartido ni imagenes.js) | 22 | 2061 |
+| Lógica compartida (servidor/compartido, copiada en movil/src/compartido) | 5 | 589 |
+| Servidor (lib + función Netlify) | 4 | 502 |
+| Pruebas de la app (movil/__tests__) | 8 | 699 |
+| Pruebas del servidor (servidor/pruebas) | 4 | 438 |
+| Archivo generado para Snack (snack/App.js) | 1 | 3533 |
+| Recetas del recetario | — | 27 recetas |
+| Skill app-builder v2.0 | 33 | 1233 (md + py) |

@@ -1067,3 +1067,235 @@ No se publicaron claves API completas.
   funcionalidad cuando se limitan las consultas.
 - Las evidencias visuales deben complementarse
   con registros técnicos del servidor.
+
+---
+
+## Registro 15 — Avance 3: actualización controlada a v0.4.0 y skill v2.0
+
+**Fecha:** 2026-12-13.
+**Responsables:** Sebastián Zhindon y Francisco Pazmiño (solicitud y revisión); agente de IA Claude (ejecución).
+**Punto de partida:** rama `avance-3`, commit d8b5d6c (CocinaU v0.3.0, skill v1.2.3, recetario v3.1, privacidad v0.5, Expo SDK 58).
+**Resultado:** CocinaU v0.4.0, skill v2.0 y recetario v4.0, **sin commit ni etiqueta** (por instrucción del equipo).
+
+### Prompt (completo, tal como lo envió el equipo)
+
+```text
+Comenzamos oficialmente el Avance 3 de CocinaU, proyecto de Sistemas Inteligentes de la Universidad Espíritu Santo (UEES).
+
+Integrantes: Sebastián Zhindon y Francisco Pazmiño.
+
+## 1. Estado actual
+
+Los avances 1 y 2 ya fueron entregados en Blackboard.
+
+Repositorio:
+https://github.com/sebastianzhindon/cocinau-app-builder
+
+Rama de trabajo:
+https://github.com/sebastianzhindon/cocinau-app-builder/tree/avance-3
+
+Commit de partida: d8b5d6c.
+
+Versiones actuales:
+
+- CocinaU v0.3.0.
+- Skill app-builder v1.2.3.
+- Recetario v3.1.
+- Política de privacidad v0.5.
+- React Native y Expo SDK 58.
+
+Recupera el repositorio y utiliza la skill app-builder existente. Lee primero el README, la bitácora, el documento de estado, los resultados de pruebas y los pendientes del equipo.
+
+No reconstruyas el proyecto desde cero.
+
+## 2. Resultados reales de la prueba cerrada
+
+El profesor autorizó entre tres y cinco participantes mediante Expo Go para el Avance 2. Cerramos la prueba con tres evaluaciones auténticas, una de ellas asistida.
+
+Resultados:
+
+- Facilidad de uso: 4,00/5.
+- Diseño visual: 4,00/5.
+- Utilidad de las recetas: 4,33/5.
+- Intención de uso cotidiano: 3,00/5.
+- Promedio de las cuatro escalas: 76,67/100.
+- Tres participantes recibieron recetas con IA.
+- Dos recibieron también recetas locales.
+- Dos no reportaron errores.
+- Uno reportó problemas de apertura.
+
+Las principales observaciones fueron la variedad de recetas, la claridad visual y las dificultades de acceso mediante Expo Go.
+
+No inventes respuestas adicionales ni resultados de usuarios.
+
+## 3. Mejoras de CocinaU
+
+Realiza una actualización controlada a v0.4.0, priorizando:
+
+- Mayor claridad visual y facilidad de uso.
+- Mayor variedad de recetas locales, siempre que puedan revisarse adecuadamente.
+- Coherencia entre ingredientes, cantidades, tiempos, utensilios y preparación.
+- Revisión de restricciones alimentarias y consejos incompatibles con alergias o dietas.
+- Advertencias de seguridad alimentaria, incluyendo temperaturas internas seguras cuando corresponda.
+- Comunicación más clara del límite diario de consultas y del momento de restablecimiento, si este puede determinarse de manera fiable.
+- Revisión de accesibilidad, áreas seguras y navegación.
+- Corrección de problemas reproducibles sin introducir funcionalidades innecesarias.
+
+Conserva la identidad visual, las seis pantallas, las ilustraciones y las funcionalidades actuales.
+
+No elimines los datos persistentes de los usuarios al actualizar la aplicación.
+
+No presentes la revisión automatizada del recetario como validación gastronómica humana.
+
+## 4. Seguridad e infraestructura
+
+El servidor de producción está operativo:
+
+https://cocinau-app-builder.netlify.app/api/sugerir
+
+Política de privacidad:
+https://cocinau-app-builder.netlify.app/privacidad/
+
+Formulario:
+https://forms.gle/1KyT3tKTb4C377Vi7
+
+Snack actual:
+https://snack.expo.dev/@sebaszhindon/cocinau-movil
+
+La clave API de Gemini fue rotada y validada exitosamente. No solicites claves ni modifiques credenciales.
+
+Conserva las URL, las cuotas, los límites de consumo, los reintentos y el mecanismo de respaldo existentes.
+
+Prioriza cambios del cliente móvil que no requieran desplegar nuevamente Netlify. Si detectas una modificación imprescindible del servidor, justifícala y sepárala del resto.
+
+No contrates servicios ni incorpores dependencias innecesarias.
+
+## 5. Skill app-builder v2.0
+
+Evoluciona la skill incorporando los aprendizajes reales de los avances anteriores:
+
+- Desarrollo web y móvil.
+- Compatibilidad de dependencias.
+- Validación previa de plataformas.
+- Gestión segura de credenciales.
+- Distribución y pruebas con usuarios.
+- Persistencia y manejo de errores.
+- Control de consumo de IA.
+- Evidencias verificables.
+- Reutilización por otros equipos.
+- Criterios de aceptación y control de calidad.
+
+Mantén la skill genérica e independiente de CocinaU.
+
+Actualiza SKILL.md, CHANGELOG.md, referencias, scripts y plantillas según corresponda.
+
+Prepara un paquete ZIP independiente de la skill v2.0, con instrucciones sencillas de instalación y utilización por otro equipo.
+
+Prepara también un protocolo de portabilidad y una plantilla para recoger observaciones reales. No simules ni declares realizada la prueba externa.
+
+## 6. Entregables académicos del Avance 3
+
+Prepara:
+
+1. Informe de la prueba cerrada con hallazgos, gravedad, correcciones aplicadas, verificación y versión correspondiente.
+2. Nueva versión funcional de CocinaU.
+3. Skill app-builder v2.0.
+4. CHANGELOG actualizado.
+5. Ficha de publicación con descripción corta y larga, ícono de 512 × 512 px, gráfico destacado de 1024 × 500 px, capturas y propuesta de clasificación de contenido y seguridad de datos.
+6. Documentación de distribución alternativa mediante Expo Go, dejando pendiente confirmar su aceptación para el requisito de publicación final.
+7. Paquete independiente para la prueba de portabilidad.
+8. Borrador del informe técnico con estructura de 8 a 12 páginas y métricas disponibles.
+9. Bitácora actualizada con prompts, errores, correcciones, decisiones y resultados reales.
+10. Resultados de pruebas automatizadas de la nueva versión.
+11. README, estado del proyecto y pendientes actualizados.
+
+La consigna original solicita evidencia de envío a producción en una tienda. No inventes capturas de Google Play ni App Store. La adaptación de publicación final todavía debe confirmarse con el profesor.
+
+No inventes tiempos históricos, costos, métricas de código ni pruebas físicas. Distingue las métricas medidas de las estimaciones y de los datos no registrados.
+
+## 7. Pruebas y control de calidad
+
+Ejecuta las pruebas automatizadas afectadas por las modificaciones.
+
+Comprueba que:
+
+- Se mantienen las funcionalidades existentes.
+- La persistencia sigue funcionando.
+- No hay claves API en los archivos.
+- Los filtros alimentarios funcionan en los casos probados.
+- El recetario es coherente.
+- La versión Snack es compatible con SDK 58.
+- No existen regresiones relevantes de navegación o diseño.
+
+Separa las pruebas automatizadas de las comprobaciones que debemos realizar físicamente.
+
+## 8. Forma de entrega del trabajo
+
+Trabaja de manera autónoma y evita solicitar aprobaciones intermedias salvo que exista un bloqueo real.
+
+Entrega:
+
+- ZIP completo actualizado del proyecto.
+- ZIP independiente de la skill v2.0.
+- Archivos modificados de Expo Snack listos para reemplazar.
+- Documentos académicos del Avance 3.
+- Evidencias auténticas de las pruebas.
+- Lista exacta de archivos modificados.
+- Instrucciones de actualización en GitHub y Expo Snack.
+- Lista breve de comprobaciones humanas pendientes.
+
+No realices commits ni publiques cambios directamente. No crees todavía la etiqueta avance-3.
+
+No modifiques main, la rama avance-2 ni las etiquetas avance-1 y avance-2.
+
+El objetivo es terminar el Avance 3 y preparar la entrega final durante el domingo 13 de diciembre de 2026, dejando CocinaU estable para la presentación del miércoles 16.
+
+Comienza recuperando el proyecto y ejecuta las mejoras de manera integral, sin reconstruir innecesariamente la aplicación.```
+
+### Procedimiento del agente
+1. Lectura del README, la bitácora, el estado, las pruebas y los pendientes. Línea base en d8b5d6c: Jest 45/45 y Vitest 59/59.
+2. Análisis de los resultados de la prueba cerrada (3 evaluaciones) y revisión técnica del cliente.
+3. Cambios solo en el cliente móvil (`movil/`) y regeneración de `snack/`. El servidor no se modificó (diff vacío).
+4. Recetario v4.0 con 6 recetas nuevas y temperaturas de referencia de USDA FSIS (consultadas el 2026-12-13).
+5. Skill v2.0: nuevas referencias, scripts, plantillas, INSTALAR.md y CHANGELOG, con 0 términos del caso CocinaU.
+6. Documentos académicos, evidencias con huellas SHA-256 y paquetes de entrega.
+
+### Hallazgos de la revisión del agente
+| ID | Defecto | Gravedad | Corrección |
+|---|---|---|---|
+| E-A3-01 | Dos avisos rosados seguidos («generada con IA» y «alergias») en el detalle | 1 | Un solo aviso combinado |
+| E-A3-02 | Una tarjeta de seguridad repetida por cada advertencia | 1 | Una tarjeta con viñetas |
+| E-A3-03 | El tope diario del teléfono usaba la fecha UTC: en Ecuador se reiniciaba a las 19:00 | 2 | Fecha local; el límite global del servidor se comunica en la hora del teléfono |
+| E-A3-04 | Contraste del texto secundario mejorable (5,4:1) | 1 | Gris #5A544C (6,9:1) |
+| E-A2V-03 (prevención) | Riesgo de pegar `App.js` dos veces en Snack | 3 | Marca final, error en el generador y prueba TM-24 |
+
+### Errores del propio agente durante el trabajo
+- Escribió el dato de prueba de TM-23 con un formato de almacén que no existe (`{version, datos}`); la prueba falló y se corrigió al formato real.
+- La receta de tallarín nueva no mencionaba «fideo» en los pasos; la prueba de coherencia TM-20 lo detectó y se corrigió el texto.
+- El render web intentó llamar a la URL de producción (bloqueada desde el entorno). Se usó una copia temporal sin URL y otra con un servidor **simulado** local; **la producción no se llamó** en este avance.
+- Un selector de Playwright ambiguo y un código de salida mal capturado en la autoprueba de los scripts; ambos se corrigieron antes de guardar las evidencias.
+
+### Decisiones
+- Sin despliegue en Netlify: el servidor acepta `movil/0.4.0` mientras `VERSION_MINIMA_APP` ≤ 0.4.0 (valor en producción no verificable por el agente).
+- Hora de reinicio: solo se muestra cuando se puede saber con certeza (el tope del teléfono y el límite diario del servidor). Para la cuota de Google se dice «más tarde».
+- No se añadieron funciones por la intención de uso de 3,00/5: no hay datos sobre su causa.
+- La revisión automática del recetario **no** se presenta como validación gastronómica.
+- No se simuló la prueba de portabilidad ni se crearon capturas de tiendas.
+
+### Resultados verificables
+| Prueba | Resultado |
+|---|---|
+| Jest app | 55/55 |
+| Jest Snack | 26/26 |
+| Vitest servidor (Gemini simulado) | 59/59 |
+| Tamaños en render web | 40/40 |
+| Secretos | 0 |
+| Skill: términos del caso | 0 en 33 archivos |
+| Dispositivos físicos con v0.4.0 | **No realizados (pendiente)** |
+
+Tiempo invertido por el equipo y costo: no registrado / $0 adicional.
+
+### Aprendizajes
+- Las fechas de los límites deben calcularse en la misma zona horaria en que se comunican al usuario.
+- Un archivo largo para pegar necesita una marca final verificable.
+- Las pruebas de coherencia del contenido detectan errores reales, pero no sustituyen el criterio humano.

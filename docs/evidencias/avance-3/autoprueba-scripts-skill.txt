@@ -1,0 +1,41 @@
+# Autoprueba de los scripts de la skill v2.0 — 2026-12-13T01:47:34-05:00 — Python Python 3.13.18
+
+## check_dependencies.py: snack/package.json frente a la referencia de Snack SDK 58 (snack-content y expo@58.0.26, verificada el 2026-12-10)
+OK  expo: declarada ~58.0.26 · referencia ~58.0.26
+OK  react: declarada 19.3.0 · referencia 19.3.0
+OK  react-native: declarada 0.88.1 · referencia 0.88.1
+OK  expo-font: declarada ~58.0.12 · referencia ~58.0.12
+OK  expo-haptics: declarada ~58.0.8 · referencia ~58.0.8
+OK  react-native-safe-area-context: declarada ~5.11.1 · referencia ~5.11.1
+OK  @react-native-async-storage/async-storage: declarada 2.2.0 · referencia 2.2.0
+OK  @react-native-community/netinfo: declarada 12.0.1 · referencia 12.0.1
+--  @expo-google-fonts/fraunces: declarada ^0.4.2 · referencia no listada
+--  @expo-google-fonts/manrope: declarada ^0.4.3 · referencia no listada
+Revisadas: 10 · diferentes: 0 · sin referencia: 2
+código de salida: 0
+
+## check_dependencies.py: caso negativo (react-native 0.88.2 declarado frente a 0.88.1)
+--  @expo-google-fonts/manrope: declarada ^0.4.3 · referencia no listada
+Revisadas: 10 · diferentes: 1 · sin referencia: 2
+código de salida: 1
+
+## evidence_manifest.py: generar y verificar
+Manifiesto: /tmp/ev-MANIFIESTO.md (31 archivos)
+Archivos: 31 · cambiados: 0 · nuevos: 0 · ausentes: 0
+código de salida (sin cambios): 0
+CAMBIADO: README.md
+Archivos: 31 · cambiados: 1 · nuevos: 0 · ausentes: 0
+código de salida (archivo alterado): 1
+
+## check_skill.py: skill genérico
+Skill: app-builder · archivos revisados: 33 · citas comprobadas: 27 · hallazgos: 0
+código de salida: 0
+
+## check_skill.py: caso negativo (término presente)
+HALLAZGO: Término prohibido «Expo» en references/platforms.md
+Skill: app-builder · archivos revisados: 33 · citas comprobadas: 27 · hallazgos: 3
+código de salida: 1
+
+## check_secrets.py: skill completa
+Revisadas: skill/app-builder · hallazgos: 0
+código de salida: 0

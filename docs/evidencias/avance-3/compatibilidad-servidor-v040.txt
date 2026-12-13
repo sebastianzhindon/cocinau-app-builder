@@ -1,0 +1,5 @@
+# Compatibilidad del servidor ACTUAL (sin cambios) con el cliente v0.4.0 — 2026-12-13T01:49:49-05:00
+# Manejador real de servidor/lib/sugerir.js en Node con IA_MODO=simulado y VERSION_MINIMA_APP=0.3.0 (valor por defecto). No se contactó Netlify ni Gemini.
+movil/0.4.0 → HTTP 200
+movil/0.3.0 → HTTP 200
+movil/0.2.9 → HTTP 426

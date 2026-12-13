@@ -1,0 +1,327 @@
+[
+ {
+  "tam": "iphone-se",
+  "pantalla": "01-despensa-vacia",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "02-despensa",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "03-generando",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "04-sugerencias-demo",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "05-detalle",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "06-preferencias",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "07-favoritas-vacia",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": []
+ },
+ {
+  "tam": "iphone-se",
+  "pantalla": "08-ajustes",
+  "ok": true,
+  "sw": 375,
+  "w": 375,
+  "malos": [],
+  "errores": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "01-despensa-vacia",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "02-despensa",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "03-generando",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "04-sugerencias-demo",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "05-detalle",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "06-preferencias",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "07-favoritas-vacia",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15",
+  "pantalla": "08-ajustes",
+  "ok": true,
+  "sw": 393,
+  "w": 393,
+  "malos": [],
+  "errores": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "01-despensa-vacia",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "02-despensa",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "03-generando",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "04-sugerencias-demo",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "05-detalle",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "06-preferencias",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "07-favoritas-vacia",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": []
+ },
+ {
+  "tam": "iphone-15-pro-max",
+  "pantalla": "08-ajustes",
+  "ok": true,
+  "sw": 430,
+  "w": 430,
+  "malos": [],
+  "errores": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "01-despensa-vacia",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "02-despensa",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "03-generando",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "04-sugerencias-demo",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "05-detalle",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "06-preferencias",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "07-favoritas-vacia",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": []
+ },
+ {
+  "tam": "android-360",
+  "pantalla": "08-ajustes",
+  "ok": true,
+  "sw": 360,
+  "w": 360,
+  "malos": [],
+  "errores": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "01-despensa-vacia",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "02-despensa",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "03-generando",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "04-sugerencias-demo",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "05-detalle",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "06-preferencias",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "07-favoritas-vacia",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": []
+ },
+ {
+  "tam": "extremo-320",
+  "pantalla": "08-ajustes",
+  "ok": true,
+  "sw": 320,
+  "w": 320,
+  "malos": [],
+  "errores": []
+ }
+]

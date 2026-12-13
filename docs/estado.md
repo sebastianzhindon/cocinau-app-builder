@@ -1,22 +1,18 @@
-
 # Estado del proyecto — CocinaU
 
-**Última actualización:** 2026-12-11.
-**Entrega:** Avance 2 — Aplicación funcional y prueba cerrada.
-**Aplicación:** v0.3.0.
-**Skill app-builder:** v1.2.3.
-**Recetario:** v3.1.
+**Última actualización:** 2026-12-13.
+**Entrega:** Avance 3 — Actualización controlada, skill v2.0 y preparación de la publicación.
+**Aplicación:** v0.4.0 (código listo y con pruebas automatizadas; pendiente de verificar en dispositivos).
+**Skill app-builder:** v2.0.
+**Recetario:** v4.0 (27 recetas; revisión gastronómica humana pendiente).
 **Integrantes:** Sebastián Zhindon y Francisco Pazmiño.
+**Meta de cierre:** domingo 13 de diciembre de 2026 · **Presentación:** miércoles 16 de diciembre de 2026.
 
 ## Estado general
 
-CocinaU cuenta con una aplicación móvil funcional desarrollada mediante React Native y Expo SDK 58, persistencia local, generación real de recetas mediante Gemini y un servidor HTTPS publicado en Netlify.
+La v0.4.0 incorpora las correcciones derivadas de la prueba cerrada (variedad de recetas y claridad visual) y de una revisión técnica (reinicio del tope diario en hora local y comunicación de los límites de consultas). Solo cambió el cliente móvil: el servidor de Netlify no se modificó y acepta la v0.4.0 sin un nuevo despliegue. Las pruebas automatizadas están en verde (Jest 55/55, Snack 26/26, Vitest 59/59). La verificación en un iPhone y un Android reales, la revisión gastronómica humana y la prueba de portabilidad con un equipo externo están **pendientes**.
 
-Se completaron las pruebas físicas en iPhone y Android, la validación de persistencia en iPhone, la prueba cerrada con tres evaluaciones reales y la rotación preventiva de la clave API de producción.
-
-El proyecto se encuentra en la fase de cierre documental del Avance 2.
-
-El Avance 1 permanece conservado mediante la etiqueta avance-1.
+Los avances 1 y 2 se conservan en las etiquetas `avance-1` y `avance-2`. Los cambios del Avance 3 están en la rama `avance-3`, aún sin confirmar (sin commit) y sin etiqueta.
 
 ## 1. Estado de las etapas del skill
 
@@ -25,9 +21,27 @@ El Avance 1 permanece conservado mediante la etiqueta avance-1.
 | 1. Descubrimiento | Completada documentalmente; hipótesis pendientes de validación | Caso de negocio y guion de entrevistas |
 | 2. Requisitos | Completada | 10 historias de usuario, criterios de aceptación y requisitos técnicos |
 | 3. Arquitectura y diseño | Completada | Arquitectura móvil, mapa de pantallas, identidad visual y prototipos |
-| 4. Construcción | Completada para el alcance del Avance 2 | Aplicación móvil, servidor, versión Snack y skill v1.2.3 |
-| 5. Pruebas | Ejecutada con limitaciones documentadas | Pruebas automatizadas, dispositivos físicos y evaluaciones de usuarios |
-| 6. Despliegue | Servidor publicado y distribución de prueba operativa con incidencias | Netlify, Expo Snack, Expo Go y política de privacidad |
+| 4. Construcción | v0.4.0 construida | Aplicación móvil, servidor sin cambios, versión Snack y skill v2.0 |
+| 5. Pruebas | Automatizadas en verde; físicas de v0.4.0 pendientes | `docs/avance-3/pruebas-avance-3.md` |
+| 6. Distribución | Expo Go operativa con incidencias; tienda no publicada; aceptación del profesor pendiente | Ficha de publicación y guía de Expo Go |
+
+## Avance 3 — Estado de los entregables
+
+| # | Entregable | Estado | Documento |
+|---|---|---|---|
+| 1 | Informe de la prueba cerrada | Listo | `docs/avance-3/informe-prueba-cerrada.md` |
+| 2 | Nueva versión funcional v0.4.0 | Lista; verificación física pendiente | `CHANGELOG.md`, `movil/`, `snack/` |
+| 3 | Skill v2.0 | Lista | `skill/app-builder/` |
+| 4 | CHANGELOG (app y skill) | Listo | `CHANGELOG.md`, `skill/app-builder/CHANGELOG.md` |
+| 5 | Ficha de publicación | Lista; capturas de dispositivo pendientes | `docs/avance-3/ficha-publicacion.md` |
+| 6 | Distribución alternativa con Expo Go | Lista; **aceptación del profesor pendiente** | `docs/avance-3/distribucion-expo-go.md` |
+| 7 | Paquete de portabilidad | Listo; **prueba externa pendiente** | `docs/avance-3/portabilidad/` |
+| 8 | Borrador del informe técnico | Borrador; secciones *(completar)* | `docs/avance-3/informe-tecnico-borrador.md` |
+| 9 | Bitácora | Registro 15 añadido | `docs/bitacora-ia.md` |
+| 10 | Pruebas automatizadas | 140/140 ejecuciones aprobadas | `docs/evidencias/avance-3/` |
+| 11 | README, estado y pendientes | Actualizados | `README.md`, este archivo, `docs/avance-3/pendientes-equipo.md` |
+
+> Las secciones 2 a 6 conservan el estado del Avance 2 como referencia histórica.
 
 ## 2. Avance 1 — Estado académico
 
@@ -160,63 +174,31 @@ Las incidencias de acceso mediante Expo Go y la disponibilidad variable de Gemin
 
 Estas limitaciones no se presentan como verificaciones completadas.
 
-## 7. Pendientes inmediatos de cierre
+## 7. Pendientes del Avance 3
 
-1. Consolidar el documento de pendientes del equipo.
-2. Revisar la correspondencia entre los requisitos académicos y los entregables.
-3. Crear la etiqueta avance-2 sobre el commit definitivo.
-4. Preparar los enlaces y el documento de entrega.
-5. Realizar la demostración académica cuando corresponda.
+Ver `docs/avance-3/pendientes-equipo.md`. Los principales:
 
-No se requieren nuevas funcionalidades ni despliegues para continuar con el cierre documental.
+1. Revisar y confirmar los cambios en la rama `avance-3` (sin tocar `main`, `avance-2` ni las etiquetas).
+2. Actualizar Snack y verificar v0.4.0 en un iPhone y un Android.
+3. Revisión gastronómica humana de las 27 recetas.
+4. Confirmar con el profesor la distribución por Expo Go.
+5. Coordinar la prueba de portabilidad con un equipo externo.
+6. Completar el informe técnico y crear la etiqueta `avance-3` al cerrar.
 
-## 8. Plan preliminar del Avance 3
-
-- Analizar las observaciones de los participantes.
-- Priorizar las mejoras de experiencia de usuario.
-- Revisar la estabilidad de la distribución.
-- Completar las verificaciones técnicas pertinentes.
-- Evaluar mejoras en la variedad y coherencia de las recetas.
-- Evolucionar el skill hacia su versión v2.
-- Validar la reutilización del skill mediante otro equipo.
-- Preparar los resultados de la prueba de reutilización.
-- Avanzar en el informe técnico final.
-- Confirmar las condiciones académicas de publicación y distribución.
-- Crear la etiqueta avance-3 al finalizar esa etapa.
-
-Este apartado constituye una planificación preliminar y no acredita actividades ejecutadas del Avance 3.
-
-## 9. Enlaces y documentación
+## 8. Enlaces y documentación
 
 - Aplicación: https://snack.expo.dev/@sebaszhindon/cocinau-movil
 - Repositorio: https://github.com/sebastianzhindon/cocinau-app-builder
 - Privacidad: https://cocinau-app-builder.netlify.app/privacidad/
 - Evaluación: https://forms.gle/1KyT3tKTb4C377Vi7
 
-### Documentos de referencia
+## 9. Control de versiones y costos
 
-- README.md
-- docs/arquitectura.md
-- docs/requisitos.md
-- docs/seguridad-privacidad.md
-- docs/bitacora-ia.md
-- docs/pruebas-avance-2-movil.md
-- docs/guion-demo-avance-2.md
-- docs/avance-2/pendientes-equipo.md
-- docs/evidencias/avance-2-movil/
-- skill/app-builder/SKILL.md
-- skill/app-builder/CHANGELOG.md
+- `main`: trabajo original del Avance 1 (sin cambios).
+- Etiquetas `avance-1` y `avance-2`: intactas.
+- Rama actual: `avance-3`. Etiqueta `avance-3`: pendiente, se creará al cerrar.
 
-## 10. Control de versiones y costos
-
-- Rama principal: main.
-- Rama actual: avance-2.
-- Etiqueta histórica: avance-1.
-- Etiqueta del segundo avance: pendiente de creación.
-
-El proyecto mantiene el objetivo de cero dólares de gasto adicional.
-
-No se han contratado servicios de pago ni implementado suscripciones comerciales.
+Gasto adicional: $0. No se contrataron servicios ni se añadieron dependencias.
 
 ---
 
