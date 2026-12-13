@@ -1299,6 +1299,7 @@ Tiempo invertido por el equipo y costo: no registrado / $0 adicional.
 - Las fechas de los límites deben calcularse en la misma zona horaria en que se comunican al usuario.
 - Un archivo largo para pegar necesita una marca final verificable.
 - Las pruebas de coherencia del contenido detectan errores reales, pero no sustituyen el criterio humano.
+```
 ## Registro 16 — Validación física, reutilización y cierre documental del Avance 3
 
 **Fecha:** 13 de diciembre de 2026.
