@@ -35,3 +35,20 @@ Temperaturas internas de referencia (USDA FSIS, consultado el 2026-12-13): aves 
 | 25 | **sí** | Mote pillo exprés | 15 | sartén | mote cocido: 1 taza (160 g); huevos: 2 unidades; cebolla paiteña: ¼ de unidad (30 g); mantequilla: 1 cucharada (15 g); leche: 2 cucharadas (opcional); cilantro picado: 1 cucharada (opcional) | 1. Bate los huevos con sal (y la leche, si tienes) en un plato hondo. Pica la cebolla. 2. Derrite la mantequilla en el sartén a fuego medio y sofríe la cebolla 2 minutos. 3. Agrega el mote y mezcla 3 minutos, hasta que esté bien caliente. 4. Baja a fuego bajo, agrega los huevos y revuelve 2–3 minutos, hasta que no quede ninguna parte líquida. Termina con el cilantro, si tienes. | Cocina el huevo hasta que la clara y la yema estén firmes, sin partes líquidas (71 °C en el centro si tienes termómetro de cocina). Si el mote ya estaba cocido y guardado, debe haber estado en la refrigeradora; caliéntalo hasta que humee. | Acompáñalo con una taza de café o de agua aromática. | alergia huevo, alergia leche, dieta vegana, dieta sin lactosa | ☐ | ☐ | ☐ | ☐ | *(Aprobada / Con cambios / Rechazada)* | | |
 | 26 | **sí** | Llapingachos exprés | 35 | olla, sartén | papa chola: 2 unidades medianas (300 g); queso fresco: 40 g; cebolla paiteña: 2 cucharadas picada fina (20 g); aceite: 1 cucharada; agua: la necesaria para cubrir las papas (unas 3 tazas) | 1. Pela las papas, córtalas en trozos y cocínalas en la olla con agua y sal, 15–18 minutos, hasta que estén suaves. 2. Escúrrelas, aplástalas en un puré firme junto con la cebolla picada fina y deja entibiar 5 minutos. 3. Forma 4 tortillas con el puré, pon queso desmenuzado en el centro de cada una y ciérralas. 4. Dóralas en el sartén con el aceite a fuego medio, 3–4 minutos por lado, volteándolas con una espátula. | Usa queso fresco pasteurizado (revisa la etiqueta): el queso sin pasteurizar puede transmitir bacterias como Listeria. Coloca las tortillas en el aceite caliente con cuidado: puede salpicar. | Con aguacate y una ensalada de tomate y cebolla quedan completos. | alergia leche, dieta vegana, dieta sin lactosa | ☐ | ☐ | ☐ | ☐ | *(Aprobada / Con cambios / Rechazada)* | | |
 | 27 | **sí** | Batido de guineo y avena | 5 | licuadora | guineo: 1 unidad madura; avena en hojuelas: 3 cucharadas (20 g); leche: 1 taza (250 ml); canela en polvo: 1 pizca (opcional) | 1. Pela el guineo y córtalo en trozos. 2. Pon el guineo, la avena y la leche en la licuadora (y la canela, si tienes). 3. Licúa 1 minuto, hasta que quede suave, y sírvelo enseguida. | Tapa bien la licuadora antes de encenderla y no metas cucharas mientras gira. | Si no tomas leche de vaca, prepáralo con una bebida vegetal sin azúcar o con agua fría. | alergia leche, alergia gluten, dieta vegana, dieta sin gluten, dieta sin lactosa | ☐ | ☐ | ☐ | ☐ | *(Aprobada / Con cambios / Rechazada)* | | |
+## Resultado de la revisión documental — 13 de diciembre de 2026
+
+Se analizaron las 27 recetas del recetario v4.0 mediante una revisión documental asistida por ChatGPT, considerando cantidades, tiempos, utensilios, preparación y seguridad alimentaria.
+
+### Observaciones
+
+- 16 recetas presentan coherencia general.
+- 11 recetas presentan observaciones o recomendaciones de mejora.
+- Se recomienda verificar la temperatura interna del pollo a 74 °C, sin depender exclusivamente de su color.
+- Se recomienda revisar el etiquetado de alérgenos en productos procesados.
+- Los tiempos de cocción deben ajustarse al tamaño de los ingredientes y a la potencia de los equipos.
+
+### Conclusión
+
+El recetario presenta una estructura adecuada para el público universitario. Las observaciones quedan registradas como oportunidades de mejora y no constituyen correcciones implementadas.
+
+La revisión fue documental y asistida por IA. No se realizaron pruebas de preparación física ni se certifica la ausencia de alérgenos. La validación gastronómica humana definitiva permanece pendiente.
