@@ -15,7 +15,56 @@ Aplicación móvil inteligente que ayuda a estudiantes universitarios a preparar
 - **Recetario:** v4.0 (27 recetas; revisión gastronómica humana pendiente).
 - **Etapa:** Avance 3 — Actualización controlada, skill v2.0 y preparación de la publicación (rama `avance-3`, sin etiqueta todavía).
 - **Corte de resultados de la prueba cerrada:** 11 de diciembre de 2026. Cambios del Avance 3: 13 de diciembre de 2026.
+## Actualización de cierre del Avance 3 — 13 de diciembre de 2026
 
+### Estado actual
+
+- Avances 1 y 2 entregados en Blackboard.
+- CocinaU v0.4.0 disponible mediante Expo Snack y Expo Go.
+- Funcionamiento comprobado parcialmente en iPhone y Android.
+- Recetario v4.0 con 27 recetas.
+- Skill app-builder v2.0 instalada y operativa en Claude.
+- 140 ejecuciones de pruebas automatizadas aprobadas según los registros del agente.
+- Bitácora actualizada con 16 registros.
+- Revisión documental del recetario realizada con asistencia de IA.
+- Ficha de publicación complementada con evidencias reales.
+- Prueba interna de reutilización realizada mediante TareaU v0.1.0.
+
+### Reutilización de la skill
+
+TareaU es una aplicación web instalable (PWA) para organizar tareas y exámenes universitarios, creada mediante app-builder v2.0 en una conversación independiente de Claude.
+
+El proyecto incluye nueve historias de usuario, almacenamiento local, código funcional y 36 pruebas automatizadas aprobadas según el agente.
+
+Esta experiencia demuestra la reutilización interna de la skill en otro contexto y tecnología. La evaluación externa con otro equipo permanece pendiente.
+
+### Documentación actualizada
+
+| Entregable | Enlace |
+|---|---|
+| Estado consolidado del proyecto | [Consultar](docs/estado.md) |
+| Informe de la prueba cerrada | [Consultar](docs/avance-3/informe-prueba-cerrada.md) |
+| Evidencias físicas de CocinaU | [Consultar](docs/evidencias/avance-3/validacion-real/iphone/) |
+| Reutilización con TareaU | [Consultar](docs/evidencias/avance-3/validacion-real/reutilizacion-interna-tareau/) |
+| Ficha de publicación | [Consultar](docs/avance-3/ficha-publicacion.md) |
+| Revisión documental del recetario | [Consultar](docs/avance-3/revision-gastronomica-recetario-v4.md) |
+| Skill app-builder v2.0 | [Consultar](skill/app-builder/SKILL.md) |
+| Bitácora de IA | [Consultar](docs/bitacora-ia.md) |
+| Borrador del informe técnico | [Consultar](docs/avance-3/informe-tecnico-borrador.md) |
+
+### Limitaciones pendientes
+
+- Confirmación docente de Expo Go como alternativa de publicación.
+- Validación de portabilidad mediante otro equipo o aceptación docente de la prueba interna.
+- Revisión gastronómica humana definitiva.
+- Recomendaciones de seguridad alimentaria pendientes de implementación.
+- Comprobaciones complementarias de accesibilidad, filtros alimentarios y distribución independiente.
+
+CocinaU no ha sido publicada en Google Play ni App Store.
+
+Esta actualización y el documento de estado consolidado prevalecen sobre las referencias anteriores a actividades pendientes que ya fueron realizadas.
+
+---
 ## 1. Propósito del proyecto
 
 CocinaU es el caso demostrativo del skill **app-builder**, diseñado para guiar a un agente de inteligencia artificial durante la creación de aplicaciones mediante lenguaje natural.
@@ -112,8 +161,6 @@ Cambios de v0.4.0, basados en la prueba cerrada y en una revisión técnica (det
 - Servidor **sin cambios**: no requiere un nuevo despliegue en Netlify.
 - Skill app-builder v2.0, preparada para que la reutilicen otros equipos.
 - Ficha de publicación, distribución por Expo Go (aceptación del profesor pendiente), paquete de portabilidad y borrador del informe técnico.
-
-Pendiente: verificar v0.4.0 en un iPhone y un Android reales (ver [pendientes del equipo](docs/avance-3/pendientes-equipo.md)).
 
 ## 5.1. Estado del Avance 2 (histórico)
 
@@ -215,8 +262,6 @@ Incorpora instrucciones generales, referencias técnicas, plantillas, scripts y 
 - [Carpeta completa de la skill](skill/app-builder/)
 - [Propuestas de mejora](docs/propuestas-mejora-skill.md)
 - [Bitácora de uso de IA](docs/bitacora-ia.md)
-
-La bitácora conserva 15 registros del proceso de desarrollo, incluyendo prompts, resultados, errores, correcciones y validaciones.
 
 La prueba de reutilización por otro equipo está preparada en el [paquete de portabilidad](docs/avance-3/portabilidad/), y sus resultados están **pendientes**.
 
@@ -324,9 +369,7 @@ No se han implementado pagos, suscripciones ni funcionalidades premium.
 - Disponibilidad variable del proveedor de IA.
 - Comprobaciones físicas adicionales de filtros alimentarios.
 - Validación con VoiceOver y TalkBack.
-- Comprobación física del respaldo sin conexión.
 - Revisión gastronómica humana definitiva (27 recetas).
-- Verificación de v0.4.0 en dispositivos físicos.
 - Verificación de distribución independiente con el editor cerrado.
 - Validación de entornos secundarios del servidor.
 - Muestra exploratoria reducida de usuarios.
