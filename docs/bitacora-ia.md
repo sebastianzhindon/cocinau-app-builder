@@ -1299,3 +1299,58 @@ Tiempo invertido por el equipo y costo: no registrado / $0 adicional.
 - Las fechas de los límites deben calcularse en la misma zona horaria en que se comunican al usuario.
 - Un archivo largo para pegar necesita una marca final verificable.
 - Las pruebas de coherencia del contenido detectan errores reales, pero no sustituyen el criterio humano.
+## Registro 16 — Validación física, reutilización y cierre documental del Avance 3
+
+**Fecha:** 13 de diciembre de 2026.
+
+**Responsable:** Sebastián Zhindon.
+
+**Herramientas:** ChatGPT, Claude, Expo Snack, Expo Go y GitHub.
+
+**Versiones:** CocinaU v0.4.0, app-builder v2.0 y recetario v4.0.
+
+### Objetivo
+
+Validar las mejoras del Avance 3, comprobar el funcionamiento en dispositivos físicos y evaluar la reutilización de la skill en una aplicación diferente.
+
+### Acciones y resultados
+
+- Actualización del código y la documentación en la rama `avance-3`.
+- Actualización de Expo Snack a CocinaU v0.4.0.
+- Apertura comprobada en iPhone y Android.
+- Generación de recetas con Gemini en iPhone.
+- Verificación del contador de consultas y del recetario sin conexión.
+- Persistencia de datos confirmada por el responsable.
+- Actualización de la skill app-builder v2.0 en Claude.
+- Creación de TareaU v0.1.0 en una conversación independiente, utilizando la misma skill.
+- TareaU generó nueve historias de usuario y reportó 36 pruebas automatizadas aprobadas.
+- Revisión documental asistida por IA de las 27 recetas de CocinaU.
+- Incorporación de capturas físicas a las evidencias de la ficha de publicación.
+
+### Errores y correcciones
+
+Durante la carga de evidencias en GitHub, la carpeta `validacion-real` se ubicó inicialmente en la raíz del repositorio. Se corrigió su ubicación y se eliminó la copia duplicada.
+
+En TareaU, Claude reportó dos errores relacionados con la pérdida del foco del teclado al editar o completar entregas. Ambos fueron corregidos durante sus pruebas automatizadas.
+
+### Evidencias
+
+`docs/evidencias/avance-3/validacion-real/`
+
+### Aprendizajes
+
+La skill puede adaptarse a diferentes problemas y tecnologías. La reutilización con TareaU permitió aplicar la metodología a una PWA de organización académica, sin depender del código de CocinaU.
+
+La revisión humana y las pruebas físicas siguen siendo necesarias para complementar los resultados automatizados.
+
+### Limitaciones
+
+- TareaU constituye una prueba interna de reutilización, no una evaluación externa independiente.
+- La aceptación de Expo Go como alternativa de publicación final permanece pendiente de confirmación docente.
+- La revisión gastronómica fue documental y asistida por IA, sin preparación física de las recetas.
+- Las comprobaciones de VoiceOver, TalkBack y acceso con el editor cerrado permanecen pendientes.
+- Tiempo total de trabajo: no registrado con precisión.
+
+### Decisión
+
+Conservar CocinaU v0.4.0 como versión estable para la presentación académica, evitando cambios innecesarios en el código y el servidor.
