@@ -64,3 +64,28 @@ Eliminación: **Ajustes → Borrar mis datos** borra los datos del teléfono. Po
 ## 5. Estado real
 - Publicada en una tienda: **no** (sin cuentas de desarrollador de pago, por el objetivo de $0).
 - Distribución actual: Expo Snack + Expo Go (`distribucion-expo-go.md`). **Aceptación del profesor: pendiente.**
+## 6. Actualización de evidencias — 13 de diciembre de 2026
+
+CocinaU v0.4.0 fue actualizada en Expo Snack y probada en dispositivos físicos iPhone y Android.
+
+Las evidencias reales complementan las capturas provisionales del render web:
+
+- [Despensa](../evidencias/avance-3/validacion-real/iphone/02-iphone-despensa.png)
+- [Recetas generadas con IA](../evidencias/avance-3/validacion-real/iphone/03-iphone-recetas-ia.png)
+- [Recetas favoritas](../evidencias/avance-3/validacion-real/iphone/04-iphone-favoritas.png)
+- [Contador de consultas](../evidencias/avance-3/validacion-real/iphone/05-iphone-consultas-restantes.png)
+- [Recetario sin conexión](../evidencias/avance-3/validacion-real/iphone/06-iphone-recetario-sin-conexion.png)
+- [Preferencias de usuario](../evidencias/avance-3/validacion-real/iphone/07-iphone-preferencias.png)
+
+### Distribución actual
+
+- Aplicación: https://snack.expo.dev/@sebaszhindon/cocinau-movil
+- Versión: 0.4.0.
+- Tecnología: React Native + Expo SDK 58.
+- Servidor: Netlify.
+- Inteligencia artificial: Google Gemini.
+- Costo de publicación en tiendas: USD 0, al no haberse realizado dicho envío.
+
+La ficha cuenta con recursos gráficos, textos y propuestas de clasificación y seguridad de datos. Las capturas físicas constituyen evidencia de funcionamiento y deberán adecuarse a los requisitos de la tienda antes de una eventual publicación.
+
+La aplicación se distribuye mediante Expo Go. No se ha enviado a producción en Google Play ni App Store. La aceptación académica de esta alternativa para el Avance 3 permanece pendiente de confirmación docente.
